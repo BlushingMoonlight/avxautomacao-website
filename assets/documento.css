@@ -1,0 +1,75 @@
+/* Documentos legais da AVX (privacidade.html e termos.html): o miolo do documento.
+   Só os tokens (assets/design/tokens.css), como o resto do site (DEC-238): cor, tamanho de letra, peso, letter-spacing,
+   espaço e tempo vêm de lá, e o scripts/conferir/verificar_design.mjs confere esta folha. O texto longo vai em --peso-leitura
+   (400). O topo e o rodapé são os do Início e vêm do assets/site.css (carregado antes desta folha, DEC-234); a base
+   (o fundo, a Inter, o eyebrow, a régua, o botão) vem do assets/design/componentes.css. */
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+::selection{background:var(--acento);color:var(--texto-sobre-acento)}
+body{line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+
+/* Cabeçalho do documento */
+.doc-topo{max-width:var(--max);margin:0 auto;padding:clamp(var(--espaco-7),9vh,calc(var(--espaco-8) * 1.5)) var(--shell) var(--espaco-6)}
+.doc-topo .eyebrow{font-weight:var(--peso-forte);color:var(--texto-3)}
+.doc-topo .regua{margin:var(--espaco-5) 0}
+.doc-topo h1{font-weight:var(--peso-normal);font-size:var(--letra-display);line-height:var(--altura-linha-titulo);letter-spacing:var(--ls-display)}
+.versao{margin-top:var(--espaco-4);color:var(--texto-3);font-size:var(--letra-pequena);letter-spacing:var(--ls-texto)}
+
+/* Corpo */
+.doc-grade{max-width:var(--max);margin:0 auto;padding:0 var(--shell) clamp(var(--espaco-8),10vh,calc(var(--espaco-8) * 1.75));display:grid;grid-template-columns:minmax(0,1fr);gap:var(--espaco-7)}
+@media (min-width:1000px){.doc-grade{grid-template-columns:260px minmax(0,1fr);gap:var(--espaco-8)}}
+.sumario{align-self:start;border-top:var(--espessura-linha) solid var(--linha);padding-top:var(--espaco-5)}
+@media (min-width:1000px){.sumario{position:sticky;top:calc(var(--navh) + var(--espaco-5))}}
+.sumario h2{font-size:var(--letra-pequena);font-weight:var(--peso-forte);letter-spacing: var(--ls-texto);color:var(--texto);margin-bottom:var(--espaco-2)}
+.sumario ol{list-style:none}
+.sumario a{display:flex;align-items:center;min-height:var(--alvo);padding:var(--espaco-1) 0;color:var(--texto-3);font-size:var(--letra-pequena);text-decoration:none;line-height:1.4}
+.sumario a:hover{color:var(--texto)}
+.doc{max-width:72ch}
+.doc section{scroll-margin-top:calc(var(--navh) + var(--espaco-4))}
+.doc h2{font-weight:var(--peso-medio);font-size:var(--letra-destaque);letter-spacing:var(--ls-display);line-height:1.25;margin:var(--espaco-7) 0 var(--espaco-4);padding-top:var(--espaco-5);border-top:var(--espessura-linha) solid var(--linha)}
+.doc section:first-of-type h2{margin-top:0}
+.doc h3{font-weight:var(--peso-forte);font-size:var(--letra-corpo);margin:var(--espaco-5) 0 var(--espaco-2);color:var(--texto)}
+.doc p,.doc li{color:var(--texto-2);font-weight:var(--peso-leitura);font-size:var(--letra-corpo);line-height:1.75}
+.doc p{margin:var(--espaco-3) 0}
+.doc ul{margin:var(--espaco-3) 0 var(--espaco-3) var(--espaco-5)}
+.doc li{margin:var(--espaco-2) 0}
+.doc li::marker{color:var(--acento)}
+.doc strong{color:var(--texto);font-weight:var(--peso-medio)}
+.doc a{color:var(--texto);text-decoration:underline;text-decoration-color:var(--acento);text-underline-offset:3px}
+.doc a:hover{text-decoration-color:var(--texto)}
+.resumo{border-left:var(--regua-altura) solid var(--acento);background:var(--superficie-2);padding:var(--espaco-4) var(--espaco-5);margin:0 0 var(--espaco-6)}
+.resumo p{margin:0;color:var(--texto)}
+.tabela{overflow-x:auto;margin:var(--espaco-4) 0;border:var(--espessura-linha) solid var(--linha)}
+.doc table{width:100%;min-width:34rem;border-collapse:collapse;font-size:var(--letra-pequena)}
+.doc th{background:var(--superficie);text-align:left;font-weight:var(--peso-forte);color:var(--texto);font-size:var(--letra-pequena);letter-spacing: var(--ls-texto);}
+.doc th,.doc td{border-bottom:var(--espessura-linha) solid var(--linha-suave);padding:var(--espaco-3) var(--espaco-4);vertical-align:top;line-height:1.6}
+.doc td{color:var(--texto-2);font-weight:var(--peso-leitura)}
+.doc td:first-child{color:var(--texto);font-weight:var(--peso-normal)}
+
+/* No celular, cada linha da tabela vira um bloco, com o nome da coluna em cima do texto (DEC-259): nada fica escondido à
+   direita. Os nomes são os do cabeçalho de cada tabela. */
+@media (max-width:43.99rem){
+.doc table{min-width:0}
+.doc table,.doc tbody,.doc tr,.doc td{display:block}
+.doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.doc td{border-bottom:0;padding:var(--espaco-2) var(--espaco-4)}
+.doc tr{padding:var(--espaco-3) 0;border-bottom:var(--espessura-linha) solid var(--linha)}
+.doc tr:last-child{border-bottom:0}
+.doc td:first-child{font-size:var(--letra-corpo);font-weight:var(--peso-medio)}
+.tabela--dados td:not(:first-child)::before,.tabela--quem td:not(:first-child)::before{display:block;color:var(--texto-3);font-size:var(--letra-pequena);letter-spacing: var(--ls-texto);}
+.tabela--dados td:nth-child(2)::before,.tabela--quem td:nth-child(3)::before{content:"Dados"}
+.tabela--dados td:nth-child(3)::before{content:"Finalidade"}
+.tabela--dados td:nth-child(4)::before{content:"Base legal"}
+.tabela--quem td:nth-child(2)::before{content:"Para quê"}
+.tabela--quem td:nth-child(4)::before{content:"Onde"}
+}
+
+/* Ponto que ainda precisa ser preenchido antes de publicar (o verificar_site.mjs avisa enquanto existir) */
+.confirmar{background:var(--superficie-2);border:var(--espessura-linha) dashed var(--acento);color:var(--texto);padding:0 var(--espaco-1);font-weight:var(--peso-medio)}
+
+/* Escolha dos cookies (seção de cookies da política): o botão é o .botao dos componentes; o aceitar, o principal */
+.escolha{display:flex;flex-wrap:wrap;gap:var(--espaco-3);margin:var(--espaco-5) 0}
+.escolha .botao.primario{background:var(--acento);border-color:var(--acento);color:var(--texto-sobre-acento)}
+.escolha .botao.primario:hover{background:var(--acento-hover);border-color:var(--acento-hover)}
+.escolha-estado{color:var(--texto-3);font-size:var(--letra-pequena)}

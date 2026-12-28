@@ -1,0 +1,204 @@
+/* O estilo do que é só do site (o topo, o menu e o rodapé, que valem também nos guias, na Política e nos Termos; as
+   blocos do simulador e o aviso de cookies; o Início tem a folha dele, assets/inicio/inicio.css), sobre os tokens (assets/design/tokens.css) e os
+   componentes (assets/design/componentes.css). Vem da prancheta aprovada (DEC-231) e do plano do site
+   novo (DEC-234). Só tokens: nenhum valor solto de cor, letra, letter-spacing ou tempo
+   (scripts/conferir/verificar_design.mjs confere esta folha). */
+
+html { scroll-padding-top: calc(var(--navh) + var(--espaco-4)); background: var(--fundo); }
+/* A letra ampliada: o que não cabe na linha quebra, em vez de alargar a página (o e-mail do rodapé, só quando precisa) */
+body { overflow-wrap: break-word; }
+a[href^="mailto:"] { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+img { max-width: 100%; display: block; }
+.miolo { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: var(--shell); padding-right: var(--shell); }
+
+/* O topo, o mesmo em todas as páginas (DEC-265): o logo, três destinos e a ação, "Marcar a reunião", sempre com o mesmo nome
+   e só com a borda (a cheia, em vermelho, é a da página). No Início, ele some no céu da casa e ganha fundo depois:
+   o data-fundo vem do assets/app/casa.js. */
+.site-topo {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--fundo); color: var(--texto);
+  padding-top: var(--borda-segura-topo);
+}
+.site-topo[data-fundo] { transition: background-color var(--tempo-medio) var(--easing), color var(--tempo-medio) var(--easing); }
+.vivo .site-topo { position: fixed; left: 0; right: 0; }
+.vivo .site-topo[data-fundo="casa"], .vivo .site-topo:not([data-fundo]) { background: transparent; }
+.site-topo__linha { display: flex; align-items: center; gap: var(--espaco-5); min-height: var(--navh); }
+.site-logo {
+  display: inline-flex; align-items: center; min-height: var(--alvo); margin-right: auto;
+  font-size: var(--letra-sub); font-weight: var(--peso-forte); letter-spacing: var(--ls-display);
+  color: var(--texto); text-decoration: none;
+}
+.site-logo__ponto { color: var(--acento); }
+/* O logo do rodapé na mesma cor do topo (os links do rodapé são mais apagados) */
+.site-rodape a.site-logo, .site-rodape a.site-logo:hover { color: var(--texto); }
+.site-menu { display: none; gap: var(--espaco-5); }
+.site-menu a, .site-folha a { color: var(--texto); text-decoration: none; }
+.site-menu a { display: inline-flex; align-items: center; min-height: var(--alvo); min-width: var(--alvo); font-size: var(--letra-nota); }
+.site-menu a:hover, .site-folha a:hover, .site-menu a[aria-current="page"], .site-folha a[aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; }
+.site-topo__acao { display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-4); border: var(--espessura-linha) solid currentColor; border-radius: var(--raio-1); color: var(--texto); font-size: var(--letra-nota); text-decoration: none; white-space: nowrap; }
+.site-topo__acao:hover { background: var(--texto); color: var(--fundo); }
+.site-folha { display: grid; padding: 0 0 var(--espaco-5); }
+.site-folha a { display: flex; align-items: center; min-height: var(--alvo-confortavel); border-bottom: var(--espessura-linha) solid var(--linha-suave); font-size: var(--letra-destaque); }
+@media (min-width: 64rem) { .site-menu { display: flex; } }
+/* O menu do celular, o mesmo em todas as páginas: um details, que abre e fecha sem JavaScript, com a folha por baixo
+   do topo; aberto, o botão diz "Fechar". Onde a página tem script, ele só melhora (tocar um destino fecha; o Esc
+   fecha e volta ao "Menu"). */
+/* Aberto, o menu cobre a tela inteira, com fundo inteiro, e a página por trás não rola */
+.site-topo:has(.site-menu-m[open]) { z-index: 25; background: var(--fundo) !important; transition: none; }
+@media (max-width: 63.99rem) { html:has(.site-menu-m[open]) { overflow: hidden; } }
+.site-menu-m > summary { list-style: none; cursor: pointer; padding: 0; border: 0; font-size: var(--letra-nota); font-weight: var(--peso-normal); letter-spacing: var(--ls-texto); text-transform: none; }
+.site-menu-m > summary::-webkit-details-marker { display: none; }
+.site-menu-m__fechar, .site-menu-m[open] .site-menu-m__abrir { display: none; }
+.site-menu-m[open] .site-menu-m__fechar { display: inline; }
+.site-menu-m > .site-folha { position: absolute; left: 0; right: 0; top: 100%; align-content: start; height: calc(100vh - var(--navh)); height: calc(100dvh - var(--navh) - var(--borda-segura-topo)); overflow: hidden auto; padding: var(--espaco-4) var(--shell) var(--espaco-7); background: var(--fundo); }
+.site-folha button { display: flex; align-items: center; width: 100%; min-height: var(--alvo-confortavel); padding: 0; border: 0; border-bottom: var(--espessura-linha) solid var(--linha-suave); background: none; color: var(--texto); font: inherit; font-size: var(--letra-destaque); letter-spacing: var(--ls-texto); text-align: left; cursor: pointer; }
+@media (min-width: 64rem) { .site-menu-m { display: none; } }
+@media (max-width: 43.99rem) { .site-topo__linha { gap: var(--espaco-4); } }
+/* Com a tela estreita (também pela letra ampliada), a chamada do topo sai, e fica no menu. A consulta é ao topo, e não à
+   tela: nela o rem é o da letra que a pessoa usa, e o que sai não recebe o foco do teclado */
+.site-topo { container-type: inline-size; }
+@container (max-width: 21.99rem) { .site-topo__acao { display: none; } }
+
+/* O corpo do simulador: os blocos, um embaixo do outro */
+.site-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-8); padding-top: var(--espaco-7); padding-bottom: var(--espaco-8); }
+.site-bloco { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
+.site-bloco > p, .site-bloco > h1, .site-bloco > h2 { margin: 0; }
+.site-bloco > .regua { margin: 0; }
+.site-promessa { max-width: 40rem; }
+
+.site-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-4); }
+
+/* Pular para o conteúdo: aparece só no foco do teclado */
+.pular { position: absolute; left: var(--espaco-2); top: var(--espaco-2); z-index: 30; transform: translateY(-200%); display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-4); background: var(--acento); color: var(--texto-sobre-acento); }
+.pular:focus { transform: none; }
+
+/* O rodapé, o mesmo em todas as páginas (DEC-265): quatro colunas em letra normal e, embaixo, as normas */
+.site-rodape { border-top: var(--espessura-linha) solid var(--linha); padding-top: var(--espaco-8); padding-bottom: calc(var(--espaco-7) + var(--espaco-7) + var(--borda-segura-baixo)); display: grid; gap: var(--espaco-7); color: var(--texto-2); font-size: var(--letra-nota); grid-template-columns: minmax(0, 1fr); }
+.cobre > .site-rodape { border-top: 0; }
+.site-rodape p { margin: 0; color: var(--texto-2); font-size: var(--letra-nota); max-width: 34ch; }
+.site-rodape .rotulo { margin: 0 0 var(--espaco-2); color: var(--texto); font-size: var(--letra-nota); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); text-transform: none; }
+.site-rodape ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.site-rodape a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); text-decoration: none; white-space: nowrap; }
+.site-rodape a:hover { color: var(--texto); text-decoration: underline; }
+.site-rodape a[href^="mailto:"] { white-space: normal; }
+.site-rodape__colunas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-6); }
+.site-rodape .certs-lista li { padding: var(--espaco-2) 0; }
+.site-rodape .certs-lista b { display: block; color: var(--texto); font-weight: var(--peso-medio); }
+.site-rodape #normas { padding-top: var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); }
+@media (min-width: 44rem) {
+  /* Duas colunas, e uma só quando a letra ampliada não cabe em duas */
+  .site-rodape__colunas { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(16rem, 50% - var(--espaco-6) / 2)), 1fr)); }
+  .site-rodape .site-normas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); }
+}
+@media (min-width: 64rem) {
+  .site-rodape { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); }
+  .site-rodape > :nth-child(n + 3) { grid-column: 1 / -1; }
+  .site-rodape .site-normas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* As quatro colunas na largura do conteúdo: o e-mail nunca quebra. Abaixo disso, duas a duas. A consulta é ao rodapé, e não à
+   tela: nela o rem é o da letra que a pessoa usa */
+.site-rodape { container-type: inline-size; }
+@container (min-width: 67.5rem) {
+  .site-rodape__colunas { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .site-rodape__colunas a[href^="mailto:"] { white-space: nowrap; }
+}
+
+/* O aviso de cookies: uma tira pequena, no papel claro, com as duas respostas do mesmo tamanho, do mesmo peso e da mesma
+   cor, na mesma linha (DEC-265) */
+.cookie {
+  position: fixed; z-index: 20; left: var(--shell); bottom: var(--espaco-4);
+  display: none; align-items: center; gap: var(--espaco-1) var(--espaco-4);
+  padding: var(--espaco-1) var(--espaco-1) var(--espaco-1) var(--espaco-4); border-radius: var(--raio-1);
+  background: var(--paper); color: var(--ink); font-size: var(--letra-pequena);
+}
+.cookie.show { display: flex; }
+.cookie p { margin: 0; }
+.cookie p { line-height: 1.35; }
+.cookie p a { color: inherit; text-underline-offset: .2em; white-space: nowrap; }
+.cookie .site-acoes { flex: none; flex-wrap: nowrap; gap: var(--espaco-1); }
+.cookie .botao { width: 5.75rem; padding: 0; border-color: var(--ink); color: var(--ink); font-size: var(--letra-pequena); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); text-transform: none; }
+.cookie .botao:hover { background: var(--ink); color: var(--paper); }
+.cookie :focus-visible { outline-color: var(--ink); }
+@media (max-width: 68.75rem) { .cookie { gap: var(--espaco-3); } .cookie .botao { width: 4.75rem; } }
+@media (max-width: 43.99rem) {
+  .cookie { left: 0; right: 0; bottom: 0; justify-content: space-between; border-radius: 0; padding: var(--espaco-1) var(--espaco-4) calc(var(--espaco-1) + var(--borda-segura-baixo)) var(--espaco-5); }
+  .cookie .botao { width: 4.25rem; }
+  .cookie { gap: var(--espaco-2); padding-left: var(--espaco-4); }
+  .cookie p { text-wrap: pretty; }
+}
+
+@media (max-width: 22.5rem) { .cookie { font-size: var(--letra-rotulo); } }
+
+/* O simulador (catalogo.html, a seção C da prancheta): os ambientes, a linha AVX por categoria, a conta embaixo e o
+   resumo. A linha está escrita no HTML; a quantidade em número, com os botões de tirar e somar do mesmo tamanho. */
+.sim { gap: var(--espaco-7); }
+.sim-montagem, .sim-resumo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-7); }
+.sim-ambientes .botao { max-width: 100%; white-space: normal; }
+.sim [hidden] { display: none; }
+.sim-ambientes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.sim-ambientes .botao[aria-pressed="true"] { border-color: var(--texto); background: var(--superficie-2); }
+.sim-novo { display: grid; justify-items: start; gap: var(--espaco-4); margin: 0; }
+.sim-novo .campo { width: 100%; max-width: 28rem; }
+/* O ambiente novo: o campo e o "Criar" na mesma linha; a ajuda fica embaixo dos dois */
+@media (min-width: 30rem) {
+  .sim-novo { grid-template-columns: minmax(0, 28rem) auto; justify-content: start; }
+  .sim-novo > #sim-vazio { grid-column: 1 / -1; }
+  .sim-novo > .botao { align-self: start; margin-top: calc(var(--letra-rotulo) * var(--altura-linha) + var(--espaco-2)); }
+}
+.sim-atual { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-3) var(--espaco-4); padding-top: var(--espaco-3); border-top: var(--espessura-linha) solid var(--linha); }
+.sim-atual p { margin: 0; overflow-wrap: anywhere; }
+.sim-atual b { color: var(--texto); font-weight: var(--peso-medio); }
+/* As categorias, em links: do alto da lista a qualquer uma num toque */
+.sim-atalhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-4); font-size: var(--letra-pequena); }
+@media (min-width: 44rem) { .sim-atalhos { display: flex; flex-wrap: wrap; column-gap: var(--espaco-5); } }
+.sim-novo .campo__entrada { width: 100%; }
+.sim-linha { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-7); }
+.sim-categoria { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
+.sim-categoria__topo { display: grid; gap: var(--espaco-2); max-width: 48rem; }
+.sim-categoria__topo p { margin: 0; }
+.sim-categoria__titulo { margin: 0; font-size: var(--letra-titulo); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-display); }
+.sim-categoria__topo b { color: var(--texto); font-weight: var(--peso-medio); }
+.sim-item__nome { margin: 0; font-size: var(--letra-corpo); line-height: var(--altura-linha); letter-spacing: var(--ls-texto); }
+.sim-item__texto { margin: 0; }
+.sim-item--tem .sim-item__nome { color: var(--texto); }
+.sim-item--tem { border-left: var(--regua-altura) solid var(--acento); padding-left: var(--espaco-3); }
+.sim-quantidade { display: flex; align-items: center; gap: var(--espaco-2); flex: none; }
+.sim-quantidade .botao { min-width: var(--alvo); padding: 0; }
+/* No celular, a linha do aparelho em duas partes: a foto com o nome inteiro, e embaixo o texto com a quantidade */
+@media (max-width: 43.99rem) {
+  .sim-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-2) var(--espaco-4); padding: var(--espaco-4) 0; }
+  .sim-item--tem { padding-left: var(--espaco-3); }
+  .sim-item > .lista__texto { display: contents; }
+  .sim-item > .avx3d-mini { grid-row: 1 / 3; }
+  .sim-item__nome { grid-column: 2 / -1; align-self: end; }
+  .sim-item__tecnico { grid-column: 2 / -1; align-self: start; }
+  .sim-item__texto { grid-column: 1 / 3; }
+}
+/* A linha estreita (a letra ampliada no celular): o texto e a quantidade descem, cada um na largura toda */
+.sim-categoria { container-type: inline-size; }
+@container (max-width: 18.9rem) {
+  .sim-item > .lista__texto { display: contents; }
+  .sim-item .sim-item__texto, .sim-item > .sim-quantidade { grid-column: 1 / -1; }
+  .sim-item > .sim-quantidade { justify-self: end; }
+}
+.sim-quantidade .numero { min-width: 3ch; text-align: center; font-weight: var(--peso-medio); }
+.sim-fim {
+  position: sticky; bottom: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-4);
+  padding: var(--espaco-4) 0 calc(var(--espaco-4) + var(--borda-segura-baixo));
+  border-top: var(--espessura-linha) solid var(--linha); background: var(--fundo);
+}
+.sim-fim p { margin: 0; }
+/* A barra do simulador: no celular, a conta (e a conversa) em cima, e o ambiente e o resumo na linha de baixo */
+.sim-barra { gap: var(--espaco-2) var(--espaco-4); }
+.sim-barra > p { flex: 1 1 auto; font-size: var(--letra-pequena); }
+.sim-barra__ambiente { flex: 1 1 8rem; min-width: 0; }
+.sim-barra__ambiente select { width: 100%; text-overflow: ellipsis; }
+@media (max-width: 43.99rem) { .sim-barra { padding: var(--espaco-3) 0 calc(var(--espaco-3) + var(--borda-segura-baixo)); } .sim-barra__ambiente { order: 1; } .sim-barra > .botao { order: 2; } .sim-barra > p { flex-basis: 60%; } }
+@media (min-width: 44rem) { .sim-barra__ambiente { order: -1; flex: 0 1 16rem; } }
+.sim-resumo .aviso, .sim .aviso { max-width: 48rem; }
+.sim-resumo__ambientes { display: grid; gap: var(--espaco-6); }
+.sim-resumo__ambientes h3 { margin: 0; }
+.sim-resumo > p { margin: 0; }

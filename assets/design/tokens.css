@@ -1,0 +1,206 @@
+/* Os tokens de design da AVX: a única fonte de cor, tamanho de letra, espaço, raio, sombra e tempo do site, dos guias e
+   do material (a AVX fica só com o site, DEC-221). Os outros arquivos só usam var(--...).
+
+   Vêm do padrão de marca (CLAUDE.md deste repositório) e da pesquisa de design da AVX
+   (DEC-142 a DEC-144, no DECISOES.md da raiz). Quem confere: scripts/conferir/verificar_design.mjs (contraste par por par,
+   tamanhos e valores fora dos tokens) e scripts/conferir/verificar_site.mjs (paleta e letter-spacing).
+
+   A superfície vem do <html>, sempre no escuro da marca (DEC-143):
+     data-superficie="site"     o site e os guias;
+     data-superficie="material" o material de vendas (DEC-177). */
+
+:root {
+  /* A paleta da marca (fixa; nunca muda com o modo) */
+  --ink: #0B0B0C;
+  --ink-soft: #141416;
+  --panel: #111113;
+  --paper: #F0EDE7;
+  --bone: #ECE8E1;
+  --bone-dim: #B6B2AA;
+  --ash: #8D8980;
+  --avx: #DA291C;          /* Vermelho AVX, o acento único; nunca como texto pequeno (cerca de 4:1) */
+  --avx-hover: #C1241A;
+
+  /* As cores de estado são de interface, não de marca (o alerta separado do acento; pesquisa, seções 5 e 9).
+     Vão sempre como fundo de um selo, com o texto em --ink e a palavra do estado escrita. */
+  --estado-alerta: #F0A89F;
+  --estado-ok: #9FE0B4;
+  --estado-neutro: #B6B2AA;
+
+  /* O aplicativo da demonstração (assets/app/, DEC-265), na versão noturna, ao lado da casa: são cores de interface, não
+     de marca. O âmbar é a luz acesa (a faixa de cada luz), sempre com a letra em --ink. */
+  --app-fundo: #131315;
+  --app-cartao: #202023;
+  --app-botao: #333337;
+  --app-corpo: #050506;
+  --app-luz: #E9C69A;
+  /* A cor do ícone de cada tipo de aparelho, aceso (DEC-266) */
+  --app-cor-cortina: #B9A7E0;
+  --app-cor-ar: #8FC3E8;
+  --app-cor-porta: #9CCFA6;
+  --app-cor-tela: #8FB4F0;
+  --app-raio: 16px;
+  --app-raio-celular: 44px;
+  --app-raio-folha: 22px;
+  --app-largura: 300px;
+  --app-largura-ipad: 272px;
+  --app-folha: 148px;
+
+  /* O modo escuro (o da marca), que vale quando nada diz outra coisa */
+  --fundo: var(--ink);
+  --superficie: var(--panel);
+  --superficie-2: var(--ink-soft);
+  --texto: var(--bone);
+  --texto-2: var(--bone-dim);
+  --texto-3: var(--ash);
+  --linha: rgba(236, 232, 225, .12);
+  --linha-suave: rgba(236, 232, 225, .07);
+  --borda-controle: rgba(236, 232, 225, .5);   /* a borda de um controle precisa de 3:1 (WCAG 1.4.11) */
+  --acento: var(--avx);
+  --acento-hover: var(--avx-hover);
+  --texto-sobre-acento: #FFFFFF;
+  --texto-sobre-estado: var(--ink);
+  --foco: var(--bone);
+  color-scheme: dark;
+
+  /* A letra: a Inter do próprio site (assets/fontes), com os números de largura igual onde o número muda */
+  --fonte: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --numeros-iguais: 'tnum' 1;
+  --peso-leve: 300;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 600;
+  --peso-leitura: 400;       /* o texto longo dos guias e dos documentos legais (DEC-238; era 300, o --peso-leve) */
+  /* A escala (o menor é 12 px, o piso da conferência) */
+  --letra-rotulo: .75rem;    /* 12 px: rótulos e eyebrows, sempre com letter-spacing largo */
+  --letra-pequena: .875rem;  /* 14 px */
+  --letra-corpo: 1rem;       /* 16 px: o texto corrido; nos campos, evita o zoom do iPhone */
+  --letra-destaque: 1.25rem; /* 20 px */
+  --letra-titulo: clamp(1.5rem, 4vw, 2rem);
+  --letra-display: clamp(2.4rem, 7vw, 4.6rem);
+  /* O cartaz e a cena (DEC-265): só no Início, sobre a imagem na tela inteira */
+  --letra-cartaz: clamp(3.5rem, 15vw - 4.5rem, 10rem);     /* só o h1; o teto não deixa o ponto chegar no aplicativo */
+  --letra-cartaz-baixo: clamp(3.5rem, 9vw, 7rem);   /* o h1 na tela baixa */
+  --letra-cartaz-em-pe: clamp(2.5rem, 13vw, 8rem);  /* o h1 no celular e no iPad em pé */
+  --letra-cena: clamp(2.375rem, 3.6vw, 3.75rem);    /* o título de cada parada e de cada seção: até 2 linhas */
+  --letra-cena-celular: clamp(1.75rem, 8.4vw, 2.375rem);
+  --letra-nome: clamp(1.625rem, min(4vw, 6.4svh), 4rem);     /* os nomes das residências: a lista cabe numa tela */
+  --letra-valor: clamp(1.5rem, 2.4vw, 2.25rem);
+  --letra-sub: 1.375rem;
+  --letra-fala: clamp(1.0625rem, 1.25vw, 1.25rem);  /* o parágrafo ao lado da cena */
+  --letra-nota: .9375rem;
+  --altura-linha-cena: 1.02;
+  --altura-linha: 1.5;
+  --altura-linha-titulo: 1.1;
+  /* O letter-spacing só na escala fechada da marca */
+  --ls-display: -.025em;
+  --ls-cena: -.04em;         /* só o título grande do Início (DEC-265) */
+  --ls-cartaz: -.055em;      /* só o h1 do Início (DEC-265) */
+  --ls-texto: .02em;
+  --ls-botao: .1em;
+  --ls-rotulo: .2em;
+  --ls-eyebrow: .26em;
+
+  /* O espaço, em passos de 4 px */
+  --espaco-1: .25rem;
+  --espaco-2: .5rem;
+  --espaco-3: .75rem;
+  --espaco-4: 1rem;
+  --espaco-5: 1.5rem;
+  --espaco-6: 2rem;
+  --espaco-7: 3rem;
+  --espaco-8: 4rem;
+
+  /* O tamanho dos alvos: 44 px no mínimo (pesquisa, seção 5) */
+  --alvo: 44px;
+  --alvo-confortavel: 52px;
+
+  /* Raio, linha e sombra: a marca é reta e sem sombra; o raio só arredonda o que se toca */
+  --raio-1: 2px;
+  --raio-2: 6px;
+  --raio-total: 999px;
+  --espessura-linha: 1px;
+  --espessura-foco: 2px;
+  --sombra: none;
+  --regua-largura: 58px;
+  --regua-altura: 2px;
+
+  /* O movimento: curto, com o easing da marca; zera quando o celular pede menos movimento (DEC-144) */
+  --easing: cubic-bezier(.4, 0, 0, 1);
+  --tempo-curto: 160ms;
+  --tempo-medio: 280ms;
+  /* A casa do Início (DEC-265): a luz que acende, a cortina que corre, a troca de parada e a imagem que assenta */
+  --tempo-luz: 900ms;
+  --tempo-cortina: 1400ms;
+  --tempo-cena: 700ms;
+  --tempo-assentar: 2600ms;
+  --easing-assentar: cubic-bezier(.16, 1, .3, 1);
+
+  /* O layout */
+  --max: 1320px;
+  --max-cena: 1560px;        /* o Início, sobre a imagem na tela inteira (DEC-265) */
+  /* O véu escuro entre a imagem e o texto: o --ink em cada força (DEC-265) */
+  --veu-forte: rgba(11, 11, 12, .86);
+  --veu-medio: rgba(11, 11, 12, .66);
+  --veu-leve: rgba(11, 11, 12, .4);
+  --veu-nada: rgba(11, 11, 12, 0);
+  --navh: 64px;
+  --shell: clamp(1.25rem, 5vw, 6.5rem);
+  --borda-segura-topo: env(safe-area-inset-top, 0px);
+  --borda-segura-baixo: env(safe-area-inset-bottom, 0px);
+  --borda-segura-direita: env(safe-area-inset-right, 0px);
+
+  /* O material de vendas (DEC-177, DEC-264): folhas A4 em pé, 794 × 1123 px (210 × 297 mm no PDF; 1 px = 0,75 pt). */
+  --material-largura: 794px;
+  --material-altura: 1123px;
+  --material-margem: 64px;
+  --letra-material-rotulo: .75rem;      /* 9 pt: o cabeçalho, o rodapé, as legendas, as fontes e o alto das tabelas */
+  --letra-material-tabela: .8125rem;    /* 9,75 pt: as tabelas */
+  --letra-material-corpo: .9rem;        /* 10,8 pt: o texto */
+  --letra-material-sub: 1rem;           /* 12 pt: os títulos dentro da página */
+  --letra-material-destaque: 1.0625rem; /* 12,75 pt: a abertura de cada capítulo */
+  --letra-material-titulo: 1.875rem;    /* 22,5 pt: o título da página */
+  --letra-material-display: 2.125rem;   /* 25,5 pt: o título da capa */
+}
+
+/* A faixa clara (DEC-259, DEC-265): o papel da marca. No Início, um bloco só, no fim (data-faixa="clara"): a manhã,
+   depois da noite na casa. No material, a folha de tabela. Não é um modo do site: a página continua escura, e aparelho branco nunca
+   entra numa faixa clara. Os mesmos nomes do escuro, com o contraste conferido pelo scripts/conferir/verificar_design.mjs. */
+[data-faixa="clara"] {
+  --fundo: var(--paper);
+  --superficie: #FFFFFF;
+  --superficie-2: #FFFFFF;
+  --texto: var(--ink);
+  --texto-2: rgba(11, 11, 12, .78);
+  --texto-3: rgba(11, 11, 12, .7);
+  --linha: rgba(11, 11, 12, .18);
+  --linha-suave: rgba(11, 11, 12, .1);
+  --borda-controle: rgba(11, 11, 12, .55);
+  --foco: var(--ink);
+}
+
+/* A faixa escura dentro de uma folha clara do material (DEC-264): os aparelhos em 3D são brancos e só aparecem no escuro. */
+[data-faixa="escura"] {
+  --fundo: var(--ink);
+  --superficie: var(--panel);
+  --superficie-2: var(--ink-soft);
+  --texto: var(--bone);
+  --texto-2: var(--bone-dim);
+  --texto-3: var(--ash);
+  --linha: rgba(236, 232, 225, .12);
+  --linha-suave: rgba(236, 232, 225, .07);
+  --borda-controle: rgba(236, 232, 225, .5);
+  --foco: var(--bone);
+}
+
+/* Menos movimento: saem as animações, não o conteúdo */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tempo-curto: 0ms;
+    --tempo-medio: 0ms;
+    --tempo-luz: 0ms;
+    --tempo-cortina: 0ms;
+    --tempo-cena: 0ms;
+    --tempo-assentar: 0ms;
+  }
+}

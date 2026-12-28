@@ -1,0 +1,1927 @@
+{
+ "sobre": "O manifesto das imagens da casa do Início (DEC-265). As paradas: a ordem das camadas (a primeira é a base), o texto alternativo, o foco (o lado da imagem deitada que fica à vista: deitada, celular e iPad em pé, onde não houver a imagem em pé) e o aparelho, em % da imagem ('pe' é a posição na imagem em pé). Os arquivos: gerados pelo scripts/fotos/casa_imagens.py. Só 'render' vai ao ar.",
+ "paradas": {
+  "exterior": {
+   "camadas": [
+    "base",
+    "dentro",
+    "jardim"
+   ],
+   "foco": "50,72,66",
+   "alt": "Casa térrea ao entardecer, com a sala e a cozinha acesas atrás do vidro e refletidas na piscina"
+  },
+  "entrada": {
+   "camadas": [
+    "base",
+    "fechada-base",
+    "luz",
+    "fechada-luz"
+   ],
+   "foco": "50,58,50",
+   "alt": "Entrada da casa com um banco diante do painel de madeira e a porta aberta para o jardim",
+   "aparelho": {
+    "nome": "AVX-MMWave",
+    "x": 53.8,
+    "y": 24.8,
+    "pe": {
+     "x": 51.1,
+     "y": 27.6
+    }
+   },
+   "troca": "fechada-base"
+  },
+  "living": {
+   "camadas": [
+    "aberta",
+    "fechada",
+    "sanca",
+    "fechada-sanca"
+   ],
+   "troca": "fechada",
+   "foco": "50,52,50",
+   "alt": "Sala de estar ao entardecer, com janelas do piso ao teto e a sala de jantar ao fundo",
+   "aparelho": {
+    "nome": "AVX-Curtain",
+    "x": 51.7,
+    "y": 30.0,
+    "pe": {
+     "x": 45.4,
+     "y": 27.5
+    }
+   }
+  },
+  "cozinha": {
+   "camadas": [
+    "base",
+    "pend",
+    "jantar",
+    "bancada"
+   ],
+   "foco": "50,60,50",
+   "alt": "Cozinha com ilha de pedra e pendentes acesos, aberta para a mesa de jantar",
+   "aparelho": {
+    "nome": "AVX-Touchpad",
+    "x": 48.3,
+    "y": 53.3,
+    "pe": {
+     "x": 47.5,
+     "y": 33.7
+    }
+   }
+  },
+  "cinema": {
+   "camadas": [
+    "base",
+    "aberta-base",
+    "sanca",
+    "tela",
+    "aberta-sanca",
+    "aberta-tela"
+   ],
+   "foco": "50,66,50",
+   "alt": "Sala à noite, com a luz baixa e a tela acesa",
+   "aparelho": {
+    "nome": "AVX-IP",
+    "x": 70.5,
+    "y": 62.4,
+    "pe": {
+     "x": 61.3,
+     "y": 43.7
+    }
+   },
+   "troca": "aberta-base"
+  },
+  "suite": {
+   "camadas": [
+    "base",
+    "abajur",
+    "rodape"
+   ],
+   "foco": "50,58,50",
+   "alt": "Suíte à noite, com os abajures e a luz embaixo da cama acesos",
+   "aparelho": {
+    "nome": "AVX-H&T",
+    "x": 74.4,
+    "y": 38.8,
+    "pe": {
+     "x": 71.6,
+     "y": 33.4
+    }
+   }
+  },
+  "banheiro": {
+   "camadas": [
+    "base",
+    "espelho",
+    "noite"
+   ],
+   "foco": "50,60,50",
+   "alt": "Bancada do banheiro com duas cubas, o espelho iluminado e as teclas e tomadas de vidro branco na parede",
+   "aparelho": {
+    "nome": "AVX-Socket",
+    "x": 65.8,
+    "y": 48.2,
+    "pe": {
+     "x": 61.5,
+     "y": 40.6
+    }
+   }
+  },
+  "central": {
+   "camadas": [
+    "base",
+    "nicho"
+   ],
+   "foco": "50,55,50",
+   "alt": "Nicho ventilado de madeira, com a Central de Controle branca e a rede da casa",
+   "aparelho": {
+    "nome": "AVX-Pro-Server",
+    "x": 59.0,
+    "y": 46.1,
+    "pe": {
+     "x": 51.2,
+     "y": 37.4
+    }
+   }
+  },
+  "casa-viva": {
+   "camadas": [
+    "base",
+    "sala",
+    "cozinha",
+    "entrada",
+    "suite",
+    "banheiro",
+    "varanda"
+   ],
+   "foco": "50,50,50",
+   "alt": "A casa inteira vista de cima, sem o telhado, com cada ambiente e a piscina acesos"
+  }
+ },
+ "arquivos": {
+  "banheiro-base": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 9649,
+      "webp": 10606
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 16186,
+      "webp": 18030
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 22047,
+      "webp": 26308
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 7797,
+      "webp": 8506
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 11814,
+      "webp": 13496
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 15276,
+      "webp": 18540
+     }
+    ]
+   }
+  },
+  "banheiro-espelho": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 8384,
+      "webp": 10070
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 13879,
+      "webp": 17016
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 18607,
+      "webp": 24172
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 7081,
+      "webp": 8752
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 10878,
+      "webp": 13756
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 14025,
+      "webp": 18234
+     }
+    ]
+   }
+  },
+  "banheiro-noite": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 8185,
+      "webp": 9056
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 13509,
+      "webp": 15722
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 18050,
+      "webp": 22516
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 7573,
+      "webp": 8254
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 11172,
+      "webp": 12992
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 14704,
+      "webp": 17494
+     }
+    ]
+   }
+  },
+  "casa-viva-banheiro": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 907,
+      "webp": 2398
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 1301,
+      "webp": 4962
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 1676,
+      "webp": 7578
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 841,
+      "webp": 2022
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 1091,
+      "webp": 3678
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 1331,
+      "webp": 5222
+     }
+    ]
+   }
+  },
+  "casa-viva-base": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 10530,
+      "webp": 11256
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 17551,
+      "webp": 19572
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 23513,
+      "webp": 28202
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 9188,
+      "webp": 9658
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 13653,
+      "webp": 15294
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 18240,
+      "webp": 20862
+     }
+    ]
+   }
+  },
+  "casa-viva-cozinha": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 5185,
+      "webp": 7858
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 8313,
+      "webp": 13404
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 11080,
+      "webp": 18910
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 4089,
+      "webp": 6240
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 5883,
+      "webp": 9818
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 7648,
+      "webp": 13122
+     }
+    ]
+   }
+  },
+  "casa-viva-entrada": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 2181,
+      "webp": 4000
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 3403,
+      "webp": 7680
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 4633,
+      "webp": 11556
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 1896,
+      "webp": 3272
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 2615,
+      "webp": 5582
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 3290,
+      "webp": 7710
+     }
+    ]
+   }
+  },
+  "casa-viva-sala": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 4906,
+      "webp": 7082
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 8016,
+      "webp": 12360
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 10666,
+      "webp": 17576
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 3881,
+      "webp": 5762
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 5660,
+      "webp": 8972
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 7569,
+      "webp": 12220
+     }
+    ]
+   }
+  },
+  "casa-viva-suite": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 2561,
+      "webp": 4530
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 3864,
+      "webp": 8374
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 5287,
+      "webp": 12392
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 2129,
+      "webp": 3772
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 3043,
+      "webp": 6342
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 3942,
+      "webp": 8832
+     }
+    ]
+   }
+  },
+  "casa-viva-varanda": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 7295,
+      "webp": 8914
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 11977,
+      "webp": 15780
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 15900,
+      "webp": 22194
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 6751,
+      "webp": 8080
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 9896,
+      "webp": 12900
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 12725,
+      "webp": 16964
+     }
+    ]
+   }
+  },
+  "central-base": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 19884,
+      "webp": 23368
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 35587,
+      "webp": 40852
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 48901,
+      "webp": 58240
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 17549,
+      "webp": 20068
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 29064,
+      "webp": 32342
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 38686,
+      "webp": 45228
+     }
+    ]
+   }
+  },
+  "central-nicho": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 17136,
+      "webp": 26500
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 32395,
+      "webp": 45822
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 45970,
+      "webp": 65426
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 12128,
+      "webp": 18050
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 20557,
+      "webp": 28794
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 28116,
+      "webp": 39522
+     }
+    ]
+   }
+  },
+  "cinema-aberta-base": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 8177,
+      "webp": 8342
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 14678,
+      "webp": 15484
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 19998,
+      "webp": 22594
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 5954,
+      "webp": 6384
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 8879,
+      "webp": 10512
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 11700,
+      "webp": 14534
+     }
+    ]
+   }
+  },
+  "cinema-aberta-sanca": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 10456,
+      "webp": 11942
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 18587,
+      "webp": 21040
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 24872,
+      "webp": 30210
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 8826,
+      "webp": 10136
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 13442,
+      "webp": 16018
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 17469,
+      "webp": 22038
+     }
+    ]
+   }
+  },
+  "cinema-aberta-tela": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 11006,
+      "webp": 12152
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 18773,
+      "webp": 20756
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 25228,
+      "webp": 29970
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 7962,
+      "webp": 8818
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 12027,
+      "webp": 13614
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 15381,
+      "webp": 18486
+     }
+    ]
+   }
+  },
+  "cinema-base": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 8814,
+      "webp": 9200
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 15429,
+      "webp": 16672
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 20975,
+      "webp": 25052
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 6028,
+      "webp": 6714
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 9097,
+      "webp": 10822
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 11988,
+      "webp": 15084
+     }
+    ]
+   }
+  },
+  "cinema-sanca": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 11538,
+      "webp": 12714
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 20493,
+      "webp": 22546
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 28132,
+      "webp": 32892
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 9474,
+      "webp": 10678
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 14430,
+      "webp": 16798
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 18916,
+      "webp": 23244
+     }
+    ]
+   }
+  },
+  "cinema-tela": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 10755,
+      "webp": 11838
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 18365,
+      "webp": 20104
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 24904,
+      "webp": 29234
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 7659,
+      "webp": 8354
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 11627,
+      "webp": 13168
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 14907,
+      "webp": 17760
+     }
+    ]
+   }
+  },
+  "cozinha-bancada": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 9246,
+      "webp": 11470
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 15571,
+      "webp": 19956
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 21350,
+      "webp": 29268
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 6014,
+      "webp": 8076
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 9355,
+      "webp": 12870
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 11947,
+      "webp": 17210
+     }
+    ]
+   }
+  },
+  "cozinha-base": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 11557,
+      "webp": 12276
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 20865,
+      "webp": 22152
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 28809,
+      "webp": 32460
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 13885,
+      "webp": 14910
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 21867,
+      "webp": 23742
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 29051,
+      "webp": 32354
+     }
+    ]
+   }
+  },
+  "cozinha-jantar": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 14617,
+      "webp": 19700
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 26496,
+      "webp": 33776
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 36162,
+      "webp": 47580
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 11795,
+      "webp": 14932
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 17972,
+      "webp": 22506
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 23284,
+      "webp": 29858
+     }
+    ]
+   }
+  },
+  "cozinha-pend": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 8267,
+      "webp": 9712
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 13989,
+      "webp": 17106
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 18807,
+      "webp": 24836
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 6570,
+      "webp": 8032
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 9625,
+      "webp": 12592
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 12658,
+      "webp": 16928
+     }
+    ]
+   }
+  },
+  "entrada-base": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 10783,
+      "webp": 12754
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 17954,
+      "webp": 21918
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 24478,
+      "webp": 31026
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 8948,
+      "webp": 10226
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 13591,
+      "webp": 16274
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 18105,
+      "webp": 22258
+     }
+    ]
+   }
+  },
+  "entrada-fechada-base": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 1439,
+      "webp": 2536
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 2341,
+      "webp": 5416
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 2911,
+      "webp": 8260
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 1079,
+      "webp": 2082
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 1464,
+      "webp": 3750
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 1858,
+      "webp": 5452
+     }
+    ]
+   }
+  },
+  "entrada-fechada-luz": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 13962,
+      "webp": 17726
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 24471,
+      "webp": 30622
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 33888,
+      "webp": 43616
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 14568,
+      "webp": 16236
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 23565,
+      "webp": 25538
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 30598,
+      "webp": 34170
+     }
+    ]
+   }
+  },
+  "entrada-luz": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 13864,
+      "webp": 16640
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 23662,
+      "webp": 28606
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 32547,
+      "webp": 39938
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 13939,
+      "webp": 15528
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 22342,
+      "webp": 24466
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 28910,
+      "webp": 32234
+     }
+    ]
+   }
+  },
+  "exterior-base": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 32856,
+      "webp": 40958
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 60331,
+      "webp": 75484
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 82145,
+      "webp": 103676
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 19214,
+      "webp": 23760
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 31616,
+      "webp": 40014
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 40909,
+      "webp": 52854
+     }
+    ]
+   }
+  },
+  "exterior-dentro": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 17630,
+      "webp": 27264
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 31004,
+      "webp": 46970
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 41646,
+      "webp": 61098
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 10357,
+      "webp": 15812
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 16451,
+      "webp": 25092
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 21108,
+      "webp": 31284
+     }
+    ]
+   }
+  },
+  "exterior-jardim": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 10335,
+      "webp": 13496
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 17451,
+      "webp": 22962
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 22987,
+      "webp": 31106
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 6364,
+      "webp": 8028
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 9545,
+      "webp": 12794
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 12355,
+      "webp": 16758
+     }
+    ]
+   }
+  },
+  "living-aberta": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 35369,
+      "webp": 46420
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 63941,
+      "webp": 79244
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 87598,
+      "webp": 112740
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 21993,
+      "webp": 28940
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 34520,
+      "webp": 43922
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 45532,
+      "webp": 57992
+     }
+    ]
+   }
+  },
+  "living-fechada": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 13858,
+      "webp": 17116
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 23782,
+      "webp": 28766
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 31738,
+      "webp": 38650
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 9575,
+      "webp": 12394
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 14593,
+      "webp": 18624
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 18894,
+      "webp": 24134
+     }
+    ]
+   }
+  },
+  "living-fechada-sanca": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 12508,
+      "webp": 16036
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 21284,
+      "webp": 26796
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 28957,
+      "webp": 37406
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 9485,
+      "webp": 11690
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 14422,
+      "webp": 18614
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 18682,
+      "webp": 24186
+     }
+    ]
+   }
+  },
+  "living-sanca": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 9805,
+      "webp": 13146
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 16307,
+      "webp": 21828
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 21922,
+      "webp": 30466
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 7845,
+      "webp": 10124
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 11762,
+      "webp": 15770
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 15104,
+      "webp": 20824
+     }
+    ]
+   }
+  },
+  "suite-abajur": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 14081,
+      "webp": 18008
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 24915,
+      "webp": 30886
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 34357,
+      "webp": 44522
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 9395,
+      "webp": 11844
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 14666,
+      "webp": 18614
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 19573,
+      "webp": 25248
+     }
+    ]
+   }
+  },
+  "suite-base": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 13797,
+      "webp": 16128
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 25279,
+      "webp": 28940
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 35127,
+      "webp": 42300
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 12083,
+      "webp": 12628
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 18886,
+      "webp": 20036
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 25159,
+      "webp": 27814
+     }
+    ]
+   }
+  },
+  "suite-rodape": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 8687,
+      "webp": 10780
+     },
+     {
+      "l": 1920,
+      "a": 1200,
+      "avif": 15245,
+      "webp": 18914
+     },
+     {
+      "l": 2400,
+      "a": 1500,
+      "avif": 21117,
+      "webp": 27710
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 6135,
+      "webp": 7668
+     },
+     {
+      "l": 1120,
+      "a": 1493,
+      "avif": 9323,
+      "webp": 12192
+     },
+     {
+      "l": 1350,
+      "a": 1800,
+      "avif": 12174,
+      "webp": 16476
+     }
+    ]
+   }
+  }
+ },
+ "movimento": {
+  "living": {
+   "quadros": 12,
+   "camadas": [
+    "base",
+    "sanca"
+   ],
+   "bytes": {
+    "deitada": 508565,
+    "em-pe": 294894
+   }
+  },
+  "cinema": {
+   "quadros": 8,
+   "camadas": [
+    "base",
+    "sanca",
+    "tela"
+   ],
+   "bytes": {
+    "deitada": 293086,
+    "em-pe": 182529
+   }
+  },
+  "entrada": {
+   "quadros": 8,
+   "camadas": [
+    "base",
+    "luz"
+   ],
+   "bytes": {
+    "deitada": 166179,
+    "em-pe": 130644
+   }
+  }
+ }
+}

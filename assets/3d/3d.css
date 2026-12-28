@@ -1,0 +1,15 @@
+/* O lugar do 3D dos aparelhos no simulador (DEC-239), só com os tokens. A imagem fixa e o 3D ocupam o mesmo espaço, já
+   reservado no HTML: nada pula quando o 3D chega (CLS zero). No Início, o lugar do aparelho é do assets/inicio/inicio.css. */
+.avx3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; pointer-events: none; }
+.avx3d--pronto > .avx3d__canvas { opacity: 1; }
+.avx3d--pronto > img { visibility: hidden; }
+
+/* O simulador: a imagem do aparelho ao lado do nome, que vira 3D ao tocar (o mesmo lugar e o mesmo tamanho) */
+.avx3d-mini { position: relative; flex: none; width: calc(var(--espaco-8) + var(--espaco-2)); height: calc(var(--espaco-8) + var(--espaco-2)); padding: 0; overflow: hidden;
+  border: var(--espessura-linha) solid var(--linha-suave); border-radius: var(--raio-2); background: var(--superficie);
+  cursor: zoom-in; touch-action: pan-y; color: inherit; font: inherit; }
+.avx3d-mini img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.avx3d-mini[aria-pressed="true"] { cursor: grab; border-color: var(--texto); }
+.avx3d-mini:focus-visible { outline: var(--espessura-foco) solid var(--foco); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .avx3d__canvas { transition: none; } }

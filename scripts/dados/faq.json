@@ -1,0 +1,85 @@
+{
+  "_sobre": "FAQ da página inicial, gerado do maria/conhecimento.md (as respostas com site: sim ou só) por node scripts/conferir/maria_conhecimento.mjs --faq scripts/dados/faq.json. Não edite à mão: mude a resposta no conhecimento, no mesmo PR (DEC-203).",
+  "respostas": [
+    {
+      "id": "R-001",
+      "pergunta": "O que é a AVX?",
+      "resposta": "A AVX faz automação residencial Bespoke: um sistema desenhado para a planta e o jeito de viver de cada casa, que une iluminação, cortinas e persianas, climatização, multimídia e segurança, num só sistema. A tecnologia some na arquitetura; fica o resultado."
+    },
+    {
+      "id": "R-002",
+      "pergunta": "Onde a AVX atende?",
+      "resposta": "A AVX é sediada em Florianópolis (SC) e está presente na maioria das cidades do Sul do Brasil. Para uma cidade mais longe, a equipe explica na reunião como chega até lá."
+    },
+    {
+      "id": "R-003",
+      "pergunta": "A instalação precisa de obra?",
+      "resposta": "Instalação sem obras, em média 7 dias úteis, feita por parceiros credenciados pela AVX."
+    },
+    {
+      "id": "R-004",
+      "pergunta": "Qual é a garantia?",
+      "resposta": "São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação e as atualizações testadas; o que fica fora vai escrito na proposta e no contrato."
+    },
+    {
+      "id": "R-005",
+      "pergunta": "A casa funciona sem internet?",
+      "resposta": "Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, para só o acesso de fora de casa; o interruptor da parede funciona sempre. Os assistentes de voz de terceiros dependem da internet deles."
+    },
+    {
+      "id": "R-006",
+      "pergunta": "Onde ficam os dados da casa?",
+      "resposta": "Os dados da casa ficam na própria casa, na Central, sem cópia fora dela. Sai só o necessário para o acesso de fora de casa, e quem mora decide. As dúvidas de privacidade vão ao privacidade@avxautomacao.com.br."
+    },
+    {
+      "id": "R-007",
+      "pergunta": "Como se comanda a casa?",
+      "resposta": "A casa responde pelo app no celular, pela voz e por um toque no interruptor. Os assistentes de voz e os sistemas de som entram como compatibilidade, sem vínculo oficial com as marcas."
+    },
+    {
+      "id": "R-009",
+      "pergunta": "Qual é o melhor momento para começar?",
+      "resposta": "O melhor momento é o projeto executivo, com o elétrico e o luminotécnico, antes do forro e da marcenaria. Com a casa pronta também é possível: por isso há uma visita técnica antes da proposta."
+    },
+    {
+      "id": "R-011",
+      "pergunta": "Tem mensalidade?",
+      "resposta": "O projeto e a instalação são pagos uma vez, e a AVX não cobra mensalidade. O acesso de fora de casa usa um serviço opcional, pago direto a quem o oferece. 5 anos de garantia com check-ups anuais inclusos."
+    },
+    {
+      "id": "R-015",
+      "pergunta": "A AVX atende incorporadoras?",
+      "resposta": "Na incorporadora, a AVX faz uma proposta por empreendimento, e cada unidade é uma casa, entregue ao morador final. A equipe da AVX trata do empreendimento na reunião."
+    },
+    {
+      "id": "R-016",
+      "pergunta": "Quais são as certificações da AVX?",
+      "resposta": "A AVX tem as certificações ISO 9001 e ISO 27001. NR-10, NBR 5410, LGPD, as práticas do PMI (PMBOK), os projetos compatíveis com LEED e o Padrão AVX, o selo de qualidade próprio, são normas e métodos que a AVX segue, não certificações."
+    },
+    {
+      "id": "R-019",
+      "pergunta": "Quanto custa a automação da AVX?",
+      "resposta": "Cada projeto é desenhado para a casa, por isso o valor vem numa proposta, depois de uma visita técnica (na casa pronta) ou do estudo da planta (na obra). A conversa começa pelo formulário do site."
+    },
+    {
+      "id": "R-020",
+      "pergunta": "A AVX trabalha com o meu arquiteto?",
+      "resposta": "Sim. A AVX trabalha junto do arquiteto ou do decorador desde o projeto executivo, com um ponto único de contato e as mudanças por escrito."
+    },
+    {
+      "id": "R-021",
+      "pergunta": "O que a automação da AVX controla?",
+      "resposta": "Iluminação, Cortinas & Persianas, Climatização, Multimídia, AI Security e Elétrica & Acabamentos, ligados à Central de Controle."
+    },
+    {
+      "id": "R-022",
+      "pergunta": "Como pedir uma proposta?",
+      "resposta": "Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde e combina a conversa sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF, com validade de 15 dias."
+    },
+    {
+      "id": "R-023",
+      "pergunta": "A AVX faz automação comercial?",
+      "resposta": "A AVX faz automação residencial: casas e apartamentos, prontos, em obra ou na planta. Para outro tipo de projeto, escreva pelo formulário do site, na opção \"Outro\"."
+    }
+  ]
+}

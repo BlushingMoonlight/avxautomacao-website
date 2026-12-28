@@ -1,0 +1,21 @@
+# Modelo padrão da operação. O .env.example fica de fora do ignore.
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+dist/
+build/
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc
+
+# Deste site: as pastas de saída dos testes e das Actions
+material-pdf/
+telas-guias/
+telas-3d/
+telas-inicio/
+telas-conversa/
+_antes/
+_capturas/

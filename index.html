@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-superficie="site">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<!-- A imagem da abertura, uma por formato de tela, pedida antes de tudo (scripts/montar/casa_montar.mjs) -->
+<!-- casa:preload -->
+<link rel="preload" as="image" type="image/avif" media="(orientation: portrait)" imagesrcset="assets/casa/exterior-base-pe-800.avif 800w, assets/casa/exterior-base-pe-1120.avif 1120w, assets/casa/exterior-base-pe-1350.avif 1350w" imagesizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="(orientation: landscape)" imagesrcset="assets/casa/exterior-base-1280.avif 1280w, assets/casa/exterior-base-1920.avif 1920w, assets/casa/exterior-base-2400.avif 2400w" imagesizes="max(100vw, 160vh)" fetchpriority="high">
+<!-- /casa:preload -->
+<!-- O Google Analytics em modo básico: nada é carregado nem enviado antes do aceite dos cookies (LGPD). A avxCarregarGA()
+     mora no cabeca.js, com o que precisa valer antes de a página aparecer. -->
+<script src="assets/inicio/cabeca.js"></script>
+
+<title>Automação residencial de alto padrão em SC, PR e RS | AVX</title>
+<meta name="description" content="Automação residencial de alto padrão em Santa Catarina, Paraná e Rio Grande do Sul. Segurança com IA e instalação sem obras, em média 7 dias úteis.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="author" content="AVX">
+<link rel="canonical" href="https://avxautomacao.com.br/">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-avx.png">
+<link rel="apple-touch-icon" href="/assets/favicon-avx.png">
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="AVX">
+<meta property="og:url" content="https://avxautomacao.com.br/">
+<meta property="og:title" content="AVX | Automação Residencial Bespoke">
+<meta property="og:description" content="Keypads de cristal e segurança com IA. A tecnologia desaparece — você apenas vive.">
+<meta property="og:image" content="https://avxautomacao.com.br/assets/og-avx.png">
+<meta property="og:image:alt" content="AVX — Automação Residencial Bespoke">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AVX | Automação Residencial Bespoke">
+<meta name="twitter:description" content="Keypads de cristal e segurança com IA. Você apenas vive.">
+<meta name="twitter:image" content="https://avxautomacao.com.br/assets/og-avx.png">
+<meta name="twitter:image:alt" content="AVX — Automação Residencial Bespoke">
+
+<!-- Dados estruturados (SEO) -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Organization",
+      "@id":"https://avxautomacao.com.br/#organizacao",
+      "name":"AVX",
+      "legalName":"AVX Tecnologia e Automação",
+      "url":"https://avxautomacao.com.br/",
+      "logo":"https://avxautomacao.com.br/assets/logo-avx-quadrado.png",
+      "slogan":"A casa que age.",
+      "description":"Automação Residencial Bespoke.",
+      "email":"sac@avxautomacao.com.br",
+      "address":{"@type":"PostalAddress","addressLocality":"Florianópolis","addressRegion":"SC","addressCountry":"BR"},
+      "contactPoint":[
+        {"@type":"ContactPoint","contactType":"customer service","email":"sac@avxautomacao.com.br","availableLanguage":"pt-BR"},
+        {"@type":"ContactPoint","contactType":"privacy","email":"privacidade@avxautomacao.com.br","availableLanguage":"pt-BR"}
+      ]
+    },
+    {
+      "@type":"HomeAndConstructionBusiness",
+      "@id":"https://avxautomacao.com.br/#empresa",
+      "name":"AVX",
+      "url":"https://avxautomacao.com.br/",
+      "image":"https://avxautomacao.com.br/assets/og-avx.png",
+      "description":"Automação Residencial Bespoke: iluminação, climatização, cortinas, multimídia e segurança, com instalação sem obras, em média 7 dias úteis.",
+      "email":"sac@avxautomacao.com.br",
+      "parentOrganization":{"@id":"https://avxautomacao.com.br/#organizacao"},
+      "address":{"@type":"PostalAddress","addressLocality":"Florianópolis","addressRegion":"SC","addressCountry":"BR"},
+      "areaServed":[
+        {"@type":"State","name":"Santa Catarina"},
+        {"@type":"State","name":"Paraná"},
+        {"@type":"State","name":"Rio Grande do Sul"}
+      ],
+      "makesOffer":{"@type":"Offer","itemOffered":{"@type":"Service","name":"Automação residencial","serviceType":"Automação Residencial Bespoke"}}
+    },
+    {
+      "@type":"WebSite",
+      "@id":"https://avxautomacao.com.br/#site",
+      "url":"https://avxautomacao.com.br/",
+      "name":"AVX",
+      "inLanguage":"pt-BR",
+      "publisher":{"@id":"https://avxautomacao.com.br/#organizacao"}
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://avxautomacao.com.br/#duvidas",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que é a AVX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A AVX faz automação residencial Bespoke: um sistema desenhado para a planta e o jeito de viver de cada casa, que une iluminação, cortinas e persianas, climatização, multimídia e segurança, num só sistema. A tecnologia some na arquitetura; fica o resultado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Onde a AVX atende?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A AVX é sediada em Florianópolis (SC) e está presente na maioria das cidades do Sul do Brasil. Para uma cidade mais longe, a equipe explica na reunião como chega até lá."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A instalação precisa de obra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Instalação sem obras, em média 7 dias úteis, feita por parceiros credenciados pela AVX."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é a garantia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação e as atualizações testadas; o que fica fora vai escrito na proposta e no contrato."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A casa funciona sem internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, para só o acesso de fora de casa; o interruptor da parede funciona sempre. Os assistentes de voz de terceiros dependem da internet deles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Onde ficam os dados da casa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Os dados da casa ficam na própria casa, na Central, sem cópia fora dela. Sai só o necessário para o acesso de fora de casa, e quem mora decide. As dúvidas de privacidade vão ao privacidade@avxautomacao.com.br."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como se comanda a casa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A casa responde pelo app no celular, pela voz e por um toque no interruptor. Os assistentes de voz e os sistemas de som entram como compatibilidade, sem vínculo oficial com as marcas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é o melhor momento para começar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O melhor momento é o projeto executivo, com o elétrico e o luminotécnico, antes do forro e da marcenaria. Com a casa pronta também é possível: por isso há uma visita técnica antes da proposta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tem mensalidade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O projeto e a instalação são pagos uma vez, e a AVX não cobra mensalidade. O acesso de fora de casa usa um serviço opcional, pago direto a quem o oferece. 5 anos de garantia com check-ups anuais inclusos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A AVX atende incorporadoras?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Na incorporadora, a AVX faz uma proposta por empreendimento, e cada unidade é uma casa, entregue ao morador final. A equipe da AVX trata do empreendimento na reunião."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais são as certificações da AVX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A AVX tem as certificações ISO 9001 e ISO 27001. NR-10, NBR 5410, LGPD, as práticas do PMI (PMBOK), os projetos compatíveis com LEED e o Padrão AVX, o selo de qualidade próprio, são normas e métodos que a AVX segue, não certificações."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto custa a automação da AVX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada projeto é desenhado para a casa, por isso o valor vem numa proposta, depois de uma visita técnica (na casa pronta) ou do estudo da planta (na obra). A conversa começa pelo formulário do site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A AVX trabalha com o meu arquiteto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. A AVX trabalha junto do arquiteto ou do decorador desde o projeto executivo, com um ponto único de contato e as mudanças por escrito."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que a automação da AVX controla?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Iluminação, Cortinas & Persianas, Climatização, Multimídia, AI Security e Elétrica & Acabamentos, ligados à Central de Controle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como pedir uma proposta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde e combina a conversa sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF, com validade de 15 dias."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A AVX faz automação comercial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A AVX faz automação residencial: casas e apartamentos, prontos, em obra ou na planta. Para outro tipo de projeto, escreva pelo formulário do site, na opção \"Outro\"."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- O estilo: os tokens, os componentes e o do site (assets/site.css), da prancheta aprovada (DEC-231). -->
+<link rel="preload" href="assets/fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fontes/fontes.css">
+<link rel="stylesheet" href="assets/design/tokens.css">
+<link rel="stylesheet" href="assets/design/componentes.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/inicio/inicio.css">
+</head>
+<body class="inicio-novo">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===================== O TOPO: o mesmo de todas as páginas; aqui, ele some no céu e ganha fundo depois ===================== -->
+<header class="site-topo" id="nav">
+  <div class="miolo">
+    <div class="site-topo__linha">
+      <a class="site-logo" href="#top" aria-label="AVX, início">AVX<span class="site-logo__ponto">.</span></a>
+      <nav class="site-menu" aria-label="Site"><a href="catalogo.html">Simulador</a><a href="#projetos">Residências</a><a href="#arquitetos">Para arquitetos</a></nav>
+      <a class="site-topo__acao" href="#contato">Marcar a reunião</a>
+      <details class="site-menu-m">
+        <summary class="botao site-abrir"><span class="site-menu-m__abrir">Menu</span><span class="site-menu-m__fechar">Fechar</span></summary>
+        <nav class="site-folha" aria-label="Site"><a href="catalogo.html">Simulador</a><a href="#projetos">Residências</a><a href="#arquitetos">Para arquitetos</a><a href="#contato">Marcar a reunião</a></nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- A CASA (DEC-265; docs/fluxo/inicio.md): uma noite na mesma casa, em nove paradas, com a imagem presa atrás e o aplicativo
+     ao lado. As imagens entre os marcadores "casa:" saem do scripts/dados/casa.json (node scripts/montar/casa_montar.mjs --gravar), nunca à mão. A
+     conferência aceita a demonstração do aplicativo só entre os dois marcadores da demonstração (verificar_site.mjs). -->
+<!-- demonstracao: começo -->
+<section class="parada abertura" id="top" data-parada="exterior" aria-labelledby="titulo-inicio">
+<figure class="quadro" data-cena="exterior"><!-- casa:exterior -->
+<div class="cena" data-foco="50,72,66">
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/exterior-base-pe-800.avif 800w, assets/casa/exterior-base-pe-1120.avif 1120w, assets/casa/exterior-base-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/exterior-base-pe-800.webp 800w, assets/casa/exterior-base-pe-1120.webp 1120w, assets/casa/exterior-base-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/exterior-base-1280.avif 1280w, assets/casa/exterior-base-1920.avif 1920w, assets/casa/exterior-base-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/exterior-base-1280.webp 1280w, assets/casa/exterior-base-1920.webp 1920w, assets/casa/exterior-base-2400.webp 2400w" sizes="max(100vw, 160vh)"><img src="assets/casa/exterior-base-1280.jpg" width="2400" height="1500" alt="Casa térrea ao entardecer, com a sala e a cozinha acesas atrás do vidro e refletidas na piscina" fetchpriority="high" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/exterior-dentro-pe-800.avif 800w, assets/casa/exterior-dentro-pe-1120.avif 1120w, assets/casa/exterior-dentro-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/exterior-dentro-pe-800.webp 800w, assets/casa/exterior-dentro-pe-1120.webp 1120w, assets/casa/exterior-dentro-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/exterior-dentro-1280.avif 1280w, assets/casa/exterior-dentro-1920.avif 1920w, assets/casa/exterior-dentro-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/exterior-dentro-1280.webp 1280w, assets/casa/exterior-dentro-1920.webp 1920w, assets/casa/exterior-dentro-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="exterior-dentro" src="assets/casa/exterior-dentro-1280.webp" width="2400" height="1500" alt="" fetchpriority="low" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/exterior-jardim-pe-800.avif 800w, assets/casa/exterior-jardim-pe-1120.avif 1120w, assets/casa/exterior-jardim-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/exterior-jardim-pe-800.webp 800w, assets/casa/exterior-jardim-pe-1120.webp 1120w, assets/casa/exterior-jardim-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/exterior-jardim-1280.avif 1280w, assets/casa/exterior-jardim-1920.avif 1920w, assets/casa/exterior-jardim-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/exterior-jardim-1280.webp 1280w, assets/casa/exterior-jardim-1920.webp 1920w, assets/casa/exterior-jardim-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="exterior-jardim" src="assets/casa/exterior-jardim-1280.webp" width="2400" height="1500" alt="" fetchpriority="low" decoding="async"></picture>
+</div>
+<!-- /casa:exterior --></figure>
+<div class="miolo fala">
+<h1 id="titulo-inicio"><span class="sr">AVX · Automação Residencial Bespoke. </span>A casa que age.</h1>
+<div class="fala__bloco"><p class="texto-cena">Iluminação, clima, cortinas, multimídia e segurança num sistema só, desenhado para a planta e a rotina de cada casa.</p>
+<div class="acoes"><a class="acao" href="#contato">Marcar a reunião</a><a class="elo" href="catalogo.html">Montar meu projeto</a></div>
+<p class="convite" data-chat-convite hidden><button class="elo" type="button">Só uma dúvida? Converse agora</button></p>
+<p class="ilustrativa">Imagem ilustrativa: casa de demonstração, feita em computador.</p></div>
+</div></section>
+<span id="linha"></span>
+<section class="parada" id="entrada" data-parada="entrada" aria-labelledby="t-entrada">
+<figure class="quadro" data-cena="entrada"><!-- casa:entrada -->
+<div class="cena" data-foco="50,58,50" data-movimento="8;base,luz">
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/entrada-base-pe-800.avif 800w, assets/casa/entrada-base-pe-1120.avif 1120w, assets/casa/entrada-base-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/entrada-base-pe-800.webp 800w, assets/casa/entrada-base-pe-1120.webp 1120w, assets/casa/entrada-base-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/entrada-base-1280.avif 1280w, assets/casa/entrada-base-1920.avif 1920w, assets/casa/entrada-base-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/entrada-base-1280.webp 1280w, assets/casa/entrada-base-1920.webp 1920w, assets/casa/entrada-base-2400.webp 2400w" sizes="max(100vw, 160vh)"><img src="assets/casa/entrada-base-1280.jpg" width="2400" height="1500" alt="Entrada da casa com um banco diante do painel de madeira e a porta aberta para o jardim" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/entrada-fechada-base-pe-800.avif 800w, assets/casa/entrada-fechada-base-pe-1120.avif 1120w, assets/casa/entrada-fechada-base-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/entrada-fechada-base-pe-800.webp 800w, assets/casa/entrada-fechada-base-pe-1120.webp 1120w, assets/casa/entrada-fechada-base-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/entrada-fechada-base-1280.avif 1280w, assets/casa/entrada-fechada-base-1920.avif 1920w, assets/casa/entrada-fechada-base-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/entrada-fechada-base-1280.webp 1280w, assets/casa/entrada-fechada-base-1920.webp 1920w, assets/casa/entrada-fechada-base-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="troca" data-camada="entrada-fechada-base" src="assets/casa/entrada-fechada-base-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/entrada-luz-pe-800.avif 800w, assets/casa/entrada-luz-pe-1120.avif 1120w, assets/casa/entrada-luz-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/entrada-luz-pe-800.webp 800w, assets/casa/entrada-luz-pe-1120.webp 1120w, assets/casa/entrada-luz-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/entrada-luz-1280.avif 1280w, assets/casa/entrada-luz-1920.avif 1920w, assets/casa/entrada-luz-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/entrada-luz-1280.webp 1280w, assets/casa/entrada-luz-1920.webp 1920w, assets/casa/entrada-luz-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="entrada-luz" src="assets/casa/entrada-luz-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/entrada-fechada-luz-pe-800.avif 800w, assets/casa/entrada-fechada-luz-pe-1120.avif 1120w, assets/casa/entrada-fechada-luz-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/entrada-fechada-luz-pe-800.webp 800w, assets/casa/entrada-fechada-luz-pe-1120.webp 1120w, assets/casa/entrada-fechada-luz-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/entrada-fechada-luz-1280.avif 1280w, assets/casa/entrada-fechada-luz-1920.avif 1920w, assets/casa/entrada-fechada-luz-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/entrada-fechada-luz-1280.webp 1280w, assets/casa/entrada-fechada-luz-1920.webp 1920w, assets/casa/entrada-fechada-luz-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="entrada-fechada-luz" src="assets/casa/entrada-fechada-luz-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<div class="marca" aria-hidden="true" data-x="53.8" data-y="24.8" data-x-pe="51.1" data-y-pe="27.6"><i></i><span>AVX-MMWave</span></div>
+</div>
+<!-- /casa:entrada --></figure>
+<div class="miolo fala"><div class="fala__bloco">
+<p class="hora"><time datetime="18:40">18h40</time><b>AI Security</b></p>
+<h2 id="t-entrada">A casa percebe que você chegou.</h2>
+<p class="texto-cena">O radar de presença sente quem entra e ignora os animais da casa. Um toque em Cheguei acende o caminho.</p>
+<div class="peca"><div class="peca__giro" data-aparelho="avx-mmwave"><img src="assets/3d/imagens/grande/avx-mmwave.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div><p><b>AVX-MMWave</b>Presença por radar, na parede ou no forro.</p></div>
+
+</div></div></section>
+<section class="parada" id="living" data-parada="living" aria-labelledby="t-living">
+<figure class="quadro" data-cena="living"><!-- casa:living -->
+<div class="cena" data-foco="50,52,50" data-movimento="12;base,sanca">
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/living-aberta-pe-800.avif 800w, assets/casa/living-aberta-pe-1120.avif 1120w, assets/casa/living-aberta-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/living-aberta-pe-800.webp 800w, assets/casa/living-aberta-pe-1120.webp 1120w, assets/casa/living-aberta-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/living-aberta-1280.avif 1280w, assets/casa/living-aberta-1920.avif 1920w, assets/casa/living-aberta-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/living-aberta-1280.webp 1280w, assets/casa/living-aberta-1920.webp 1920w, assets/casa/living-aberta-2400.webp 2400w" sizes="max(100vw, 160vh)"><img src="assets/casa/living-aberta-1280.jpg" width="2400" height="1500" alt="Sala de estar ao entardecer, com janelas do piso ao teto e a sala de jantar ao fundo" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/living-fechada-pe-800.avif 800w, assets/casa/living-fechada-pe-1120.avif 1120w, assets/casa/living-fechada-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/living-fechada-pe-800.webp 800w, assets/casa/living-fechada-pe-1120.webp 1120w, assets/casa/living-fechada-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/living-fechada-1280.avif 1280w, assets/casa/living-fechada-1920.avif 1920w, assets/casa/living-fechada-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/living-fechada-1280.webp 1280w, assets/casa/living-fechada-1920.webp 1920w, assets/casa/living-fechada-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="troca" data-camada="living-fechada" src="assets/casa/living-fechada-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/living-sanca-pe-800.avif 800w, assets/casa/living-sanca-pe-1120.avif 1120w, assets/casa/living-sanca-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/living-sanca-pe-800.webp 800w, assets/casa/living-sanca-pe-1120.webp 1120w, assets/casa/living-sanca-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/living-sanca-1280.avif 1280w, assets/casa/living-sanca-1920.avif 1920w, assets/casa/living-sanca-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/living-sanca-1280.webp 1280w, assets/casa/living-sanca-1920.webp 1920w, assets/casa/living-sanca-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="living-sanca" src="assets/casa/living-sanca-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/living-fechada-sanca-pe-800.avif 800w, assets/casa/living-fechada-sanca-pe-1120.avif 1120w, assets/casa/living-fechada-sanca-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/living-fechada-sanca-pe-800.webp 800w, assets/casa/living-fechada-sanca-pe-1120.webp 1120w, assets/casa/living-fechada-sanca-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/living-fechada-sanca-1280.avif 1280w, assets/casa/living-fechada-sanca-1920.avif 1920w, assets/casa/living-fechada-sanca-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/living-fechada-sanca-1280.webp 1280w, assets/casa/living-fechada-sanca-1920.webp 1920w, assets/casa/living-fechada-sanca-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="living-fechada-sanca" src="assets/casa/living-fechada-sanca-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<div class="marca" aria-hidden="true" data-x="51.7" data-y="30" data-x-pe="45.4" data-y-pe="27.5"><i></i><span>AVX-Curtain</span></div>
+</div>
+<!-- /casa:living --></figure>
+<div class="miolo fala"><div class="fala__bloco">
+<p class="hora"><time datetime="19:05">19h05</time><b>Cortinas &amp; Persianas</b></p>
+<h2 id="t-living"><span class="frase">O sol baixa.</span> <span class="frase">A cortina fecha.</span></h2>
+<p class="texto-cena">No horário que você definiu. Onde a persiana já tem motor, o <span class="junto">AVX-2PM</span> comanda o que está lá.</p>
+<div class="peca"><div class="peca__giro" data-aparelho="avx-curtain"><img src="assets/3d/imagens/grande/avx-curtain.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div><p><b>AVX-Curtain</b>O motor de cortina em trilho.</p></div>
+
+</div></div></section>
+<section class="parada" id="cozinha" data-parada="cozinha" aria-labelledby="t-cozinha">
+<figure class="quadro" data-cena="cozinha"><!-- casa:cozinha -->
+<div class="cena" data-foco="50,60,50">
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/cozinha-base-pe-800.avif 800w, assets/casa/cozinha-base-pe-1120.avif 1120w, assets/casa/cozinha-base-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/cozinha-base-pe-800.webp 800w, assets/casa/cozinha-base-pe-1120.webp 1120w, assets/casa/cozinha-base-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/cozinha-base-1280.avif 1280w, assets/casa/cozinha-base-1920.avif 1920w, assets/casa/cozinha-base-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/cozinha-base-1280.webp 1280w, assets/casa/cozinha-base-1920.webp 1920w, assets/casa/cozinha-base-2400.webp 2400w" sizes="max(100vw, 160vh)"><img src="assets/casa/cozinha-base-1280.jpg" width="2400" height="1500" alt="Cozinha com ilha de pedra e pendentes acesos, aberta para a mesa de jantar" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/cozinha-pend-pe-800.avif 800w, assets/casa/cozinha-pend-pe-1120.avif 1120w, assets/casa/cozinha-pend-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/cozinha-pend-pe-800.webp 800w, assets/casa/cozinha-pend-pe-1120.webp 1120w, assets/casa/cozinha-pend-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/cozinha-pend-1280.avif 1280w, assets/casa/cozinha-pend-1920.avif 1920w, assets/casa/cozinha-pend-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/cozinha-pend-1280.webp 1280w, assets/casa/cozinha-pend-1920.webp 1920w, assets/casa/cozinha-pend-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="cozinha-pend" src="assets/casa/cozinha-pend-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/cozinha-jantar-pe-800.avif 800w, assets/casa/cozinha-jantar-pe-1120.avif 1120w, assets/casa/cozinha-jantar-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/cozinha-jantar-pe-800.webp 800w, assets/casa/cozinha-jantar-pe-1120.webp 1120w, assets/casa/cozinha-jantar-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/cozinha-jantar-1280.avif 1280w, assets/casa/cozinha-jantar-1920.avif 1920w, assets/casa/cozinha-jantar-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/cozinha-jantar-1280.webp 1280w, assets/casa/cozinha-jantar-1920.webp 1920w, assets/casa/cozinha-jantar-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="cozinha-jantar" src="assets/casa/cozinha-jantar-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/cozinha-bancada-pe-800.avif 800w, assets/casa/cozinha-bancada-pe-1120.avif 1120w, assets/casa/cozinha-bancada-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/cozinha-bancada-pe-800.webp 800w, assets/casa/cozinha-bancada-pe-1120.webp 1120w, assets/casa/cozinha-bancada-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/cozinha-bancada-1280.avif 1280w, assets/casa/cozinha-bancada-1920.avif 1920w, assets/casa/cozinha-bancada-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/cozinha-bancada-1280.webp 1280w, assets/casa/cozinha-bancada-1920.webp 1920w, assets/casa/cozinha-bancada-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="cozinha-bancada" src="assets/casa/cozinha-bancada-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<div class="marca" aria-hidden="true" data-x="48.3" data-y="53.3" data-x-pe="47.5" data-y-pe="33.7"><i></i><span>AVX-Touchpad</span></div>
+</div>
+<!-- /casa:cozinha --></figure>
+<div class="miolo fala"><div class="fala__bloco">
+<p class="hora"><time datetime="20:10">20h10</time><b>Iluminação</b></p>
+<h2 id="t-cozinha"><span class="frase">Uma luz para cozinhar.</span> <span class="frase">Outra para jantar.</span></h2>
+<p class="texto-cena">O <span class="junto">AVX-Dimmer</span> ajusta a intensidade da luz. O <span class="junto">AVX-Touchpad</span> põe as cenas na parede, com ou sem internet.</p>
+<div class="peca"><div class="peca__giro" data-aparelho="avx-touchpad-4"><img src="assets/3d/imagens/grande/avx-touchpad-4.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div><p><b>AVX-Touchpad</b>Teclas de toque, de uma a quatro.</p></div>
+
+</div></div></section>
+
+<!-- ===================== A PROVA: as residências entregues, sem construtora, cobrem a casa entre os dois atos ===================== -->
+<section class="cobre secao" id="projetos" aria-labelledby="titulo-projetos"><div class="miolo">
+<h2 class="grande" id="titulo-projetos">Residências entregues.</h2>
+<ul class="residencias">
+<li><b>Albamar Residence</b><span>Apartamento em Itapema, SC</span></li>
+<li><b>The One Palace</b><span>Cobertura em Itapema, SC</span></li>
+<li><b>Trevi</b><span>Apartamento no Batel, Curitiba, PR</span></li>
+<li><b>Seas Palace</b><span>Apartamento em Balneário Camboriú, SC</span></li>
+<li><b>Yachthouse by Pininfarina</b><span>Apartamento em Balneário Camboriú, SC</span></li>
+<li><b>Sky Tower</b><span>Cobertura duplex em Balneário Camboriú, SC</span></li>
+</ul>
+<div class="valor"><p>Valorização estimada de até 11,3%*</p><p>* Média apurada em imóveis automatizados pela AVX e decorados para venda no litoral de Santa Catarina.</p></div>
+</div>
+</section>
+
+<section class="parada" id="cinema" data-parada="cinema" aria-labelledby="t-cinema">
+<figure class="quadro" data-cena="cinema"><!-- casa:cinema -->
+<div class="cena" data-foco="50,66,50" data-movimento="8;base,sanca,tela">
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/cinema-base-pe-800.avif 800w, assets/casa/cinema-base-pe-1120.avif 1120w, assets/casa/cinema-base-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/cinema-base-pe-800.webp 800w, assets/casa/cinema-base-pe-1120.webp 1120w, assets/casa/cinema-base-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/cinema-base-1280.avif 1280w, assets/casa/cinema-base-1920.avif 1920w, assets/casa/cinema-base-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/cinema-base-1280.webp 1280w, assets/casa/cinema-base-1920.webp 1920w, assets/casa/cinema-base-2400.webp 2400w" sizes="max(100vw, 160vh)"><img src="assets/casa/cinema-base-1280.jpg" width="2400" height="1500" alt="Sala à noite, com a luz baixa e a tela acesa" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/cinema-aberta-base-pe-800.avif 800w, assets/casa/cinema-aberta-base-pe-1120.avif 1120w, assets/casa/cinema-aberta-base-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/cinema-aberta-base-pe-800.webp 800w, assets/casa/cinema-aberta-base-pe-1120.webp 1120w, assets/casa/cinema-aberta-base-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/cinema-aberta-base-1280.avif 1280w, assets/casa/cinema-aberta-base-1920.avif 1920w, assets/casa/cinema-aberta-base-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/cinema-aberta-base-1280.webp 1280w, assets/casa/cinema-aberta-base-1920.webp 1920w, assets/casa/cinema-aberta-base-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="troca" data-camada="cinema-aberta-base" src="assets/casa/cinema-aberta-base-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/cinema-sanca-pe-800.avif 800w, assets/casa/cinema-sanca-pe-1120.avif 1120w, assets/casa/cinema-sanca-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/cinema-sanca-pe-800.webp 800w, assets/casa/cinema-sanca-pe-1120.webp 1120w, assets/casa/cinema-sanca-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/cinema-sanca-1280.avif 1280w, assets/casa/cinema-sanca-1920.avif 1920w, assets/casa/cinema-sanca-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/cinema-sanca-1280.webp 1280w, assets/casa/cinema-sanca-1920.webp 1920w, assets/casa/cinema-sanca-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="cinema-sanca" src="assets/casa/cinema-sanca-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/cinema-tela-pe-800.avif 800w, assets/casa/cinema-tela-pe-1120.avif 1120w, assets/casa/cinema-tela-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/cinema-tela-pe-800.webp 800w, assets/casa/cinema-tela-pe-1120.webp 1120w, assets/casa/cinema-tela-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/cinema-tela-1280.avif 1280w, assets/casa/cinema-tela-1920.avif 1920w, assets/casa/cinema-tela-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/cinema-tela-1280.webp 1280w, assets/casa/cinema-tela-1920.webp 1920w, assets/casa/cinema-tela-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="cinema-tela" src="assets/casa/cinema-tela-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/cinema-aberta-sanca-pe-800.avif 800w, assets/casa/cinema-aberta-sanca-pe-1120.avif 1120w, assets/casa/cinema-aberta-sanca-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/cinema-aberta-sanca-pe-800.webp 800w, assets/casa/cinema-aberta-sanca-pe-1120.webp 1120w, assets/casa/cinema-aberta-sanca-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/cinema-aberta-sanca-1280.avif 1280w, assets/casa/cinema-aberta-sanca-1920.avif 1920w, assets/casa/cinema-aberta-sanca-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/cinema-aberta-sanca-1280.webp 1280w, assets/casa/cinema-aberta-sanca-1920.webp 1920w, assets/casa/cinema-aberta-sanca-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="cinema-aberta-sanca" src="assets/casa/cinema-aberta-sanca-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/cinema-aberta-tela-pe-800.avif 800w, assets/casa/cinema-aberta-tela-pe-1120.avif 1120w, assets/casa/cinema-aberta-tela-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/cinema-aberta-tela-pe-800.webp 800w, assets/casa/cinema-aberta-tela-pe-1120.webp 1120w, assets/casa/cinema-aberta-tela-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/cinema-aberta-tela-1280.avif 1280w, assets/casa/cinema-aberta-tela-1920.avif 1920w, assets/casa/cinema-aberta-tela-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/cinema-aberta-tela-1280.webp 1280w, assets/casa/cinema-aberta-tela-1920.webp 1920w, assets/casa/cinema-aberta-tela-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="cinema-aberta-tela" src="assets/casa/cinema-aberta-tela-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<div class="marca" aria-hidden="true" data-x="70.5" data-y="62.4" data-x-pe="61.3" data-y-pe="43.7"><i></i><span>AVX-IP</span></div>
+</div>
+<!-- /casa:cinema --></figure>
+<div class="miolo fala"><div class="fala__bloco">
+<p class="hora"><time datetime="21:30">21h30</time><b>Multimídia</b></p>
+<h2 id="t-cinema">A sala vira cinema.</h2>
+<p class="texto-cena">Um toque em Cinema: a luz baixa, a cortina fecha e a tela acende. O mesmo comando leva o som a cada ambiente.</p>
+<div class="peca"><div class="peca__giro" data-aparelho="avx-ip"><img src="assets/3d/imagens/grande/avx-ip.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div><p><b>AVX-IP</b>Som e home theater na mesma casa.</p></div>
+
+</div></div></section>
+<section class="parada" id="suite" data-parada="suite" aria-labelledby="t-suite">
+<figure class="quadro" data-cena="suite"><!-- casa:suite -->
+<div class="cena" data-foco="50,58,50">
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/suite-base-pe-800.avif 800w, assets/casa/suite-base-pe-1120.avif 1120w, assets/casa/suite-base-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/suite-base-pe-800.webp 800w, assets/casa/suite-base-pe-1120.webp 1120w, assets/casa/suite-base-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/suite-base-1280.avif 1280w, assets/casa/suite-base-1920.avif 1920w, assets/casa/suite-base-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/suite-base-1280.webp 1280w, assets/casa/suite-base-1920.webp 1920w, assets/casa/suite-base-2400.webp 2400w" sizes="max(100vw, 160vh)"><img src="assets/casa/suite-base-1280.jpg" width="2400" height="1500" alt="Suíte à noite, com os abajures e a luz embaixo da cama acesos" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/suite-abajur-pe-800.avif 800w, assets/casa/suite-abajur-pe-1120.avif 1120w, assets/casa/suite-abajur-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/suite-abajur-pe-800.webp 800w, assets/casa/suite-abajur-pe-1120.webp 1120w, assets/casa/suite-abajur-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/suite-abajur-1280.avif 1280w, assets/casa/suite-abajur-1920.avif 1920w, assets/casa/suite-abajur-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/suite-abajur-1280.webp 1280w, assets/casa/suite-abajur-1920.webp 1920w, assets/casa/suite-abajur-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="suite-abajur" src="assets/casa/suite-abajur-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/suite-rodape-pe-800.avif 800w, assets/casa/suite-rodape-pe-1120.avif 1120w, assets/casa/suite-rodape-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/suite-rodape-pe-800.webp 800w, assets/casa/suite-rodape-pe-1120.webp 1120w, assets/casa/suite-rodape-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/suite-rodape-1280.avif 1280w, assets/casa/suite-rodape-1920.avif 1920w, assets/casa/suite-rodape-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/suite-rodape-1280.webp 1280w, assets/casa/suite-rodape-1920.webp 1920w, assets/casa/suite-rodape-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="suite-rodape" src="assets/casa/suite-rodape-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<div class="marca" aria-hidden="true" data-x="74.4" data-y="38.8" data-x-pe="71.6" data-y-pe="33.4"><i></i><span>AVX-H&amp;T</span></div>
+</div>
+<!-- /casa:suite --></figure>
+<div class="miolo fala"><div class="fala__bloco">
+<p class="hora"><time datetime="22:50">22h50</time><b>Climatização</b></p>
+<h2 id="t-suite">O quarto já está na temperatura.</h2>
+<p class="texto-cena">O <span class="junto">AVX-H&amp;T</span> lê a temperatura e a umidade do ambiente. O <span class="junto">AVX-RM</span> comanda o <span class="junto">ar-condicionado</span> por infravermelho.</p>
+<div class="peca"><div class="peca__giro" data-aparelho="avx-ht"><img src="assets/3d/imagens/grande/avx-ht.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div><p><b>AVX-H&amp;T</b>Temperatura e umidade, em cada quarto.</p></div>
+
+</div></div></section>
+<section class="parada" id="banheiro" data-parada="banheiro" aria-labelledby="t-banheiro">
+<figure class="quadro" data-cena="banheiro"><!-- casa:banheiro -->
+<div class="cena" data-foco="50,60,50">
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/banheiro-base-pe-800.avif 800w, assets/casa/banheiro-base-pe-1120.avif 1120w, assets/casa/banheiro-base-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/banheiro-base-pe-800.webp 800w, assets/casa/banheiro-base-pe-1120.webp 1120w, assets/casa/banheiro-base-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/banheiro-base-1280.avif 1280w, assets/casa/banheiro-base-1920.avif 1920w, assets/casa/banheiro-base-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/banheiro-base-1280.webp 1280w, assets/casa/banheiro-base-1920.webp 1920w, assets/casa/banheiro-base-2400.webp 2400w" sizes="max(100vw, 160vh)"><img src="assets/casa/banheiro-base-1280.jpg" width="2400" height="1500" alt="Bancada do banheiro com duas cubas, o espelho iluminado e as teclas e tomadas de vidro branco na parede" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/banheiro-espelho-pe-800.avif 800w, assets/casa/banheiro-espelho-pe-1120.avif 1120w, assets/casa/banheiro-espelho-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/banheiro-espelho-pe-800.webp 800w, assets/casa/banheiro-espelho-pe-1120.webp 1120w, assets/casa/banheiro-espelho-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/banheiro-espelho-1280.avif 1280w, assets/casa/banheiro-espelho-1920.avif 1920w, assets/casa/banheiro-espelho-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/banheiro-espelho-1280.webp 1280w, assets/casa/banheiro-espelho-1920.webp 1920w, assets/casa/banheiro-espelho-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="banheiro-espelho" src="assets/casa/banheiro-espelho-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/banheiro-noite-pe-800.avif 800w, assets/casa/banheiro-noite-pe-1120.avif 1120w, assets/casa/banheiro-noite-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/banheiro-noite-pe-800.webp 800w, assets/casa/banheiro-noite-pe-1120.webp 1120w, assets/casa/banheiro-noite-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/banheiro-noite-1280.avif 1280w, assets/casa/banheiro-noite-1920.avif 1920w, assets/casa/banheiro-noite-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/banheiro-noite-1280.webp 1280w, assets/casa/banheiro-noite-1920.webp 1920w, assets/casa/banheiro-noite-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="banheiro-noite" src="assets/casa/banheiro-noite-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<div class="marca" aria-hidden="true" data-x="65.8" data-y="48.2" data-x-pe="61.5" data-y-pe="40.6"><i></i><span>AVX-Socket</span></div>
+</div>
+<!-- /casa:banheiro --></figure>
+<div class="miolo fala"><div class="fala__bloco">
+<p class="hora"><time datetime="23:15">23h15</time><b>Elétrica &amp; Acabamentos</b></p>
+<h2 id="t-banheiro">O acabamento também trabalha.</h2>
+<p class="texto-cena">As tomadas <span class="junto">AVX-Socket</span> medem a energia. Teclas, USB, rede e TV seguem o mesmo vidro branco.</p>
+<div class="peca"><div class="peca__giro" data-aparelho="avx-socket-2"><img src="assets/3d/imagens/grande/avx-socket-2.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div><p><b>AVX-Socket</b>A tomada de vidro que mede a energia.</p></div>
+
+</div></div></section>
+<section class="parada" id="central" data-parada="central" aria-labelledby="t-central">
+<figure class="quadro" data-cena="central"><!-- casa:central -->
+<div class="cena" data-foco="50,55,50">
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/central-base-pe-800.avif 800w, assets/casa/central-base-pe-1120.avif 1120w, assets/casa/central-base-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/central-base-pe-800.webp 800w, assets/casa/central-base-pe-1120.webp 1120w, assets/casa/central-base-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/central-base-1280.avif 1280w, assets/casa/central-base-1920.avif 1920w, assets/casa/central-base-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/central-base-1280.webp 1280w, assets/casa/central-base-1920.webp 1920w, assets/casa/central-base-2400.webp 2400w" sizes="max(100vw, 160vh)"><img src="assets/casa/central-base-1280.jpg" width="2400" height="1500" alt="Nicho ventilado de madeira, com a Central de Controle branca e a rede da casa" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/central-nicho-pe-800.avif 800w, assets/casa/central-nicho-pe-1120.avif 1120w, assets/casa/central-nicho-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/central-nicho-pe-800.webp 800w, assets/casa/central-nicho-pe-1120.webp 1120w, assets/casa/central-nicho-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/central-nicho-1280.avif 1280w, assets/casa/central-nicho-1920.avif 1920w, assets/casa/central-nicho-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/central-nicho-1280.webp 1280w, assets/casa/central-nicho-1920.webp 1920w, assets/casa/central-nicho-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="central-nicho" src="assets/casa/central-nicho-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<div class="marca" aria-hidden="true" data-x="59" data-y="46.1" data-x-pe="51.2" data-y-pe="37.4"><i></i><span>AVX-Pro-Server</span></div>
+</div>
+<!-- /casa:central --></figure>
+<div class="miolo fala"><div class="fala__bloco">
+<p class="hora"><time datetime="00:20">00h20</time><b>Central de Controle</b></p>
+<h2 id="t-central"><span class="frase">A internet caiu.</span> <span class="frase">A casa não percebeu.</span></h2>
+<p class="texto-cena">Na Central, processamento 100% <span class="junto">local —</span> a casa funciona com ou sem internet. Para só o acesso de fora de casa.</p>
+<div class="peca"><div class="peca__giro" data-aparelho="avx-pro-server"><img src="assets/3d/imagens/grande/avx-pro-server.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div><p><b>AVX-Pro-Server</b>Os dados da casa ficam nela, dentro de casa.</p></div>
+
+</div></div></section>
+<section class="parada fim-da-noite" id="casa-viva" data-parada="casa-viva" aria-labelledby="t-casa-viva">
+<figure class="quadro" data-cena="casa-viva"><!-- casa:casa-viva -->
+<div class="cena" data-foco="50,50,50">
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/casa-viva-base-pe-800.avif 800w, assets/casa/casa-viva-base-pe-1120.avif 1120w, assets/casa/casa-viva-base-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/casa-viva-base-pe-800.webp 800w, assets/casa/casa-viva-base-pe-1120.webp 1120w, assets/casa/casa-viva-base-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/casa-viva-base-1280.avif 1280w, assets/casa/casa-viva-base-1920.avif 1920w, assets/casa/casa-viva-base-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/casa-viva-base-1280.webp 1280w, assets/casa/casa-viva-base-1920.webp 1920w, assets/casa/casa-viva-base-2400.webp 2400w" sizes="max(100vw, 160vh)"><img src="assets/casa/casa-viva-base-1280.jpg" width="2400" height="1500" alt="A casa inteira vista de cima, sem o telhado, com cada ambiente e a piscina acesos" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/casa-viva-sala-pe-800.avif 800w, assets/casa/casa-viva-sala-pe-1120.avif 1120w, assets/casa/casa-viva-sala-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/casa-viva-sala-pe-800.webp 800w, assets/casa/casa-viva-sala-pe-1120.webp 1120w, assets/casa/casa-viva-sala-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/casa-viva-sala-1280.avif 1280w, assets/casa/casa-viva-sala-1920.avif 1920w, assets/casa/casa-viva-sala-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/casa-viva-sala-1280.webp 1280w, assets/casa/casa-viva-sala-1920.webp 1920w, assets/casa/casa-viva-sala-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="casa-viva-sala" src="assets/casa/casa-viva-sala-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/casa-viva-cozinha-pe-800.avif 800w, assets/casa/casa-viva-cozinha-pe-1120.avif 1120w, assets/casa/casa-viva-cozinha-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/casa-viva-cozinha-pe-800.webp 800w, assets/casa/casa-viva-cozinha-pe-1120.webp 1120w, assets/casa/casa-viva-cozinha-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/casa-viva-cozinha-1280.avif 1280w, assets/casa/casa-viva-cozinha-1920.avif 1920w, assets/casa/casa-viva-cozinha-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/casa-viva-cozinha-1280.webp 1280w, assets/casa/casa-viva-cozinha-1920.webp 1920w, assets/casa/casa-viva-cozinha-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="casa-viva-cozinha" src="assets/casa/casa-viva-cozinha-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/casa-viva-entrada-pe-800.avif 800w, assets/casa/casa-viva-entrada-pe-1120.avif 1120w, assets/casa/casa-viva-entrada-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/casa-viva-entrada-pe-800.webp 800w, assets/casa/casa-viva-entrada-pe-1120.webp 1120w, assets/casa/casa-viva-entrada-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/casa-viva-entrada-1280.avif 1280w, assets/casa/casa-viva-entrada-1920.avif 1920w, assets/casa/casa-viva-entrada-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/casa-viva-entrada-1280.webp 1280w, assets/casa/casa-viva-entrada-1920.webp 1920w, assets/casa/casa-viva-entrada-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="casa-viva-entrada" src="assets/casa/casa-viva-entrada-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/casa-viva-suite-pe-800.avif 800w, assets/casa/casa-viva-suite-pe-1120.avif 1120w, assets/casa/casa-viva-suite-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/casa-viva-suite-pe-800.webp 800w, assets/casa/casa-viva-suite-pe-1120.webp 1120w, assets/casa/casa-viva-suite-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/casa-viva-suite-1280.avif 1280w, assets/casa/casa-viva-suite-1920.avif 1920w, assets/casa/casa-viva-suite-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/casa-viva-suite-1280.webp 1280w, assets/casa/casa-viva-suite-1920.webp 1920w, assets/casa/casa-viva-suite-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="casa-viva-suite" src="assets/casa/casa-viva-suite-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/casa-viva-banheiro-pe-800.avif 800w, assets/casa/casa-viva-banheiro-pe-1120.avif 1120w, assets/casa/casa-viva-banheiro-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/casa-viva-banheiro-pe-800.webp 800w, assets/casa/casa-viva-banheiro-pe-1120.webp 1120w, assets/casa/casa-viva-banheiro-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/casa-viva-banheiro-1280.avif 1280w, assets/casa/casa-viva-banheiro-1920.avif 1920w, assets/casa/casa-viva-banheiro-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/casa-viva-banheiro-1280.webp 1280w, assets/casa/casa-viva-banheiro-1920.webp 1920w, assets/casa/casa-viva-banheiro-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="casa-viva-banheiro" src="assets/casa/casa-viva-banheiro-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" media="(orientation: portrait)" srcset="assets/casa/casa-viva-varanda-pe-800.avif 800w, assets/casa/casa-viva-varanda-pe-1120.avif 1120w, assets/casa/casa-viva-varanda-pe-1350.avif 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/webp" media="(orientation: portrait)" srcset="assets/casa/casa-viva-varanda-pe-800.webp 800w, assets/casa/casa-viva-varanda-pe-1120.webp 1120w, assets/casa/casa-viva-varanda-pe-1350.webp 1350w" sizes="(min-width: 700px) max(100vw, 56vh), max(60vw, 34vh)"><source type="image/avif" srcset="assets/casa/casa-viva-varanda-1280.avif 1280w, assets/casa/casa-viva-varanda-1920.avif 1920w, assets/casa/casa-viva-varanda-2400.avif 2400w" sizes="max(100vw, 160vh)"><source type="image/webp" srcset="assets/casa/casa-viva-varanda-1280.webp 1280w, assets/casa/casa-viva-varanda-1920.webp 1920w, assets/casa/casa-viva-varanda-2400.webp 2400w" sizes="max(100vw, 160vh)"><img class="luz" data-camada="casa-viva-varanda" src="assets/casa/casa-viva-varanda-1280.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture>
+</div>
+<!-- /casa:casa-viva --></figure>
+<div class="miolo fala"><div class="fala__bloco">
+<p class="hora"><span>A qualquer hora</span><b>Um sistema só</b></p>
+<h2 id="t-casa-viva">Agora a casa é&nbsp;sua.</h2>
+<p class="texto-cena">No aplicativo, escolha um ambiente, uma cena ou peça ao Mordomo.</p><div class="acoes"><a class="acao" href="#contato">Marcar a reunião</a><a class="elo" href="catalogo.html">Montar meu projeto</a></div>
+<p class="convite" data-chat-convite hidden><button class="elo" type="button">Só uma dúvida? Converse agora</button></p>
+
+</div></div></section>
+<aside class="app" id="app" aria-label="Demonstração do aplicativo da AVX">
+<div class="app__barra"><span data-hora>17h52</span><span class="app__rede" data-rede>Em casa</span></div>
+<button class="app__alca" type="button" aria-expanded="false" aria-controls="app-corpo"><b data-titulo>Minha casa</b><span data-abrir>Abrir o app</span></button>
+<div class="app__corpo" id="app-corpo" role="tabpanel" aria-label="O aplicativo"><noscript><p>A demonstração do aplicativo precisa do JavaScript ligado no navegador.</p></noscript></div>
+<div class="app__abas" role="tablist" aria-label="O aplicativo"><button role="tab" type="button" data-aba="ambiente" aria-controls="app-corpo" aria-selected="true">Ambiente</button><button role="tab" type="button" data-aba="casa" aria-controls="app-corpo" aria-selected="false" tabindex="-1">Casa</button><button role="tab" type="button" data-aba="assistente" aria-controls="app-corpo" aria-selected="false" tabindex="-1">Assistente</button></div>
+</aside>
+<!-- demonstracao: fim -->
+
+<!-- ===================== A MANHÃ: o único bloco claro, no fim (a faixa clara, DEC-265) ===================== -->
+<div class="cobre claro" data-faixa="clara">
+<section class="secao" id="como-funciona" aria-labelledby="titulo-como"><div class="miolo manha">
+<div class="lado"><p class="hora"><time datetime="08:00">08h00</time><b>Do projeto à casa pronta</b></p><h2 class="grande" id="titulo-como">Tudo começa numa conversa.</h2></div>
+<ol class="passos">
+<li><div><h3>A reunião</h3><p>Com a equipe da AVX, gratuita e sem compromisso. Os ambientes, o prazo e a planta, se houver.</p></div></li>
+<li><div><h3>A visita ou a planta</h3><p>Na casa pronta, uma visita técnica. Na obra, o estudo da planta.</p></div></li>
+<li><div><h3>A proposta</h3><p>Em PDF, ambiente por ambiente, com validade de 15 dias.</p></div></li>
+<li><div><h3>A instalação</h3><p>Instalação sem obras, em média 7 dias úteis, feita por parceiros credenciados pela AVX.</p></div></li>
+<li><div><h3>A entrega</h3><p>5 anos de garantia com check-ups anuais inclusos. O suporte é da própria AVX.</p></div></li>
+</ol></div></section>
+
+<section id="arquitetos" aria-labelledby="titulo-arq"><div class="miolo">
+<h2 class="grande" id="titulo-arq">Para quem projeta.</h2>
+<div class="oficio">
+<div><h3>No executivo</h3><p>A AVX estuda a planta e devolve, por ambiente, os pontos de comando, o neutro, a rede e o lugar da Central.</p></div>
+<div><h3>Antes de fechar o forro</h3><p>A equipe confere na obra os pontos, as caixas e os caminhos, com tudo aberto.</p></div>
+<div><h3>Do começo ao fim</h3><p>Um ponto único de contato e as mudanças por escrito.</p></div>
+</div>
+<div class="acoes"><a class="elo" href="#contato" data-perfil="parceria-arquiteto">Falar de um projeto do escritório</a></div>
+<details class="marcas" id="compatibilidade"><summary>Conversa com o que a casa já tem</summary><div class="marquee"><ul aria-label="Marcas compatíveis">
+    <li>Lutron</li><li>Crestron</li><li>Savant</li><li>Control4</li><li>KNX</li><li>Josh.ai</li><li>Sonos</li><li>Bang &amp; Olufsen</li><li>Bowers &amp; Wilkins</li><li>McIntosh</li><li>Harman Kardon</li><li>Bose</li><li>JBL</li><li>Denon</li><li>Marantz</li><li>Apple HomeKit</li><li>Google Home</li><li>Alexa</li><li>Philips Hue</li><li>WEG</li><li>Somfy</li><li>Hunter Douglas</li><li>Intelbras</li><li>Yale</li><li>Ring</li><li>Arlo</li><li>Ubiquiti</li><li>Starlink</li><li>Samsung SmartThings</li><li>LG ThinQ</li>
+  </ul></div>
+<p>As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p></details>
+</div></section>
+
+<section class="secao faq" id="duvidas" aria-labelledby="duvidas-titulo"><div class="miolo manha">
+<div class="lado"><h2 class="grande" id="duvidas-titulo">Perguntas frequentes.</h2></div>
+<div>
+  <div class="faq-lista">
+    <details class="faq-item" id="faq-r-001">
+      <summary>O que é a AVX?</summary>
+      <p>A AVX faz automação residencial Bespoke: um sistema desenhado para a planta e o jeito de viver de cada casa, que une iluminação, cortinas e persianas, climatização, multimídia e segurança, num só sistema. A tecnologia some na arquitetura; fica o resultado.</p>
+    </details>
+    <details class="faq-item" id="faq-r-002">
+      <summary>Onde a AVX atende?</summary>
+      <p>A AVX é sediada em Florianópolis (SC) e está presente na maioria das cidades do Sul do Brasil. Para uma cidade mais longe, a equipe explica na reunião como chega até lá.</p>
+    </details>
+    <details class="faq-item" id="faq-r-003">
+      <summary>A instalação precisa de obra?</summary>
+      <p>Instalação sem obras, em média 7 dias úteis, feita por parceiros credenciados pela AVX.</p>
+    </details>
+    <details class="faq-item" id="faq-r-004">
+      <summary>Qual é a garantia?</summary>
+      <p>São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação e as atualizações testadas; o que fica fora vai escrito na proposta e no contrato.</p>
+    </details>
+    <details class="faq-item" id="faq-r-005">
+      <summary>A casa funciona sem internet?</summary>
+      <p>Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, para só o acesso de fora de casa; o interruptor da parede funciona sempre. Os assistentes de voz de terceiros dependem da internet deles.</p>
+    </details>
+    <details class="faq-item" id="faq-r-006">
+      <summary>Onde ficam os dados da casa?</summary>
+      <p>Os dados da casa ficam na própria casa, na Central, sem cópia fora dela. Sai só o necessário para o acesso de fora de casa, e quem mora decide. As dúvidas de privacidade vão ao privacidade@avxautomacao.com.br.</p>
+    </details>
+    <details class="faq-item" id="faq-r-007">
+      <summary>Como se comanda a casa?</summary>
+      <p>A casa responde pelo app no celular, pela voz e por um toque no interruptor. Os assistentes de voz e os sistemas de som entram como compatibilidade, sem vínculo oficial com as marcas.</p>
+    </details>
+    <details class="faq-item" id="faq-r-009">
+      <summary>Qual é o melhor momento para começar?</summary>
+      <p>O melhor momento é o projeto executivo, com o elétrico e o luminotécnico, antes do forro e da marcenaria. Com a casa pronta também é possível: por isso há uma visita técnica antes da proposta.</p>
+    </details>
+    <details class="faq-item" id="faq-r-011">
+      <summary>Tem mensalidade?</summary>
+      <p>O projeto e a instalação são pagos uma vez, e a AVX não cobra mensalidade. O acesso de fora de casa usa um serviço opcional, pago direto a quem o oferece. 5 anos de garantia com check-ups anuais inclusos.</p>
+    </details>
+    <details class="faq-item" id="faq-r-015">
+      <summary>A AVX atende incorporadoras?</summary>
+      <p>Na incorporadora, a AVX faz uma proposta por empreendimento, e cada unidade é uma casa, entregue ao morador final. A equipe da AVX trata do empreendimento na reunião.</p>
+    </details>
+    <details class="faq-item" id="faq-r-016">
+      <summary>Quais são as certificações da AVX?</summary>
+      <p>A AVX tem as certificações ISO 9001 e ISO 27001. NR-10, NBR 5410, LGPD, as práticas do PMI (PMBOK), os projetos compatíveis com LEED e o Padrão AVX, o selo de qualidade próprio, são normas e métodos que a AVX segue, não certificações.</p>
+    </details>
+    <details class="faq-item" id="faq-r-019">
+      <summary>Quanto custa a automação da AVX?</summary>
+      <p>Cada projeto é desenhado para a casa, por isso o valor vem numa proposta, depois de uma visita técnica (na casa pronta) ou do estudo da planta (na obra). A conversa começa pelo formulário do site.</p>
+    </details>
+    <details class="faq-item" id="faq-r-020">
+      <summary>A AVX trabalha com o meu arquiteto?</summary>
+      <p>Sim. A AVX trabalha junto do arquiteto ou do decorador desde o projeto executivo, com um ponto único de contato e as mudanças por escrito.</p>
+    </details>
+    <details class="faq-item" id="faq-r-021">
+      <summary>O que a automação da AVX controla?</summary>
+      <p>Iluminação, Cortinas &amp; Persianas, Climatização, Multimídia, AI Security e Elétrica &amp; Acabamentos, ligados à Central de Controle.</p>
+    </details>
+    <details class="faq-item" id="faq-r-022">
+      <summary>Como pedir uma proposta?</summary>
+      <p>Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde e combina a conversa sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF, com validade de 15 dias.</p>
+    </details>
+    <details class="faq-item" id="faq-r-023">
+      <summary>A AVX faz automação comercial?</summary>
+      <p>A AVX faz automação residencial: casas e apartamentos, prontos, em obra ou na planta. Para outro tipo de projeto, escreva pelo formulário do site, na opção "Outro".</p>
+    </details>
+  </div>
+  <p class="faq-mais">Outra pergunta? Escreva pelo <a href="#contato">formulário</a> ou para <a href="mailto:sac@avxautomacao.com.br">sac@avxautomacao.com.br</a>. Para ler com calma: <a href="guias/o-que-e-automacao-residencial/">o que é automação residencial</a>, <a href="guias/automacao-sem-obra/">automação sem obra</a> e <a href="guias/como-escolher-empresa-de-automacao/">como escolher a empresa</a>.</p>
+</div></div></section>
+
+<!-- ===================== A REUNIÃO: o formulário vai à Maria (o workflow 95), com os campos que ela aceita ===================== -->
+<section class="secao" id="contato" aria-labelledby="titulo-contato"><div class="miolo manha">
+<div class="lado"><h2 class="grande" id="titulo-contato">Marque a&nbsp;reunião.</h2><p class="texto-cena">Gratuita e sem compromisso. A equipe da AVX responde pelo telefone ou pelo <span class="junto">e-mail</span> para combinar o dia.</p>
+<div class="convite convite--form" data-chat-convite hidden><button class="elo" type="button">Só uma dúvida? Converse agora</button><p>Quem responde na hora é a Maria, assistente virtual da AVX. Se você pedir, a equipe continua a conversa.</p></div></div>
+<div>
+<div class="aviso form-aviso" id="form-aviso" role="status" aria-live="polite" hidden><span class="selo" id="form-aviso-selo"></span><p class="aviso__texto" id="form-aviso-texto"></p></div>
+<form id="contact-form" class="form" action="https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92" method="POST" novalidate>
+<fieldset><legend>Você é</legend><div class="toques toques--4">
+<label><input type="radio" name="subject" value="projeto-residencial" checked><span>Quem vai morar</span></label>
+<label><input type="radio" name="subject" value="parceria-arquiteto"><span>Arquiteto ou designer</span></label>
+<label><input type="radio" name="subject" value="incorporadora"><span>Incorporadora</span></label>
+<label><input type="radio" name="subject" value="outro"><span>Outro</span></label></div></fieldset>
+<!-- O momento não é um campo da Maria: fica fora do envio (form="fora") e entra na mensagem, em palavras -->
+<fieldset class="so-com-js"><legend>O imóvel está</legend><div class="toques">
+<label><input type="radio" form="fora" name="momento" value="na planta"><span>Na planta</span></label>
+<label><input type="radio" form="fora" name="momento" value="em obra"><span>Em obra</span></label>
+<label><input type="radio" form="fora" name="momento" value="pronto"><span>Pronto</span></label></div></fieldset>
+<div class="campo"><label for="cf-name">Nome</label><input class="campo__entrada" type="text" id="cf-name" name="name" required autocomplete="name" aria-describedby="ajuda-name"><p class="campo__ajuda" id="ajuda-name" hidden></p></div>
+<div class="campo"><label for="cf-city">Cidade <small>(opcional)</small></label><input class="campo__entrada" type="text" id="cf-city" name="city" autocomplete="address-level2" maxlength="80"></div>
+<div class="campo"><label for="cf-email">E-mail</label><input class="campo__entrada" type="email" id="cf-email" name="email" required autocomplete="email" aria-describedby="ajuda-email"><p class="campo__ajuda" id="ajuda-email" hidden></p></div>
+<div class="campo"><label for="cf-phone">Telefone <small>(opcional)</small></label><input class="campo__entrada" type="tel" id="cf-phone" name="phone" autocomplete="tel"></div>
+<details class="tudo" id="mais-mensagem"><summary>Acrescentar uma mensagem</summary><div class="campo"><label class="sr" for="cf-message">Mensagem</label><textarea class="campo__entrada" id="cf-message" name="message" maxlength="2900" aria-describedby="ajuda-message"></textarea><p class="campo__ajuda" id="ajuda-message">Até 2.900 letras.</p></div></details>
+<div class="hp" aria-hidden="true"><label for="cf-website">Deixe em branco</label><input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="tudo form__fim">
+<div class="estado form-estado" id="form-err" role="alert" hidden><p class="estado__titulo"><span class="selo selo--alerta" id="form-err-selo">Não enviado</span> <span id="form-err-titulo">Não foi possível enviar agora.</span></p>
+<p class="estado__texto" id="form-err-texto">Tente novamente em instantes. O que você escreveu continua aqui. Se preferir, escreva para sac@avxautomacao.com.br.</p></div>
+<button type="submit" id="form-submit" class="acao">Marcar a reunião</button>
+<p class="privacy">Seus dados são tratados conforme a LGPD e usados apenas para contato sobre seu projeto, como diz a <a href="privacidade.html#formulario">Política de Privacidade</a>.</p></div>
+</form>
+<div class="estado form-estado" id="form-ok" role="status" aria-live="polite" tabindex="-1" hidden><p class="estado__titulo"><span class="selo selo--ok">Enviado</span> Pedido enviado.</p>
+<p class="estado__texto" id="form-ok-texto">Entraremos em contato em breve.</p><a class="elo" href="#top">Voltar ao início</a></div>
+</div></div></section>
+</div>
+</main>
+
+<!-- ===================== O RODAPÉ: o mesmo de todas as páginas ===================== -->
+<div class="cobre">
+<footer class="miolo site-rodape">
+  <div><a class="site-logo" href="#top" aria-label="AVX, início">AVX<span class="site-logo__ponto">.</span></a><p class="texto-2">A casa que age.</p><p class="texto-3">Automação Residencial Bespoke. Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil.</p></div>
+  <div class="site-rodape__colunas">
+    <div><p class="rotulo">Site</p><ul>
+        <li><a href="catalogo.html">Simulador</a></li>
+        <li><a href="#projetos">Residências</a></li>
+        <li><a href="#duvidas">Perguntas frequentes</a></li>
+        <li data-guias><a href="guias/">Guias</a></li>
+      </ul></div>
+    <div><p class="rotulo">Contato</p><ul><li><a href="#contato">Formulário</a></li><li><a href="mailto:sac@avxautomacao.com.br">sac@avxautomacao.com.br</a></li><li><a href="mailto:privacidade@avxautomacao.com.br">privacidade@avxautomacao.com.br</a></li></ul></div>
+    <div><p class="rotulo">Legal</p><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="privacidade.html#cookies" id="open-consent-link">Cookies</a></li></ul></div>
+    <div id="certificacoes"><h2 class="rotulo">Certificações</h2>
+      <ul class="certs-lista">
+        <li><b>ISO 9001</b> Sistema de gestão da qualidade</li>
+        <li><b>ISO 27001</b> Sistema de gestão de segurança da informação</li>
+      </ul>
+    </div>
+  </div>
+  <div id="normas"><h2 class="rotulo">Normas e métodos que seguimos</h2>
+    <ul class="certs-lista site-normas">
+      <li><b>Padrão AVX</b> Selo de qualidade próprio da AVX</li>
+      <li><b>NR-10</b> Segurança em instalações e serviços em eletricidade</li>
+      <li><b>NBR 5410</b> Instalações elétricas de baixa tensão</li>
+      <li><b>LGPD</b> Lei Geral de Proteção de Dados Pessoais</li>
+      <li><b>PMI</b> Gestão de projetos pelas práticas do PMI (PMBOK)</li>
+      <li><b>LEED</b> Projetos compatíveis com LEED</li>
+    </ul>
+  </div>
+  <p class="texto-3">© 2026 AVX</p>
+</footer>
+</div>
+
+<!-- ===================== O AVISO DE COOKIES: nada do Google Analytics antes do aceite ===================== -->
+<div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
+  <p>Medir visitas com o Google Analytics? <a href="privacidade.html#cookies">Saiba mais</a></p>
+  <div class="site-acoes"><button class="botao" type="button" id="ck-decline">Recusar</button><button class="botao" type="button" id="ck-accept">Aceitar</button></div>
+</div>
+
+<script src="assets/inicio/inicio.js" defer></script>
+<script type="module" src="assets/app/casa.js"></script>
+<script src="assets/chat/chat.js" defer></script>
+</body>
+</html>

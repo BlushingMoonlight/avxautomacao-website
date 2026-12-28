@@ -1,0 +1,79 @@
+name: Telas dos guias
+
+# O teste de tela dos guias e das perguntas frequentes (scripts/testes/guias_paginas.mjs, no Chromium; DEC-203 e DEC-271).
+# Abre todos os guias e a lista deles, as perguntas do Início, o simulador (a origem do pedido até o formulário), o endereço que
+# não existe (404.html) e, com a letra a 150%, também a Política e os Termos: nada rolando para o lado, letra de no mínimo 12 px,
+# alvos de 44 px, o índice, os dados estruturados, as perguntas abrindo com um toque e as tabelas no celular, de 320 a 1440 px.
+# Roda só quando o PR mexe numa dessas páginas, no estilo, na fonte ou no próprio script (ADR 0016, item 2), e só depois de a
+# conferência leve passar (item 3). As fotos ficam no artefato "telas-guias" do PR, por 7 dias, para o Jean ver no iPad antes do Merge.
+on:
+  pull_request:
+    paths:
+      - 'guias/**'
+      - 'index.html'
+      - 'catalogo.html'
+      - '404.html'
+      - 'privacidade.html'
+      - 'termos.html'
+      - 'assets/inicio/**'
+      - 'assets/guias.css'
+      - 'assets/site.css'
+      - 'assets/design/**'
+      - 'assets/fontes/**'
+      - 'scripts/montar/guias_montar.mjs'
+      - 'scripts/montar/faq_montar.mjs'
+      - 'scripts/dados/faq.json'
+      - 'scripts/testes/guias_paginas.mjs'
+      - 'scripts/testes/apoio/**'
+      - '.github/workflows/guias-telas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guias-telas-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/conferir/verificar_site.mjs
+      - run: node scripts/conferir/verificar_design.mjs
+
+  telas:
+    needs: leve
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT: '1.63.0'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT }}
+      - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/testes/guias_paginas.mjs --saida=telas-guias
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas-guias
+          path: telas-guias/
+          retention-days: 7
