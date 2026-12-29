@@ -12,6 +12,9 @@ function avxCarregarGA(){
   window.__avxGA = true;
   var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PQ6LZPBGHN';
   document.head.appendChild(s);
+  // Aceito, o Google recebe o consentimento junto: só a medição das visitas; anúncio fica sempre negado (Política, seção 8).
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+  gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
   gtag('js', new Date()); gtag('config', 'G-PQ6LZPBGHN');
 }
 try { if (localStorage.getItem('avxConsent') === 'granted') avxCarregarGA(); } catch (e) {}

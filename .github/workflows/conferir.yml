@@ -20,13 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # a fronteira compara o contrato da API com o da base do PR
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       - run: node scripts/conferir/verificar_site.mjs
       - run: node scripts/conferir/verificar_design.mjs
       # Maquete não vai ao ar (DEC-265): no PR em rascunho, só o aviso acima; no pronto para o Merge, barra.

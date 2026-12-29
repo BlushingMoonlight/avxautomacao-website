@@ -40,7 +40,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 67.4
+   "pesoKB": 67.3
   },
   "catalogo.html": {
    "seo": {
@@ -634,6 +634,7 @@
     "marcas": [],
     "eventos": [
      "config:G-PQ6LZPBGHN",
+     "consent:default",
      "consent:update",
      "event:request_proposal_form"
     ],
@@ -682,7 +683,7 @@
      "assets/3d/imagens/avx-suporte-retratil.webp 72x72 alt=\"\""
     ]
    },
-   "pesoKB": 300.3
+   "pesoKB": 300.6
   },
   "guias/assistentes-de-voz-na-casa/index.html": {
    "seo": {
@@ -821,7 +822,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.9
+   "pesoKB": 95.8
   },
   "guias/automacao-no-projeto-de-arquitetura/index.html": {
    "seo": {
@@ -960,7 +961,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 96
+   "pesoKB": 95.9
   },
   "guias/automacao-sem-obra/index.html": {
    "seo": {
@@ -1099,7 +1100,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.6
+   "pesoKB": 95.5
   },
   "guias/cameras-seguranca-e-privacidade/index.html": {
    "seo": {
@@ -1239,7 +1240,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 94.2
+   "pesoKB": 94.1
   },
   "guias/casa-de-praia-e-segunda-residencia/index.html": {
    "seo": {
@@ -1379,7 +1380,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.6
+   "pesoKB": 95.5
   },
   "guias/casa-que-funciona-sem-internet/index.html": {
    "seo": {
@@ -1518,7 +1519,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.4
+   "pesoKB": 95.3
   },
   "guias/climatizacao-e-energia/index.html": {
    "seo": {
@@ -1658,7 +1659,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.5
+   "pesoKB": 95.4
   },
   "guias/como-escolher-empresa-de-automacao/index.html": {
    "seo": {
@@ -1798,7 +1799,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 96.4
+   "pesoKB": 96.3
   },
   "guias/cortinas-e-persianas-motorizadas/index.html": {
    "seo": {
@@ -1938,7 +1939,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.2
+   "pesoKB": 95.1
   },
   "guias/iluminacao-cenas-dimerizacao/index.html": {
    "seo": {
@@ -2078,7 +2079,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 94.5
+   "pesoKB": 94.3
   },
   "guias/index.html": {
    "seo": {
@@ -2149,7 +2150,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 87.7
+   "pesoKB": 87.6
   },
   "guias/infraestrutura-eletrica-e-rede/index.html": {
    "seo": {
@@ -2291,7 +2292,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 98.7
+   "pesoKB": 98.5
   },
   "guias/matter-thread-zigbee-wifi/index.html": {
    "seo": {
@@ -2430,7 +2431,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 96.3
+   "pesoKB": 96.2
   },
   "guias/o-que-e-automacao-residencial/index.html": {
    "seo": {
@@ -2569,7 +2570,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 93.6
+   "pesoKB": 93.5
   },
   "index.html": {
    "seo": {
@@ -2843,6 +2844,7 @@
     "marcas": [],
     "eventos": [
      "config:G-PQ6LZPBGHN",
+     "consent:default",
      "consent:update",
      "event:form_submit_contact",
      "event:form_success_contact"
@@ -2907,7 +2909,7 @@
      "assets/casa/casa-viva-varanda-1280.webp 2400x1500 alt=\"\""
     ]
    },
-   "pesoKB": 1992.7
+   "pesoKB": 1992.9
   },
   "material/arquiteto/index.html": {
    "seo": {
@@ -2979,7 +2981,7 @@
      "../../assets/material/arquiteto-cozinha.jpg 1700x1133 alt=\"Cozinha com ilha clara, pendentes pretos e marcenaria em madeira\""
     ]
    },
-   "pesoKB": 1154.7
+   "pesoKB": 1154.6
   },
   "material/cliente/index.html": {
    "seo": {
@@ -3062,7 +3064,7 @@
      "../../assets/material/cliente-casa.jpg 1700x1275 alt=\"Casa contemporânea com piscina, deck e fechamento em madeira\""
     ]
    },
-   "pesoKB": 1544
+   "pesoKB": 1543.9
   },
   "material/ficha/index.html": {
    "seo": {
@@ -3121,7 +3123,7 @@
      "../../assets/3d/imagens/grande/avx-siren.webp 560x560 alt=\"AVX-Siren, em desenho 3D\""
     ]
    },
-   "pesoKB": 458.2
+   "pesoKB": 458.1
   },
   "privacidade.html": {
    "seo": {
@@ -3210,7 +3212,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 180.2
+   "pesoKB": 180.5
   },
   "residencias/albamar/index.html": {
    "seo": {
@@ -3252,7 +3254,7 @@
      "/assets/residencias/the-one-palace-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 453.6
+   "pesoKB": 453.5
   },
   "residencias/seas-palace/index.html": {
    "seo": {
@@ -3336,7 +3338,7 @@
      "/assets/residencias/albamar-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 359.2
+   "pesoKB": 359.1
   },
   "residencias/the-one-palace/index.html": {
    "seo": {
@@ -3378,7 +3380,7 @@
      "/assets/residencias/trevi-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 472.6
+   "pesoKB": 472.5
   },
   "residencias/trevi/index.html": {
    "seo": {
@@ -3420,7 +3422,7 @@
      "/assets/residencias/seas-palace-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 426.2
+   "pesoKB": 426.1
   },
   "residencias/yachthouse/index.html": {
    "seo": {
@@ -3547,7 +3549,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 148.7
+   "pesoKB": 148.6
   }
  }
 }
