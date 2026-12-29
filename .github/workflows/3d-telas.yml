@@ -27,12 +27,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       - run: node scripts/conferir/verificar_site.mjs
       - run: node scripts/conferir/verificar_design.mjs
 
@@ -43,14 +43,14 @@ jobs:
     env:
       PLAYWRIGHT: '1.63.0'
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       # A chave tem o "3d" porque aqui entram o Chromium e o WebKit (a dos guias e a do material guardam só o Chromium).
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             ~/.npm
@@ -60,7 +60,7 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - run: node scripts/testes/simulador_aparelhos_3d.mjs --saida=telas-3d
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: telas-3d
           path: telas-3d/
