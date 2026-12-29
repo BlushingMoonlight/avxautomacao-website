@@ -20,7 +20,7 @@ Este repositório segue o documento **Padrões da operação** (Google Docs do J
 
 O que vem abaixo vale só para este repositório e segue o bloco acima.
 
-- Site público da AVX (GitHub Pages, domínio em `CNAME`). Tudo aqui é público, inclusive este arquivo e o `README.md`: nunca coloque token, senha, dado de cliente nem detalhe interno da empresa.
+- Site público da AVX, no repositório `avxautomacao-website` (GitHub Pages, publicado pela Action "Material de vendas"; o domínio fica nos ajustes do Pages, e o `CNAME` só o registra). O nome do repositório anterior e o registro TXT do domínio têm regra: DEC-277. Tudo aqui é público, inclusive este arquivo e o `README.md`: nunca coloque token, senha, dado de cliente nem detalhe interno da empresa.
 - O repositório do sistema da AVX saiu (DEC-229): o que o bloco acima chama de sistema, aqui, é a Maria (o formulário vai ao n8n dela). Mexer no que chega a ela é PR no repositório da Maria, com a ordem do Merge.
 - O dono (Jean) trabalha só pelo iPad. Toda entrega é um **pull request** em português, com resumo do que muda e o que conferir, e passa por um revisor independente antes do Merge. Nunca faça push direto na `main`. Esta sessão abre o PR e para: quem dá o Merge é o **orquestrador** (a sessão que coordena o trabalho), com a CI verde e o revisor sem bloqueio; PR que apaga dado em produção precisa antes do ok do Jean.
 - Nunca abra Issue aqui (tudo é público). Pendências vão listadas no fim da descrição do PR, e o orquestrador as leva à "Lista de tarefas" (Google Docs do Jean), a lista única.

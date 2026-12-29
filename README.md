@@ -1,7 +1,7 @@
 # AVX: o site
 
 O site público da AVX (avxautomacao.com.br), de automação residencial Bespoke: HTML, CSS e JavaScript simples. O GitHub Pages
-publica a `main` pela Action "Material de vendas". Este é o único repositório da AVX.
+publica a `main` pela Action "Material de vendas". Este, o `avxautomacao-website`, é o único repositório da AVX (DEC-277).
 
 Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cliente nem detalhe interno.
 
@@ -40,7 +40,7 @@ Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cli
 | `maria/` | o que a Maria pode dizer pela AVX e as perguntas; as perguntas frequentes e a API saem daqui. **O endereço é lido de fora: não mude** |
 | `prototipo/componentes/` | a página que mostra cada componente do visual em todos os estados; não é publicada |
 | `docs/` | o fluxo do site (`fluxo/`) e o contrato da API (`api/`); não é publicado |
-| `CNAME` | o domínio |
+| `CNAME` | o registro do domínio; o que vale é o dos ajustes do Pages (DEC-277) |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | o que os buscadores e os assistentes de IA leem |
 | `171422290e3bb6a6311c9291b2229ee4.txt` | a chave pública do aviso IndexNow; não mude o nome nem o conteúdo |
 | `scripts/` | as montagens, as conferências e os testes (abaixo) |
