@@ -20,7 +20,7 @@
   // (o touch point avx.chat_site): desligada, ela responde "desligado", e nada aparece (DEC-252).
   const ENDERECO = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-e0578516518afbc1014cd6d9179855bf38c496c2088a89c1';
   const ORIGEM = 'avx-site-2026';
-  const POLITICA = '2026-12-v17';
+  const POLITICA = '2026-12-v18';
   const LIMITE = 500;
   const GUARDA = 'avxChat';
   // Um lugar só (DEC-242): o mordomo da demonstração do app (assets/app/mordomo.js) lê daqui o endereço, a origem e a
