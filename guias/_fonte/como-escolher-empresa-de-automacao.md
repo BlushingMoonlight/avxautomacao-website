@@ -7,7 +7,7 @@ tema: casa
 pesquisa-alvo: como escolher empresa de automação residencial
 publicado-em: 2026-12-05
 revisado-em: 2026-12-07
-atualizado-em: 2026-12-23
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: o-que-e-automacao-residencial, casa-que-funciona-sem-internet, automacao-no-projeto-de-arquitetura
 perguntas:

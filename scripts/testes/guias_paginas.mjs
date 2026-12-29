@@ -6,6 +6,7 @@
 //   - nada rola para o lado;
 //   - nos guias e nas perguntas, nenhuma letra abaixo de 12 px e todo alvo de toque (menu, índice, cartão, botão,
 //     pergunta) com pelo menos 44 px de altura (os links dentro do texto corrido não contam);
+//   - nenhum texto solto ao lado de outro elemento num pai flex ou grid;
 //   - cada link do índice ("Neste guia") leva a um título que existe; os dados estruturados abrem como JSON;
 //   - nas perguntas da página inicial: tantas perguntas quanto o FAQPage, e a pergunta abre e fecha com um toque;
 //   - nenhum guia roda JavaScript (a regra de segurança da página não deixa) e nada é pedido fora do site;
@@ -69,6 +70,9 @@ for (const url of paginas) {
     if (m.largura > 0) falha(`${nome}: rola ${m.largura} px para o lado`);
     for (const l of m.letras) falha(`${nome}: letra abaixo de 12 px: ${l}`);
     for (const a of m.alvos) falha(`${nome}: alvo menor que 44 px: ${a}`);
+    // Texto solto ao lado de outro elemento num pai flex ou grid: cada pedaço vira um item, e as palavras se sobrepõem ou perdem o espaço
+    const soltos = await page.evaluate(() => [...document.querySelectorAll('main *')].filter(e => /flex|grid/.test(getComputedStyle(e).display) && e.children.length && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())).map(e => e.textContent.trim().slice(0, 40)));
+    for (const t of soltos) falha(`${nome}: texto solto num pai flex ou grid: "${t}"`);
     if (w === 390) {
       // O índice leva a títulos que existem; os dados estruturados abrem
       const quebrados = await page.evaluate(() => [...document.querySelectorAll('.indice a, .indice-m a')].map(a => a.getAttribute('href')).filter(h => !document.getElementById(h.slice(1))));
@@ -203,7 +207,7 @@ const comparar = (nome, dados, esperado) => {
     const r = await page.evaluate(() => {
       const largura = document.documentElement.clientWidth, cta = document.querySelector('.site-topo__acao'); cta.focus();
       // Fora do que rola ou recorta por dentro (a tabela, a faixa de marcas, a folha do aplicativo, o campo-armadilha)
-      const fora = [...document.querySelectorAll('header *, main :is(h1, h2, h3, p, li, label, a, button), footer *')].filter(e => !e.closest('.app, .hp, .tabela, .p-tabela, .marquee, .pular, .site-folha, thead') && e.checkVisibility() && e.getBoundingClientRect().right > largura + 1).map(e => `${e.tagName} ${e.textContent.trim().slice(0, 30)}`);
+      const fora = [...document.querySelectorAll('header *, main :is(h1, h2, h3, p, li, label, a, button), footer *')].filter(e => !e.closest('.app, .hp, .residencias, .tabela, .p-tabela, .marquee, .pular, .site-folha, thead') && e.checkVisibility() && e.getBoundingClientRect().right > largura + 1).map(e => `${e.tagName} ${e.textContent.trim().slice(0, 30)}`);
       return { lado: document.documentElement.scrollWidth - largura, fora: fora.slice(0, 3), foco: document.activeElement === cta && cta.getBoundingClientRect().width < 44 };
     });
     if (r.lado > 0 || r.fora.length || r.foco) falha(`letra a 150% (${pelo}), ${url} ${w}px: ${JSON.stringify(r)}`);

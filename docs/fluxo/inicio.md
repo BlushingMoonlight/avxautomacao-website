@@ -17,7 +17,7 @@ flowchart TD
   A["17h52, a fachada<br/>(a promessa e a chamada)"] --> B["18h40, a entrada<br/>AI Security"]
   B --> C["19h05, o living<br/>Cortinas & Persianas"]
   C --> D["20h10, a cozinha<br/>Iluminação"]
-  D --> P["Residências entregues<br/>(a prova, cobre a casa)"]
+  D --> P["Algumas residências<br/>(a prova, cobre a casa)"]
   P --> E["21h30, o cinema<br/>Multimídia"]
   E --> F["22h50, a suíte<br/>Climatização"]
   F --> G["23h15, o banheiro<br/>Elétrica & Acabamentos"]
@@ -46,7 +46,9 @@ flowchart TD
 - **Não anda de parada:** a pinça, Ctrl com a roda, o arrasto para os lados numa faixa do aplicativo e o que rola por dentro (a
   conversa, o menu, o aplicativo).
 - **Se o texto de uma parada não cabe na tela** (a letra ampliada, a janela baixa), nada encaixa: a rolagem é a comum. As
-  residências, quando passam da altura da tela, se leem em trechos: um gesto, um trecho, até o fim delas.
+  residências, em cartões que abrem a página de cada uma (DEC-275, [`residencias.md`](residencias.md)), cabem numa tela, com a
+  valorização e a fonte dela, e passam num gesto só; no celular, os cartões deslizam para o lado; com a letra ampliada,
+  se passarem da altura da tela, se leem em trechos.
 - **A âncora no endereço ou num link** (`#contato`, `#arquitetos`) chega sempre: abrir o site com ela vai direto, e a página não assenta numa
   parada no caminho. Se a pessoa mexe antes de chegar, vale o gesto dela (DEC-272).
 - **Girar a tela:** a pessoa continua na mesma parada, na hora. Quem lê ou preenche (da manhã ao rodapé, ou um trecho das
@@ -83,7 +85,8 @@ flowchart TD
 
 ## O aplicativo: um cartão por aparelho (DEC-266)
 
-Três abas: *Ambiente* (segue a parada), *Casa* (1 toque leva a página ao ambiente) e *Assistente*. Cada cartão tem o ícone, que
+Três abas: *Controles* (o ambiente da parada), *Ambientes* (o que está ligado em cada um; 1 toque leva a página até ele, e o da
+foto fica marcado) e *Assistente* (DEC-274). Na entrada, o aplicativo diz o que é: "Demonstração do app: mexa e veja a casa mudar". Cada cartão tem o ícone, que
 acende quando está ligado, o nome e o estado; o toque liga e desliga, e o que regula tem uma faixa embaixo. **Tudo o que aparece
 se usa, e a casa muda:** não há linha que só informa. É uma demonstração: nada dali comanda uma casa de verdade, e o site nunca
 diz o nome da plataforma por trás dele.
@@ -121,17 +124,20 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  F["Folha fechada: o nome do ambiente e o primeiro controle"] -- "1 toque: Abrir o app" --> A["Folha aberta, na metade de baixo"]
+  F["Folha fechada: o nome do ambiente e o primeiro controle"] -- "1 toque: Abrir o app" --> A["Folha aberta, embaixo da casa"]
   A --> C["A casa se enquadra na metade de cima: tudo o que se mexe se vê mudar"]
   A -- "Fechar o app, arrastar a alça para baixo ou Esc" --> F
-  A -- "aba Assistente" --> T["A última resposta e o campo sempre à vista"]
+  A -- "aba Assistente" --> T["Quatro exemplos, a última resposta e o campo"]
+  T -- "1 toque num exemplo" --> C
   T -- "o teclado abre" --> K["A folha sobe para cima dele, só com a conversa e o campo"]
   K -- "enviar" --> C
 ```
 
 - **A ordem na folha aberta:** primeiro o que abre, fecha ou regula o ambiente (a cortina, a porta, o ar; na Central, a internet),
   depois as luzes e, por fim, as cenas e a tela. "Abrir" e "Fechar" e a primeira luz aparecem sem rolar.
-- **Com a folha aberta**, a fala da parada sai (o nome do ambiente está na folha); o que passa da folha rola dentro dela, e o dedo
+- **Com a folha aberta**, a chamada e o menu do site saem do topo e voltam ao fechar: um menu por vez (DEC-274). A foto troca direto
+  de um ambiente a outro, sem a página correr por cima da folha.
+- **Também com ela aberta**, a fala da parada sai (o nome do ambiente está na folha); o que passa da folha rola dentro dela, e o dedo
   na folha não anda a página.
 - **Deitado:** a casa inteira de um lado e o aplicativo do outro, na mesma tela.
 
@@ -161,23 +167,27 @@ flowchart TD
 
 | Onde | Quem é ali | O que faz |
 | --- | --- | --- |
-| A aba *Assistente*, dentro do aplicativo | O **Mordomo** ou a **Ava**: a pessoa escolhe (1 toque), e o começo é o Mordomo | Cuida da casa de demonstração: a luz, a cortina, a porta, o ar e as cenas |
+| A aba *Assistente*, dentro do aplicativo | O **Mordomo**, um só (DEC-274) | Cuida da casa de demonstração: a luz, a cortina, a porta, o ar e as cenas |
 | O botão "Fale com a AVX", no canto da casa (menos no celular) e, abaixo de 1024 px, no menu, e o convite "Só uma dúvida? Converse agora" | A **Maria**, assistente da AVX | Tira dúvidas e passa o contato à equipe |
 
 - **A Maria é da AVX e não mora na casa do cliente:** o nome dela não aparece no aplicativo nem na casa.
 - **No iPad e no computador, o botão do canto fica à vista em toda parada**, embaixo do aplicativo. Nunca cobre o aplicativo, o
   aviso de cookies nem um campo do formulário (ali, ele sai da frente, e o convite fica ao lado).
 - **No celular, a conversa da AVX fica só no menu e no formulário (DEC-270):** nenhum botão nem convite dela sobre a casa ou dentro
-  do aplicativo, onde só atendem o Mordomo e a Ava.
+  do aplicativo, onde só atende o Mordomo.
 - **O convite** aparece perto da chamada, no alto e no fim da casa, e ao lado do formulário; no celular, só no formulário.
   Toques: **1** para abrir a conversa (pelo menu, 2).
 - **Quem responde, dito com todas as letras:** na conversa da AVX, a Maria, que é assistente virtual; a equipe continua quando a
-  pessoa pede. Na casa, o Mordomo ou a Ava se apresenta como assistente virtual. O site não promete atendente ao vivo.
+  pessoa pede. Na casa, o Mordomo se apresenta como assistente virtual. O site não promete atendente ao vivo.
 - **Fora do ar (DEC-249):** nem o botão nem o convite aparecem.
 - **O assistente da casa** fala com o workflow 98, no modo mordomo, dizendo quem atende, só com esse modo no ar, e então mostra que
   é uma IA e a Política (DEC-251). Sem ele, na recusa, no erro, ou se a resposta vier com o nome da Maria, responde o intérprete
   da página, só sobre o que esta casa tem. Um contato escrito ali com o servidor no ar vai à equipe; sem ele, a resposta indica
   o formulário.
+- **Os exemplos** acompanham a casa (com a cortina fechada, "Abre a cortina"): quatro no começo e dois depois de cada pedido, para
+  continuar sem escrever. Pedido por exemplo: 1 toque; com o aplicativo fechado no celular, 3.
+- **A linha do que mudou** é lida da casa, e não da fala: "Pronto: luz em 35% e tela ligada. Luz apagada na cozinha; varanda em 25%."
+  Se já estava assim, diz isso. A fala vem inteira quando nada mudou ou quando ela explica o que ficou de fora.
 - **Depois do pedido, a pessoa vê o que mudou:** fica onde está, se dali se vê; senão, a página a leva à parada do cômodo ou, com
   mais de um, à Casa inteira. "Vamos ver um filme" leva à sala com a tela, e a cortina, se estiver aberta, fecha à vista.
 - **O que o servidor não conhece** (a porta, a tela, a internet e uma lâmpada só) quem resolve é o intérprete da página; o resto do

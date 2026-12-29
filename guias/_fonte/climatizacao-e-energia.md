@@ -7,7 +7,7 @@ tema: casa
 pesquisa-alvo: automação do ar-condicionado e economia de energia
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-atualizado-em: 2026-12-23
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: cortinas-e-persianas-motorizadas, casa-de-praia-e-segunda-residencia, o-que-e-automacao-residencial
 perguntas:

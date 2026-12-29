@@ -22,24 +22,33 @@
   left: 0; right: 0; bottom: 0;
   display: flex; flex-direction: column; gap: var(--espaco-3);
   max-height: 85vh; max-height: 85dvh;
-  padding: var(--espaco-4) var(--espaco-4) calc(var(--espaco-4) + var(--borda-segura-baixo));
+  padding: var(--espaco-4) var(--shell) calc(var(--espaco-4) + var(--borda-segura-baixo));
   border-top: var(--espessura-linha) solid var(--linha);
   background: var(--superficie); color: var(--texto);
   font-size: var(--letra-corpo); line-height: var(--altura-linha); letter-spacing: var(--ls-texto);
 }
 @media (min-width: 44rem) {
   .chat-painel {
-    left: auto; right: calc(var(--espaco-5) + var(--borda-segura-direita)); bottom: var(--espaco-5);
-    width: 26rem; max-height: 75vh;
+    left: auto; right: calc(var(--espaco-5) + var(--borda-segura-direita)); bottom: calc(var(--espaco-5) + var(--chat-acima, 0px));
+    width: 26rem; max-height: min(75vh, 100vh - var(--navh) - var(--espaco-7) - var(--chat-acima, 0px)); padding: var(--espaco-5);
     border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-2);
   }
   .chat-painel .chat-titulo { font-size: var(--letra-destaque); }
   /* No Início, na mesma linha do botão e do celular da demonstração */
   .inicio-novo .chat-painel { right: max(var(--shell-cena), calc((100vw - var(--max-cena)) / 2 + var(--shell-cena))); }
 }
-.chat-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--espaco-3); }
-.chat-topo .rotulo { margin: 0; }
-.chat-titulo { margin: 0; font-size: var(--letra-corpo); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); }
+/* A tela baixa (o celular deitado): a conversa usa a altura toda, e o "Enviar" fica sempre à vista */
+@media (max-height: 32rem) {
+  .chat-painel { top: 0; bottom: 0; max-height: none; overflow-y: auto; gap: var(--espaco-2); padding-block: var(--espaco-3) calc(var(--espaco-3) + var(--borda-segura-baixo)); padding-right: calc(var(--espaco-5) + var(--borda-segura-direita)); border-radius: 0; }
+  .chat-painel .chat-lista { min-height: var(--espaco-7); }
+  .chat-painel .chat-form { row-gap: var(--espaco-2); }
+  /* O nome do campo fica só para o leitor de tela, e o campo com uma linha: sobra lugar para o aviso de erro */
+  .chat-painel .chat-form .rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .chat-painel .chat-form .campo__entrada { height: var(--alvo); min-height: var(--alvo); }
+}
+.chat-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); }
+.chat-topo .rotulo { margin: 0 0 var(--espaco-1); }
+.chat-titulo { margin: 0; text-wrap: balance; font-size: var(--letra-corpo); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); }
 
 .chat-lista {
   flex: 1 1 auto; min-height: 8rem; overflow-y: auto; overscroll-behavior: contain;
@@ -48,14 +57,17 @@
 }
 .chat-msg { display: grid; gap: var(--espaco-1); max-width: 90%; padding: var(--espaco-3); border-radius: var(--raio-2); }
 .chat-msg .rotulo { margin: 0; }
-.chat-msg--maria { justify-self: start; background: var(--superficie-2); }
+.chat-msg--maria { justify-self: start; border: var(--espessura-linha) solid var(--linha-suave); background: var(--superficie-2); }
 .chat-msg--pessoa { justify-self: end; border: var(--espessura-linha) solid var(--linha); }
-.chat-texto { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-texto { margin: 0; white-space: pre-wrap; text-wrap: pretty; overflow-wrap: anywhere; }
 
 .chat-status:empty { display: none; }
 .chat-status, .chat-nota { margin: 0; }
+.chat-status { text-wrap: balance; }
 .chat-nota a { color: var(--texto); text-underline-offset: .2em; }
 .chat-fim { display: grid; gap: var(--espaco-3); }
-.chat-form { display: grid; gap: var(--espaco-3); margin: 0; }
-.chat-form .campo__entrada { width: 100%; min-height: var(--alvo-confortavel); resize: vertical; }
-.chat-form .botao { justify-self: end; }
+.chat-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--espaco-3) var(--espaco-4); margin: 0; }
+/* A conta das letras e o "Enviar" na mesma linha, embaixo do campo: sobra altura para a conversa */
+.chat-form .campo { display: contents; }
+.chat-form .rotulo, .chat-form .campo__entrada { grid-column: 1 / -1; }
+.chat-form .campo__entrada { width: 100%; min-height: var(--alvo-confortavel); padding-block: var(--espaco-2); line-height: var(--altura-linha); resize: vertical; }

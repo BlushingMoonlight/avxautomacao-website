@@ -7,7 +7,7 @@ tema: tecnologia
 pesquisa-alvo: casa inteligente funciona sem internet
 publicado-em: 2026-12-05
 revisado-em: 2026-12-17
-atualizado-em: 2026-12-26
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: matter-thread-zigbee-wifi, assistentes-de-voz-na-casa, cameras-seguranca-e-privacidade, como-escolher-empresa-de-automacao
 perguntas:

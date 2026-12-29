@@ -7,7 +7,7 @@ tema: casa
 pesquisa-alvo: o que é automação residencial
 publicado-em: 2026-12-05
 revisado-em: 2026-12-17
-atualizado-em: 2026-12-23
+atualizado-em: 2026-12-28
 rascunho: não
 perguntas:
   - pergunta: O que é automação residencial?

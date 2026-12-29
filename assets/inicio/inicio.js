@@ -180,3 +180,10 @@ function avxOpenConsent(){ const b=document.getElementById('cookie-banner'); if(
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',initCookie); }
   else { initCookie(); }
 })();
+
+// As residências no celular (DEC-275): qual dos cartões está à vista, na fila que desliza para o lado
+(function(){
+  const fila=document.querySelector('.residencias'), conta=document.querySelector('.residencias__conta'); if(!fila||!conta) return;
+  const total=fila.children.length, contar=()=>{ const fim=fila.scrollLeft>=fila.scrollWidth-fila.clientWidth-4, passo=fila.children[1].offsetLeft-fila.children[0].offsetLeft; conta.textContent=`${fim?total:Math.min(total,Math.round(fila.scrollLeft/passo)+1)} de ${total}`; };
+  conta.hidden=false; fila.addEventListener('scroll',contar,{passive:true});
+})();

@@ -35,12 +35,12 @@ export function encaixar() {
 }
 export const indo = () => anima && anima.alvo;
 
-export function andar(alvo) {
+export function andar(alvo, direto = false) {
   rumo = null;
   if (anima) cancelAnimationFrame(anima.q);
   const de = scrollY, para = alto(alvo), inicio = performance.now(), este = anima = { alvo, q: 0 };
   const chegar = () => { scrollTo({ top: alto(alvo), behavior: 'instant' }); anima = null; fim = performance.now(); dispatchEvent(new Event('scroll')); };
-  if (menos.matches || Math.abs(para - de) < 2) return chegar();
+  if (direto || menos.matches || Math.abs(para - de) < 2) return chegar();
   const passo = agora => { if (anima !== este) return; const t = Math.min(1, (agora - inicio) / DURA); if (t === 1) return chegar(); scrollTo({ top: de + (para - de) * curva(Math.max(0, t)), behavior: 'instant' }); este.q = requestAnimationFrame(passo); };
   este.q = requestAnimationFrame(passo); dispatchEvent(new Event('scroll'));
 }

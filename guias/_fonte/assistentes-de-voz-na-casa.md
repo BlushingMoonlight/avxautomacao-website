@@ -7,7 +7,7 @@ tema: tecnologia
 pesquisa-alvo: assistente de voz na casa inteligente e privacidade
 publicado-em: 2026-12-05
 revisado-em: 2026-12-09
-atualizado-em: 2026-12-26
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: casa-que-funciona-sem-internet, cameras-seguranca-e-privacidade, matter-thread-zigbee-wifi
 perguntas:

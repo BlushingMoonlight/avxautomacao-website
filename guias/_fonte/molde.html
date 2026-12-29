@@ -96,7 +96,7 @@
 
 <!-- peça: pagina-guia -->
 <div class="guia">
-  <nav class="caminho" aria-label="Você está em"><ol><li>{{CAMINHO_GUIAS}}</li><li aria-current="page">{{TITULO}}</li></ol></nav>
+  <nav class="caminho" aria-label="Você está em"><ol><li>{{CAMINHO_GUIAS}}</li><li aria-current="page"><span>{{TITULO}}</span></li></ol></nav>
   {{FAIXA_RASCUNHO}}
   <div class="guia-grade">
     <nav class="indice" aria-labelledby="indice-tit"><div><p class="indice-tit" id="indice-tit">Neste guia</p><ol>{{INDICE}}</ol></div></nav>
@@ -105,7 +105,7 @@
         <p class="eyebrow">{{TEMA_NOME}}</p>
         <hr class="regua">
         <h1>{{TITULO}}</h1>
-        <p class="guia-datas">Equipe AVX · Publicado em <time datetime="{{PUBLICADO_ISO}}">{{PUBLICADO}}</time> · Revisado em <time datetime="{{REVISADO_ISO}}">{{REVISADO}}</time></p>
+        <p class="guia-datas">Equipe AVX · <span>Publicado em <time datetime="{{PUBLICADO_ISO}}">{{PUBLICADO}}</time></span><span class="guia-datas__ponto"> · </span><span>Revisado em <time datetime="{{REVISADO_ISO}}">{{REVISADO}}</time></span></p>
       </header>
       <details class="indice-m"><summary>Neste guia</summary><ol>{{INDICE}}</ol></details>
       {{CORPO}}

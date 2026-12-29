@@ -4,11 +4,12 @@
 // sistema): o robots.txt com os robôs de IA nomeados, as perguntas frequentes iguais ao scripts/dados/faq.json e os guias.
 import fs from 'node:fs'; import path from 'node:path';
 import { montar as montarFaq } from '../montar/faq_montar.mjs';
-import { montar as montarGuias, paginasExistentes } from '../montar/guias_montar.mjs';
+import { montar as montarGuias, paginasExistentes, semQuebraSolto } from '../montar/guias_montar.mjs';
 import { conferir as conferirSeo } from './seo.mjs';
 import { testes } from './testes_tela.mjs';
 import { conferir as conferirCsp } from '../montar/csp.mjs';
 import { conferir as conferirCasa } from '../montar/casa_montar.mjs';
+import { conferir as conferirResidencias, RESIDENCIAS, AVISO } from '../montar/residencias_montar.mjs';
 // O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222): o
 // endereço é público por natureza; a proteção é o cabeçalho de origem, a armadilha contra robô e o limite por hora.
 const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
@@ -120,7 +121,7 @@ for (const f of ['index.html', 'catalogo.html']) {
 }
 // O topo e o rodapé do site novo, iguais em todas as páginas (DEC-234): o menu do celular é um details só (abre sem
 // JavaScript; o script, onde houver, só melhora), e os e-mails do rodapé são links mailto.
-for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html', '404.html', ...htmls.filter(h => /^guias[\/\\]/.test(h) && !h.includes('_fonte'))]) {
+for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html', '404.html', ...htmls.filter(h => /^(?:guias|residencias)[\/\\]/.test(h) && !h.includes('_fonte'))]) {
   if (!fs.existsSync(f)) continue;
   const s = fs.readFileSync(f, 'utf8');
   if (!/<details class="site-menu-m">\s*<summary class="botao site-abrir">/.test(s) || /id="menu-abrir"/.test(s)) erro(`${f}: o menu do celular é o details "site-menu-m" do site novo, o mesmo em todas as páginas`);
@@ -131,7 +132,7 @@ for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html
   const rodape = f => { const m = fs.readFileSync(f, 'utf8').match(/<footer class="miolo site-rodape">([\s\S]*?)<\/footer>/); if (!m) return null;
     return [...m[1].replace(/<!--[\s\S]*?-->/g, '').matchAll(/href="([^"]*)"|>([^<>]+)</g)].map(x => x[1] !== undefined ? x[1].replace(/^\/?(index\.html)?/, '').replace(/^#top$/, '') : x[2].trim()).filter(Boolean).join(' | '); };
   const base = rodape('index.html');
-  for (const f of ['catalogo.html', 'privacidade.html', 'termos.html', '404.html', ...htmls.filter(h => /^guias[\/\\]/.test(h) && !h.includes('_fonte'))]) if (fs.existsSync(f) && rodape(f) !== base) erro(`${f}: o rodapé não é o mesmo do Início (DEC-259)`);
+  for (const f of ['catalogo.html', 'privacidade.html', 'termos.html', '404.html', ...htmls.filter(h => /^(?:guias|residencias)[\/\\]/.test(h) && !h.includes('_fonte'))]) if (fs.existsSync(f) && rodape(f) !== base) erro(`${f}: o rodapé não é o mesmo do Início (DEC-259)`);
 }
 // O endereço errado (404.html): o GitHub Pages o serve em qualquer profundidade, então todo caminho é absoluto; fora da busca.
 {
@@ -142,6 +143,10 @@ for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html
     for (const m of s.matchAll(/\s(?:href|src)="([^"]+)"/g)) if (!/^(\/|#|mailto:)/.test(m[1])) erro(`404.html: o caminho "${m[1]}" precisa começar com "/"`);
   }
 }
+// As residências (DEC-275): as páginas e os cartões batem com os dados, e cada página diz, no alto, que é um exemplo
+for (const e of conferirResidencias()) erro(e);
+for (const r of RESIDENCIAS) { const f = `residencias/${r.endereco}/index.html`, s = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; if (!/<meta name="robots" content="noindex">/.test(s)) erro(`${f}: falta o noindex enquanto for exemplo`); if (!s.slice(0, s.indexOf('</section>')).includes(AVISO(r))) erro(`${f}: falta, no alto, o aviso de que é um exemplo`); if (/ld\+json/.test(s)) erro(`${f}: o exemplo fica fora dos dados estruturados`); }
+if ((fs.readFileSync('index.html', 'utf8').match(/class="residencia"[\s\S]*?<small>Imagem ilustrativa<\/small>/g) || []).length !== RESIDENCIAS.length) erro('index.html: cada cartão de residência leva "Imagem ilustrativa"');
 // Estilos próprios em assets/ (fora a fonte) seguem a paleta e a escala
 for (const c of todos.filter(f => f.endsWith('.css') && !f.includes('fontes'))) {
   const css = fs.readFileSync(c, 'utf8');
@@ -253,8 +258,8 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (!/window\.avxMaria/.test(m) || !/'x-avx-origem': m\.origem/.test(m) || !/politica_versao: m\.politica/.test(m)) erro(`${MORDOMO}: o endereço, a origem e a versão da Política vêm do window.avxMaria (o ${CHAT})`);
     const pub = c.indexOf("Object.defineProperty(window, 'avxMaria'"), para = c.indexOf('if (!ENDERECO) return;');
     if (pub < 0 || para < 0 || pub > para || !/Object\.freeze\(\{ endereco: ENDERECO, origem: ORIGEM, politica: POLITICA \}\)/.test(c)) erro(`${CHAT}: publica o window.avxMaria (congelado, com o ENDERECO, a ORIGEM e a POLITICA) antes do "if (!ENDERECO) return;"`);
-    if (!/if \(m && servidorResponde\(\)\)/.test(m) || !/ia\.hidden = !servidorResponde\(\)/.test(fs.readFileSync('assets/app/casa.js', 'utf8'))) erro(`${MORDOMO}: só fala com o servidor quando ele está no ar, com o aviso de IA e a Política junto do campo (DEC-251)`);
-    if (!/modo: 'mordomo', assistente: quem/.test(m)) erro(`${MORDOMO}: o pedido vai no modo "mordomo", com o nome de quem atende (assistente)`);
+    if (!/if \(m && servidorResponde\(\)\)/.test(m) || !/avisoIA\.hidden = !servidorResponde\(\)/.test(fs.readFileSync('assets/app/casa.js', 'utf8'))) erro(`${MORDOMO}: só fala com o servidor quando ele está no ar, com o aviso de IA e a Política junto do campo (DEC-251)`);
+    if (!/modo: 'mordomo', assistente: 'mordomo'/.test(m)) erro(`${MORDOMO}: o pedido vai no modo "mordomo", com o nome de quem atende (assistente)`);
     // A Maria é a assistente comercial da AVX: não mora na casa do cliente (DEC-266)
     const casa = (fs.readFileSync('index.html', 'utf8').match(/<!-- demonstracao: começo -->[\s\S]*?<!-- demonstracao: fim -->/) || [''])[0].replace(/<!--[\s\S]*?-->/g, '');
     for (const [f, t] of [['index.html (a casa)', casa], [MORDOMO, m], ['assets/app/casa.js', fs.readFileSync('assets/app/casa.js', 'utf8')]]) if (/\bMaria\b/.test(t)) erro(`${f}: a Maria não aparece na casa nem no aplicativo; ali quem atende é o Mordomo ou a Ava (DEC-266)`);
@@ -430,6 +435,7 @@ catch (e) { erro(`perguntas frequentes: ${e.message}`); }
 try {
   const { arquivos, guias } = montarGuias();
   for (const [f, conteudo] of Object.entries(arquivos)) if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== conteudo) erro(`${f}: diferente do que os guias geram; rode node scripts/montar/guias_montar.mjs`);
+  for (const f of paginasExistentes()) for (const b of semQuebraSolto(fs.readFileSync(f, 'utf8'))) erro(`${f}: um .sem-quebra solto num pai flex ou grid (${b}...); o conteúdo vai inteiro num <span>`);
   for (const f of paginasExistentes()) if (!arquivos[f]) erro(`${f}: página de guia sem fonte em guias/_fonte/ (rode node scripts/montar/guias_montar.mjs)`);
   const CLAIMS = [[/dias úteis/, 'instalação sem obras, em média 7 dias úteis'], [/anos de garantia|check-ups? anua/i, '5 anos de garantia com check-ups anuais inclusos'], [/100% local|com ou sem internet/, 'processamento 100% local — a casa funciona com ou sem internet']];
   const hoje = new Date(Date.now() - 3 * 3600e3), seisMeses = new Date(hoje); seisMeses.setUTCMonth(seisMeses.getUTCMonth() - 6);

@@ -16,6 +16,7 @@ Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cli
 | `index.html` | o Início: a casa que conta a página, o aplicativo de demonstração e o formulário | as imagens da casa, por `casa_montar.mjs`; as perguntas, por `faq_montar.mjs` |
 | `catalogo.html` | o simulador de projeto, com os aparelhos em 3D | |
 | `guias/` | os guias, um por pasta | tudo, de `guias/_fonte/`, por `guias_montar.mjs` |
+| `residencias/` | uma página por residência, com imagens ilustrativas; fora da busca enquanto for exemplo (DEC-275) | tudo, e os cartões do Início, de `scripts/dados/residencias.json`, por `residencias_montar.mjs` |
 | `privacidade.html`, `termos.html` | a Política de Privacidade e os Termos de Uso, com a versão no topo | |
 | `material/arquiteto/`, `material/cliente/`, `material/ficha/` | o material de vendas em A4, fora da busca | os PDFs, por `material_pdf.mjs`, na publicação: não entram no repositório |
 | `404.html` | página "não encontrada" | |
@@ -30,6 +31,7 @@ Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cli
 | `assets/inicio/` | o estilo e os scripts só do Início |
 | `assets/app/` | a casa e o aplicativo de demonstração: o estado (`casa.js`), a rolagem, o que se move e o assistente (`mordomo.js`) |
 | `assets/casa/` | as imagens da casa, em camadas de luz, e os quadros das cortinas e da porta (`movimento/`), por `casa_imagens.py` |
+| `assets/residencias/` | as imagens das residências, em camadas de luz (de `scripts/fotos/residencias/`, por `levar.py`), o estilo e as cenas das páginas |
 | `assets/3d/` | os aparelhos em 3D: os modelos, o motor, as imagens fixas (`imagens/`, por `3d_imagens.mjs`) e o three.js com a licença (`vendor/`) |
 | `assets/chat/` | a conversa com a Maria no site |
 | `assets/fontes/` | a letra Inter, com a licença |
@@ -52,15 +54,15 @@ Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cli
 
 | Pasta | O que tem |
 |---|---|
-| `scripts/montar/` | o que grava ou publica: os guias, as perguntas, as imagens da casa no Início, a API, a regra de segurança (`csp.mjs`), os PDFs (`material_pdf.mjs`) e o aviso ao Bing (`indexnow.mjs`) |
+| `scripts/montar/` | o que grava ou publica: os guias, as perguntas, as imagens da casa no Início, as residências, a API, a regra de segurança (`csp.mjs`), os PDFs (`material_pdf.mjs`) e o aviso ao Bing (`indexnow.mjs`) |
 | `scripts/conferir/` | o que roda sem navegador: `verificar_site.mjs` (a conferência geral, que chama outras), `verificar_design.mjs`, `seo.mjs`, `maria_conhecimento.mjs` (confere, publica na Maria e gera o FAQ), as frases do assistente (`mordomo_frases.mjs`) e os casos do IndexNow. Mais o `testes_tela.mjs`, que roda os testes, e o `seo_velocidade.mjs`, que mede no Chrome |
 | `scripts/testes/` | os testes de tela, com o servidor da Maria simulado e dados inventados. **Todo `.mjs` desta pasta é um teste** |
 | `scripts/testes/apoio/` | o que os testes têm em comum (o site servido na própria máquina); não é teste |
-| `scripts/fotos/` | os geradores de imagem: os aparelhos em 3D, a casa e o logo quadrado |
-| `scripts/dados/` | os dados que os scripts leem: o manifesto da casa, as perguntas frequentes e a referência do SEO |
+| `scripts/fotos/` | os geradores de imagem: os aparelhos em 3D, a casa, as residências (`residencias/`, com as licenças) e o logo quadrado |
+| `scripts/dados/` | os dados que os scripts leem: o manifesto da casa, as residências, as perguntas frequentes e a referência do SEO |
 
 **O nome do teste:** `<página ou parte>_<o que confere>.mjs`, em português, sem sigla nem código. O começo é `inicio`, `simulador`,
-`guias` ou `site` (várias páginas).
+`guias`, `residencias` ou `site` (várias páginas).
 
 **Fora das pastas:** só os quatro `scripts/fronteira*`. São o mesmo conferidor em três repositórios (ADR 0026),
 com o endereço escrito nele.
@@ -81,6 +83,7 @@ node scripts/conferir/testes_tela.mjs inicio_  # só os que começam com esse no
 | Action | Quando | O que faz |
 |---|---|---|
 | Conferir pull request | todo pull request | as conferências sem navegador |
+| Telas das residências | o PR mexe nas residências, no Início ou no visual | os cartões e as páginas, no Chrome e no Safari |
 | Telas do Início | o PR mexe no Início, no aplicativo, na casa, no 3D ou no visual | as paradas, a rolagem e o contraste, no Chrome e no Safari |
 | Telas da conversa | o PR mexe na conversa, no aplicativo ou no simulador | a conversa com a Maria, o assistente da casa e o simulador |
 | Telas dos guias | o PR mexe nos guias, nos documentos, nas perguntas ou no visual | os guias, as perguntas e a letra a 150% |

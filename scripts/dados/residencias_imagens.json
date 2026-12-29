@@ -1,0 +1,182 @@
+{
+ "seas-palace": {
+  "sala": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Sala de estar clara ilustrativa: sofá de linho, parede de travertino e o mar pela janela de fora a fora, no sol da manhã."
+  },
+  "cartao": {
+   "largura": 960,
+   "altura": 600
+  },
+  "sala-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Sala de estar clara ilustrativa: sofá de linho, parede de travertino e o mar pela janela de fora a fora, no sol da manhã."
+  },
+  "cartao-pe": {
+   "largura": 720,
+   "altura": 960
+  },
+  "dois": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Suíte clara ilustrativa: cama de linho, cabeceira em gomos, travertino e o mar atrás da cortina leve, com o sol da manhã."
+  },
+  "dois-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Suíte clara ilustrativa: cama de linho, cabeceira em gomos, travertino e o mar atrás da cortina leve, com o sol da manhã."
+  }
+ },
+ "yachthouse": {
+  "sala": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Sala ilustrativa em andar alto: fachada de vidro em curva, sofá em arco, parede de nogueira escura com bar iluminado e a cidade no entardecer."
+  },
+  "cartao": {
+   "largura": 960,
+   "altura": 600
+  },
+  "sala-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Sala ilustrativa em andar alto: fachada de vidro em curva, sofá em arco, parede de nogueira escura com bar iluminado e a cidade no entardecer."
+  },
+  "cartao-pe": {
+   "largura": 720,
+   "altura": 960
+  },
+  "dois": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Sala de jantar ilustrativa: mesa de madeira escura posta para oito, adega climatizada iluminada e a cidade no entardecer."
+  },
+  "dois-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Sala de jantar ilustrativa: mesa de madeira escura posta para oito, adega climatizada iluminada e a cidade no entardecer."
+  }
+ },
+ "sky-tower": {
+  "sala": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Sala ilustrativa de cobertura duplex à noite: pé-direito duplo, escada solta com luz nos degraus, pendentes de vidro e a cidade acesa."
+  },
+  "cartao": {
+   "largura": 960,
+   "altura": 600
+  },
+  "sala-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Sala ilustrativa de cobertura duplex à noite: pé-direito duplo, escada solta com luz nos degraus, pendentes de vidro e a cidade acesa."
+  },
+  "cartao-pe": {
+   "largura": 720,
+   "altura": 960
+  },
+  "dois": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Home theater ilustrativo: tela grande, sofá fundo e poltronas de couro, painéis acústicos com frisos de luz e teto estrelado."
+  },
+  "dois-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Home theater ilustrativo: tela grande, sofá fundo e poltronas de couro, painéis acústicos com frisos de luz e teto estrelado."
+  }
+ },
+ "albamar": {
+  "sala": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Sala ilustrativa integrada à varanda: forro e móveis de madeira clara, muito verde e a praia no meio da tarde."
+  },
+  "cartao": {
+   "largura": 960,
+   "altura": 600
+  },
+  "sala-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Sala ilustrativa integrada à varanda: forro e móveis de madeira clara, muito verde e a praia no meio da tarde."
+  },
+  "cartao-pe": {
+   "largura": 720,
+   "altura": 960
+  },
+  "dois": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Cozinha ilustrativa: ilha de pedra clara com frente ripada, armários verde-sálvia, prateleiras iluminadas e o sol da tarde."
+  },
+  "dois-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Cozinha ilustrativa: ilha de pedra clara com frente ripada, armários verde-sálvia, prateleiras iluminadas e o sol da tarde."
+  }
+ },
+ "the-one-palace": {
+  "sala": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Terraço ilustrativo de cobertura na hora azul: piscina iluminada, lareira linear na parede de pedra, estar externo e a sala acesa por trás do vidro."
+  },
+  "cartao": {
+   "largura": 960,
+   "altura": 600
+  },
+  "sala-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Terraço ilustrativo de cobertura na hora azul: piscina iluminada, lareira linear na parede de pedra, estar externo e a sala acesa por trás do vidro."
+  },
+  "cartao-pe": {
+   "largura": 720,
+   "altura": 960
+  },
+  "dois": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Sala de banho ilustrativa: banheira solta diante da janela na hora azul, parede de pedra, espelho com luz por trás e velas."
+  },
+  "dois-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Sala de banho ilustrativa: banheira solta diante da janela na hora azul, parede de pedra, espelho com luz por trás e velas."
+  }
+ },
+ "trevi": {
+  "sala": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Sala ilustrativa urbana e aconchegante: estante de nogueira, sofá verde, poltrona de couro, tapete e a chuva na janela."
+  },
+  "cartao": {
+   "largura": 960,
+   "altura": 600
+  },
+  "sala-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Sala ilustrativa urbana e aconchegante: estante de nogueira, sofá verde, poltrona de couro, tapete e a chuva na janela."
+  },
+  "cartao-pe": {
+   "largura": 720,
+   "altura": 960
+  },
+  "dois": {
+   "largura": 1600,
+   "altura": 1000,
+   "alt": "Jardim de inverno ilustrativo: poltrona de couro, plantas, livros com luz e a chuva escorrendo no vidro."
+  },
+  "dois-pe": {
+   "largura": 900,
+   "altura": 1200,
+   "alt": "Jardim de inverno ilustrativo: poltrona de couro, plantas, livros com luz e a chuva escorrendo no vidro."
+  }
+ }
+}

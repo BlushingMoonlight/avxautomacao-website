@@ -1,11 +1,11 @@
 /* O assistente da casa de demonstração (o Início, a aba Assistente do aplicativo; DEC-242, DEC-265, DEC-266, DEC-269,
-   docs/fluxo/inicio.md). Ele se chama Mordomo ou Ava: a pessoa escolhe. É da casa da página, e não a assistente comercial da
+   docs/fluxo/inicio.md). Ele se chama Mordomo (DEC-274). É da casa da página, e não a assistente comercial da
    AVX, que atende no "Fale com a AVX" (assets/chat/). Só muda a casa simulada; nada sai daqui para uma casa de verdade.
 
    Duas formas, com o mesmo contrato de resposta { fala, acoes[] }:
    - o workflow 98, no modo "mordomo": o endereço, a origem e a versão da Política vêm de um lugar só, o
      assets/chat/chat.js (que os publica em window.avxMaria, congelados, antes de qualquer outra coisa). O pedido é um
-     POST com o cabeçalho x-avx-origem e o corpo { conversa?, mensagem, modo: "mordomo", assistente: "mordomo" | "ava",
+     POST com o cabeçalho x-avx-origem e o corpo { conversa?, mensagem, modo: "mordomo", assistente: "mordomo",
      contexto: { hora: "HH:MM", comodos: [{ id, luz, cortina, clima, musica }], cenas: [...] }, politica_versao };
    - o intérprete da página (entenderPedido): entende pedidos simples, sem rede; as frases que ele tem de acertar estão no
      scripts/conferir/mordomo_frases.mjs. Vale enquanto o servidor não diz que este modo está no ar (a
@@ -88,9 +88,9 @@ export function traduzirAcao(a, casa) {
 }
 
 // Pergunta ao 98. Devolve { fala, acoes } quando ele respondeu de verdade; null para o local responder.
-async function perguntarAoServidor(m, mensagem, casa, quem) {
+async function perguntarAoServidor(m, mensagem, casa) {
   const e = ler();
-  const corpo = { mensagem, modo: 'mordomo', assistente: quem, contexto: contextoDaCasa(casa), politica_versao: m.politica };
+  const corpo = { mensagem, modo: 'mordomo', assistente: 'mordomo', contexto: contextoDaCasa(casa), politica_versao: m.politica };
   if (e.conversa) corpo.conversa = e.conversa;
   const parar = new AbortController(), relogio = setTimeout(() => parar.abort(), ESPERA);
   let status = 0, r = {};
@@ -114,13 +114,13 @@ async function perguntarAoServidor(m, mensagem, casa, quem) {
   return { fala: r.fala.slice(0, 1000), acoes };
 }
 
-export async function perguntarAoMordomo(texto, casa, quem = 'mordomo') {
+export async function perguntarAoMordomo(texto, casa) {
   const mensagem = String(texto || '').slice(0, LIMITE);
   const m = maria();
   if (m && servidorResponde()) {
-    const daPagina = entenderPedido(mensagem, casa, quem), { minhas, resto } = separar(mensagem, casa);
+    const daPagina = entenderPedido(mensagem, casa), { minhas, resto } = separar(mensagem, casa);
     if (minhas && !resto) return demorar(minhas, casa);
-    const r = await perguntarAoServidor(m, resto, casa, quem);
+    const r = await perguntarAoServidor(m, resto, casa);
     if (r) {
       const acoes = [...(minhas?.acoes || []), ...r.acoes];
       // "Desliga tudo" leva a tela, que o servidor não conhece
@@ -130,7 +130,7 @@ export async function perguntarAoMordomo(texto, casa, quem = 'mordomo') {
       return { fala: minhas ? `${minhas.fala} ${r.fala}` : r.fala, acoes };
     }
   }
-  return demorar(entenderPedido(mensagem, casa, quem), casa);
+  return demorar(entenderPedido(mensagem, casa), casa);
 }
 const demorar = (r, casa) => new Promise(ok => setTimeout(() => ok(r), casa.semEspera ? 0 : 450 + Math.min(700, r.fala.length * 6)));
 
@@ -206,7 +206,7 @@ const COMODOS = [['cozinha', 'sala de jantar', 'cozinha', 'copa', 'jantar'], ['s
 const TUDO = p('casa toda', 'casa inteira', 'toda a casa', 'tudo', 'todas', 'todos', 'luzes da casa', 'luz da casa', '(?:a|de|minha|nossa) casa(?! d[aeo])');
 const FORA = p('garagem', 'escritorio', 'closet', 'lavanderia', 'sotao', 'porao', 'churrasqueira', 'sauna', 'corredor', 'despensa', 'escada', 'edicula', 'portao');
 // As palavras que não mudam o sentido: a ligação e a cortesia. A que não está aqui nem é verbo, aparelho, lugar, cena ou número para tudo
-const VAZIAS = new RegExp(p('de novo', 'de uma vez', 'na hora', 'outra vez', 'a gente', 'por favor', 'por gentileza', 'pf', 'pfv', 'favor', 'mordomo', 'ava', 'ok', 'certo', 'entao', 'ai', 'la', 'aqui', 'agora', 'ja', 'so', 'apenas', 'somente', 'pra', 'para', 'pro', 'me', 'mim', 'tambem', 'um', 'uma', 'pouco', 'pouquinho', 'bem', 'eu', 'voce', 'vc', 'gostaria', 'preciso', 'de', 'da', 'do', 'das', 'dos', 'a', 'o', 'as', 'os', 'ao', 'na', 'no', 'nas', 'nos', 'em', 'ate', 'isso', 'esse', 'essa', 'essas', 'esses', 'este', 'esta', 'estas', 'ali', 'minha', 'meu', 'nossa', 'casa', 'logo', 'rapido', 'rapidinho', 'novamente', 'pode', 'poderia', 'consegue', 'dar', 'que', 'toda', 'todo', 'inteira', 'inteiro', 'ambiente', 'comodo', 'vamos', 'bora', 'hey', 'ei', 'oi', 'ola', 'e', 'mas', 'por cento', '%', 'tal', 'quer', 'vou', 'metade', 'pela', 'pelo', 'maximo', 'minimo', 'meia', 'total', 'totalmente', 'completamente', 'muito', 'demais', 'principal', 'mais', 'nivel').source, 'g');
+const VAZIAS = new RegExp(p('de novo', 'de uma vez', 'na hora', 'outra vez', 'a gente', 'por favor', 'por gentileza', 'pf', 'pfv', 'favor', 'mordomo', 'ok', 'certo', 'entao', 'ai', 'la', 'aqui', 'agora', 'ja', 'so', 'apenas', 'somente', 'pra', 'para', 'pro', 'me', 'mim', 'tambem', 'um', 'uma', 'pouco', 'pouquinho', 'bem', 'eu', 'voce', 'vc', 'gostaria', 'preciso', 'de', 'da', 'do', 'das', 'dos', 'a', 'o', 'as', 'os', 'ao', 'na', 'no', 'nas', 'nos', 'em', 'ate', 'isso', 'esse', 'essa', 'essas', 'esses', 'este', 'esta', 'estas', 'ali', 'minha', 'meu', 'nossa', 'casa', 'logo', 'rapido', 'rapidinho', 'novamente', 'pode', 'poderia', 'consegue', 'dar', 'que', 'toda', 'todo', 'inteira', 'inteiro', 'ambiente', 'comodo', 'vamos', 'bora', 'hey', 'ei', 'oi', 'ola', 'e', 'mas', 'por cento', '%', 'tal', 'quer', 'vou', 'metade', 'pela', 'pelo', 'maximo', 'minimo', 'meia', 'total', 'totalmente', 'completamente', 'muito', 'demais', 'principal', 'mais', 'nivel').source, 'g');
 const SO_NA_PERGUNTA = new RegExp(p('como', 'tem', 'qual', 'quais', 'quanto', 'quanta', 'quem', 'onde', 'sera', 'me fala', 'me diz', 'menos', 'com', 'vez', 'outra', 'vai', 'depois', 'ficou', 'ficaram', 'continua', 'continuam', 'segue', 'seguem').source, 'g');
 
 const conhece = x => [...APARELHOS, ...VERBOS, ...PARTICIPIO, ...COMODOS, ['', PASSADO], ['', TUDO], ['', FORA], ['', VAZIAS]].some(([, re]) => x.replace(new RegExp(re.source, 'g'), '') === '');
@@ -399,7 +399,7 @@ const juntar = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e 
 const SEM = { som: 'O som não entra nesta demonstração. Experimente a luz, a cortina, o ar da suíte ou uma cena.' };
 
 // O que uma parte faz ou responde: { fala, acoes }, ou null quando não dá para ter certeza
-function resolver(s, casa, quem) {
+function resolver(s, casa) {
   const t = s.t, nome = id => id === 'todos' ? 'a casa toda' : casa.nome(id).toLowerCase(), so = (fala, ...acoes) => ({ fala, acoes });
   const luzDe = id => casa.salas.find(x => x.id === id)?.luz ?? 0, luzDita = id => luzDe(id) ? `está em ${luzDe(id)}%` : 'está apagada';
   const cortina = casa.salas.find(x => x.cortina != null)?.cortina ?? 0, ar = casa.salas.find(x => typeof x.clima === 'number')?.clima ?? 23;
@@ -418,7 +418,7 @@ function resolver(s, casa, quem) {
   if (s.celular && !s.nega && (s.interroga || PEDIDO_EDUCADO.test(t) || /[aei]r$/.test(s.palavra || ''))) return !s.sobra && s.verbo && (['luz', 'lampada', 'cortina', 'ar'].includes(s.aparelho) || (!s.aparelho && s.comodos.length && ['liga', 'desliga'].includes(s.verbo))) ? so('Sim, pelo aplicativo da casa, como este que você está usando aqui.') : null;
   /* A conversa: quem é, o preço, o que sabe fazer */
   if (/\bquem (?:e|eh) (?:voce|vc)\b|\bseu nome\b|\bvoce (?:e|eh) (?:um |uma )?(?:robo|bot|ia|humano|humana|pessoa|gente|real|de verdade)|inteligencia artificial|\bfalo com (?:um |uma )?(?:robo|pessoa|ia)|pessoa de verdade|gente de verdade/.test(t) || (/\b(?:robo|bot|ia|humano|humana)\b/.test(t) && !s.verbo))
-    return so(`Sou ${quem === 'ava' ? 'a Ava, a' : 'o Mordomo, o'} assistente virtual desta casa: uma IA. Cuido só desta demonstração. Para falar com a equipe da AVX, use o formulário do site.`);
+    return so('Sou o Mordomo, o assistente virtual desta casa: uma IA. Cuido só desta demonstração. Para falar com a equipe da AVX, use o formulário do site.');
   if (/\bprecos?\b|\bvalor(?:es)?\b|quanto (?:custa|sai|fica|e|que custa)\b|orcamento|\bcomprar\b|\bcontratar\b|\binstala|\bter isso\b/.test(t) || (/\bn(?:a minha casa|o meu apartamento)\b/.test(t) && !s.verbo && !s.pergunta) || /\bfunciona na minha casa\b/.test(t)) return so(PROJETO);
   if (/\bo que (?:mais )?(?:voce|vc|da)?\b.*\b(?:faz|fazer|sabe|consegue|pode)\b|\bcomo (?:voce|vc|isso|isto) funciona\b|\bajuda\b|\bcomandos?\b/.test(t)) return so(`Cuido das luzes, da cortina e da tela do living, da porta da entrada, do ar da suíte, da internet e das cenas. ${EXEMPLOS}`);
   if (/\bque horas?\b/.test(t)) return so(`Nesta casa, agora são ${casa.hora.replace(':', 'h')}.`);
@@ -595,19 +595,25 @@ const toca = (acoes, fica, casa) => [...efeito(acoes, casa)].some(([k, v]) => fi
 const NAO_ENTENDI = `Não entendi esse pedido, e não mexi em nada. ${EXEMPLOS}`;
 const temContato = t => /@\S+\.\S|(\d[\s().+-]*){10,}/.test(t);
 // O pedido inteiro, sem rede: { fala, acoes }
-export function entenderPedido(texto, casa, quem = 'mordomo') {
+// "Tudo bem?", "como vai?": o cumprimento com interrogação não pergunta nada da casa
+const CUMPRIMENTO = /^(?:(?:oi|ola|opa|e ai|bom dia|boa tarde|boa noite|mordomo)\s*,?\s*)*(?:(?:esta |ta )?tudo (?:bem|certo|bom|joia|tranquilo|ok)|beleza|como (?:vai|vao)(?: (?:voce|vc|as coisas|tudo))?|como (?:voce |vc )?(?:esta|ta)(?: voce| vc)?|joia)(?: (?:com )?(?:voce|vc|ai|por ai))?$/;
+const SAUDACAO = /^(?:(?:oi|ola|opa|e ai|bom dia|boa tarde|boa noite|mordomo)\s*,?\s*)+$/;
+
+export function entenderPedido(texto, casa) {
   // Um contato que o servidor não recebeu: a página não guarda nada, e o caminho é o formulário (a mesma frase do preço)
   if (temContato(String(texto))) return { fala: PROJETO, acoes: [] };
   let grupos = lerPedido(texto).filter(s => !s.vazia);
   if (!grupos.length) return { fala: /\b(?:obrigad|valeu)/.test(normalizar(String(texto))) ? 'Por nada. O que mais você quer na casa?' : /^(?:oi|ola|ei|hey|e ai|opa)\b/.test(normalizar(String(texto))) ? `Olá. ${EXEMPLOS}` : NAO_ENTENDI, acoes: [] };
   // "Boa noite, acende a sala": aqui é só o cumprimento; "apaga tudo, vou dormir" é a cena
-  if (grupos.length > 1) grupos = grupos.filter((s, i) => !(i === 0 && /^(?:boa noite|bom dia)(?: mordomo| ava)?$/.test(s.t)));
+  // Com "tudo bem?" junto, "boa noite" também é cumprimento, e não a cena; só cumprimentos, só cumprimenta
+  if ((grupos.length > 1 || grupos[0].interroga) && grupos.some(s => CUMPRIMENTO.test(s.t.trim()))) { grupos = grupos.filter(s => !CUMPRIMENTO.test(s.t.trim()) && !SAUDACAO.test(s.t.trim())); if (!grupos.length) return { fala: `Olá. ${EXEMPLOS}`, acoes: [], certo: true, exato: true }; }
+  if (grupos.length > 1) grupos = grupos.filter((s, i) => !(i === 0 && /^(?:boa noite|bom dia)(?: mordomo)?$/.test(s.t)));
   if (grupos.some(s => ['boa-noite', 'saindo'].includes(s.cena) && !s.pergunta && !s.nega)) grupos = grupos.filter(s => !(s.verbo === 'desliga' && s.comodos[0] === 'todos' && !s.nega && !s.pergunta && !s.sobra));
   if (grupos.some(s => s.naoNoFim && !s.pergunta && !s.nega)) return { fala: DUVIDA, acoes: [], duvida: true };
   const falas = [], acoes = [], cenas = [], perdidas = [];
   for (const s of grupos) {
     if (/^(?:boa tarde|opa|e ai|tudo bem|oi|ola)(?: |$)/.test(s.t) && !s.verbo && !s.aparelho) { if (grupos.length === 1) falas.push(`Olá. ${EXEMPLOS}`); continue; }
-    const r = resolver(s, casa, quem); if (!r) { perdidas.push(s.bruto.slice(0, 60)); continue; }
+    const r = resolver(s, casa); if (!r) { perdidas.push(s.bruto.slice(0, 60)); continue; }
     if (!falas.includes(r.fala)) falas.push(r.fala); (s.cena ? cenas : acoes).push(...r.acoes);
   }
   // "Vamos ver um filme, mas não fecha a cortina": a cena vale, e o que a pessoa pediu para não mexer fica como estava
@@ -626,6 +632,9 @@ export function entenderPedido(texto, casa, quem = 'mordomo') {
   // "certo": entendeu tudo, e a resposta do servidor tem de dar no mesmo (combina)
   return { fala: falas.join(' '), acoes: [...cenas, ...acoes], certo: !perdidas.length && !grupos.some(s => /\bajuda\b/.test(s.t)), exato: grupos.every(s => !['baixa', 'sobe', 'liga'].includes(s.verbo) || s.numero != null || s.aparelho === 'cortina') };   // a cena primeiro, para o que foi pedido à parte valer por cima
 }
+
+// A resposta às perguntas que vieram junto com um pedido ("A porta está aberta? Apaga a suíte"), com a casa como ela está agora
+export const responderPerguntas = (texto, casa) => [...new Set(lerPedido(texto).filter(s => s.pergunta && !s.vazia && !CUMPRIMENTO.test(s.t.trim())).map(s => resolver(s, casa)).filter(r => r && !r.acoes.length).map(r => r.fala))].join(' ');
 
 // De que tipo de ação uma parte fala
 const doQue = s => ({ luz: 'luz', lampada: 'luz', cortina: 'cortina', ar: 'clima', tela: 'tela', porta: 'porta' })[s.aparelho] || (s.aparelho ? null : ['abre', 'fecha'].includes(s.verbo) ? 'cortina' : s.comodos.length || s.verbo ? 'luz' : null);

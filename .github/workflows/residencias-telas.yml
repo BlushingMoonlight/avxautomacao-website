@@ -1,0 +1,76 @@
+name: Telas das residências
+
+# O teste de tela das residências (scripts/testes/residencias_paginas.mjs, DEC-275), no Chromium e no WebKit (o motor do Safari):
+# os cartões do Início e as páginas /residencias/<nome>/, de 320 a 1920 px. Nada sai para a internet. Roda só quando o PR mexe
+# nelas (ADR 0016, item 2), e só depois de a conferência leve passar (item 3). As capturas ficam no artefato, por 7 dias.
+on:
+  pull_request:
+    paths:
+      - 'residencias/**'
+      - 'index.html'
+      - 'assets/residencias/**'
+      - 'assets/inicio/**'
+      - 'assets/design/**'
+      - 'assets/site.css'
+      - 'scripts/dados/residencias.json'
+      - 'scripts/montar/residencias_montar.mjs'
+      - 'scripts/testes/residencias_paginas.mjs'
+      - 'scripts/testes/apoio/**'
+      - '.github/workflows/residencias-telas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um push novo no mesmo PR cancela o teste velho (ADR 0016, item 1).
+concurrency:
+  group: residencias-telas-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/conferir/verificar_site.mjs
+      - run: node scripts/conferir/verificar_design.mjs
+
+  telas:
+    needs: leve
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: [chromium, webkit]
+    env:
+      PLAYWRIGHT: '1.63.0'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # A chave tem o "3d" porque aqui entram o Chromium e o WebKit (a dos guias e a do material guardam só o Chromium).
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-3d-${{ runner.os }}-${{ env.PLAYWRIGHT }}
+      - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/testes/residencias_paginas.mjs --motor=${{ matrix.motor }} --saida=telas-residencias
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas-residencias-${{ matrix.motor }}
+          path: telas-residencias/
+          retention-days: 7

@@ -7,7 +7,7 @@ tema: casa
 pesquisa-alvo: cortina e persiana motorizada automatizada
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-atualizado-em: 2026-12-23
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: iluminacao-cenas-dimerizacao, climatizacao-e-energia, automacao-sem-obra
 perguntas:

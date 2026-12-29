@@ -7,7 +7,7 @@ tema: casa
 pesquisa-alvo: câmera em casa e LGPD
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-atualizado-em: 2026-12-23
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: casa-que-funciona-sem-internet, assistentes-de-voz-na-casa, casa-de-praia-e-segunda-residencia
 perguntas:

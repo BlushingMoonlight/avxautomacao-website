@@ -1,4 +1,4 @@
-/* A casa que acompanha a página e o aplicativo que mexe nela (DEC-265, DEC-266, DEC-269; o fluxo em docs/fluxo/inicio.md).
+/* A casa que acompanha a página e o aplicativo que mexe nela (DEC-265, DEC-266, DEC-269, DEC-274; o fluxo em docs/fluxo/inicio.md).
    - Um gesto, uma parada: a rolagem é o rolagem.js, sobre o encaixe do navegador. Aqui só se lê onde ela está.
    - Cada cômodo tem um estado só (DEC-269): a parada, a Casa inteira, a fachada e o assistente leem e mudam o mesmo.
    - Ao chegar numa parada, a casa age (a luz daquela hora); depois, só a pessoa. No que ela já mexeu, a casa não mexe mais.
@@ -7,9 +7,9 @@
    - Com menos movimento, tudo troca direto, sem animação nem 3D. Sem a classe "vivo" (o celular deitado), cada parada é uma
      imagem comum, já acesa, e o aplicativo fica ao lado da casa inteira.
    - No celular, a folha aberta fica na metade de baixo, e a casa se vê mudar em cima (DEC-270).
-   - A aba Assistente é o Mordomo ou a Ava, da casa de demonstração (mordomo.js), e não a conversa do site (assets/chat/).
+   - A aba Assistente é o Mordomo, da casa de demonstração (mordomo.js), e não a conversa do site (assets/chat/).
    Nada daqui comanda uma casa de verdade, e nada vai ao Google Analytics. */
-import { perguntarAoMordomo, servidorResponde } from './mordomo.js';
+import { perguntarAoMordomo, responderPerguntas, servidorResponde } from './mordomo.js';
 import { andar, indo, encaixar, emGesto } from './rolagem.js';
 import { carregarQuadros, soltarQuadros, desenharQuadro, esconderQuadros, quadrosVindo, quadrosProntos } from './movimento.js';
 
@@ -115,7 +115,7 @@ function correr(chave) {
   const move = passo => {
     const p = daVez(chave), alvo = metaDoMovel(p); if (c.agora === alvo) { c.pediu = 0; return; }
     if (c.agora === 0 || c.agora === 100) {
-      const vai = indo(), aCaminho = vai instanceof Element && d.includes(vai.dataset.parada);
+      const vai = indo(), aCaminho = d.includes(vouPara) || (vai instanceof Element && d.includes(vai.dataset.parada));
       if (aCaminho) { c.pediu = 0; return; }
       if (atual !== p) { c.agora = alvo; return; }
       c.pediu ||= performance.now(); if (emGesto() || (quadrosVindo(p) && performance.now() - c.pediu < ESPERA)) return;
@@ -163,7 +163,7 @@ const noCelular = () => vivo() && celular.matches, fechadaNoCelular = () => noCe
 // Os ícones são nossos: traço simples, numa grade de 24
 const TRACOS = {
   luz: 'M9 18h6M10 21h4M8.5 15c0-1.6-2.5-2.8-2.5-6a6 6 0 0 1 12 0c0 3.2-2.5 4.4-2.5 6z', cortina: 'M3 4h18M5 4v16c2.5-1 4-5 4-9V4M19 4v16c-2.5-1-4-5-4-9V4', porta: 'M6 21V3.5h12V21M3.5 21h17M14.5 12.5v.01',
-  tela: 'M3 5h18v11.5H3zM9 20h6', ar: 'M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9', rede: 'M4 10a12 12 0 0 1 16 0M7 13.5a7.5 7.5 0 0 1 10 0M12 18v.01', cena: 'M8 5.5v13l10.5-6.5z'
+  tela: 'M3 5h18v11.5H3zM9 20h6', ar: 'M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9', rede: 'M4 10a12 12 0 0 1 16 0M7 13.5a7.5 7.5 0 0 1 10 0M12 18v.01', cena: 'M8 5.5v13l10.5-6.5z', feito: 'M5 12.5l4.5 4.5L19 7.5'
 };
 function icone(nome) {
   const e = el('span', 'icone'), s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -231,36 +231,56 @@ function faixa(p, i, dono) {
 }
 // O que mudou aparece em todos os cartões, sem redesenhar (o foco e o dedo ficam onde estão)
 function refrescar() {
-  todos('.cartao', corpo).forEach(c => c.atualizar()); const e = um('.app__estado', corpo); if (e && aba === 'ambiente') e.textContent = resumo(atual);
-  um('[data-rede]').textContent = estado.central.internet ? 'Em casa' : 'Sem internet'; todos('.cenas button', corpo).forEach(x => x.setAttribute('aria-pressed', String(cena() === x.dataset.cena)));
+  todos('.cartao, .comodos button', corpo).forEach(c => c.atualizar()); const e = um('.app__estado', corpo); if (e && aba === 'ambiente') e.textContent = resumo(atual);
+  um('[data-rede]').textContent = estado.central.internet ? 'Demonstração' : 'Sem internet'; todos('.cenas button', corpo).forEach(x => x.setAttribute('aria-pressed', String(cena() === x.dataset.cena)));
 }
 function resumo(p) {
   if (p === 'central') return estado.central.internet ? 'Tudo em ordem' : 'Tudo segue funcionando';
   const l = CASA[p].itens.filter(i => i.t === 'luz' && estado[p][i.id] > 0).length;
   return l ? (l === 1 ? '1 luz acesa' : l + ' luzes acesas') : 'Luzes apagadas';
 }
-const ir = p => { const s = um(`[data-parada="${p}"]`); if (vivo()) andar(s); else s.scrollIntoView({ behavior: menos.matches ? 'auto' : 'smooth' }); };
+// Com a folha aberta no celular, a foto troca direto, sem a página correr por cima do app (DEC-274): espera a imagem nova, e a de
+// antes fica atrás até ela aparecer inteira
+let vouPara = null;
+async function trocarDireto(p, s) {
+  vouPara = p; const q = quadros[p], base = todos('img:not([data-camada])', q); q.classList.add('perto'); base.forEach(i => { i.loading = 'eager'; });
+  await Promise.race([Promise.all(base.map(i => i.decode().catch(() => {}))), new Promise(ok => setTimeout(ok, 1500))]);
+  if (vouPara !== p) return; const velho = quadros[atual]; if (velho !== q) { velho.classList.add('saindo'); setTimeout(() => velho.classList.remove('saindo'), 1000); }
+  andar(s, true); escolher(); vouPara = null;
+}
+const ir = p => { const s = um(`[data-parada="${p}"]`); if (!vivo()) s.scrollIntoView({ behavior: menos.matches ? 'auto' : 'smooth' }); else if (noCelular() && aberta() && p !== atual) trocarDireto(p, s); else { vouPara = null; andar(s); } };
 function porCena(id) { escuro = false; for (const [k, v] of daCenaDaCasa(CENAS[id])) { real[k] = v; tocou.add(k); } mexeu[TODA] = true; pintarTudo(); }
 function aplicarCena(id) { porCena(id); if (vivo() && atual !== TODA) ir(TODA); desenhar(); }
 
 const CURTO = { exterior: 'Fachada', cozinha: 'Cozinha', cinema: 'Cinema', central: 'Central' };
+const nomeCurto = p => CURTO[p] || CASA[p].nome;
+function ligadoAli(p) {
+  if (p === TODA) { const n = SALAS.filter(s => estado[TODA][s] > 0).length; return n === 0 ? 'Tudo apagado' : n === 1 ? '1 ambiente aceso' : `${n} ambientes acesos`; }
+  if (p === 'central') return estado.central.internet ? 'Internet ligada' : 'Sem internet';
+  const v = Math.max(...CASA[p].itens.filter(i => i.t === 'luz').map(i => estado[p][i.id])), l = v ? `Luz ${v}%` : 'Luz apagada';
+  const mais = { living: () => 'cortina ' + cortina(), entrada: () => temPorta ? `porta ${estado.entrada.porta ? 'aberta' : 'fechada'}` : '', cinema: () => `tela ${estado.cinema.tela ? 'ligada' : 'desligada'}`, suite: () => `ar ${estado.suite.ar}°` }[p]?.();
+  return mais ? `${l}, ${mais}` : l;
+}
 function comodos(lista) {
   const g = el('div', 'comodos');
-  lista.forEach(p => { const b = el('button', '', CURTO[p] || CASA[p].nome); b.type = 'button'; b.append(el('small', '', p === TODA ? 'Todos' : CASA[p].hora)); b.addEventListener('click', () => { aba = 'ambiente'; ir(p); desenhar(); (celular.matches && vivo() ? alca : abas[0]).focus({ preventScroll: true }); }); g.append(b); });
+  lista.forEach(p => {
+    const b = el('button'), n = el('span', 'comodos__nome', nomeCurto(p)), s = el('small', '', ligadoAli(p)); b.type = 'button'; b.append(n, s); b.atualizar = () => { s.textContent = ligadoAli(p); };
+    if (p === atual) { b.setAttribute('aria-current', 'true'); n.append(' ', el('i', '', 'na foto')); }
+    b.addEventListener('click', () => { aba = 'ambiente'; ir(p); desenhar(); (celular.matches && vivo() ? alca : abas[0]).focus({ preventScroll: true }); }); g.append(b); });
   return g;
 }
+// O que ainda há para rolar some aos poucos na borda, em vez de sair cortado
+function bordas() { const n = corpo.scrollHeight - corpo.clientHeight; corpo.classList.toggle('tem-mais', n > 2 && corpo.scrollTop < n - 2); corpo.classList.toggle('tem-antes', n > 2 && corpo.scrollTop > 2); }
+corpo.addEventListener('scroll', bordas, { passive: true }); new ResizeObserver(bordas).observe(corpo);
 function botoesDeCena(ids) {
   const g = el('div', 'cenas'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Cenas');
   ids.forEach(id => { const b = el('button', '', CENAS[id].nome); b.type = 'button'; b.dataset.cena = id; b.setAttribute('aria-pressed', String(cena() === id)); b.addEventListener('click', () => { aplicarCena(id); um(`[data-cena="${id}"]`, corpo)?.focus({ preventScroll: true }); }); g.append(b); });
   return g;
 }
 
-/* ---------- A aba Assistente: o Mordomo ou a Ava, a pessoa escolhe ---------- */
-const NOMES = { mordomo: 'Mordomo', ava: 'Ava' }, OLA = { mordomo: 'Sou o Mordomo, o assistente virtual desta casa. O que você quer agora?', ava: 'Sou a Ava, a assistente virtual desta casa. O que você quer agora?' };
-let quem = 'mordomo';
-const conversa = [['ela', OLA.mordomo]];
-let pensando = false, escrito = '';
-function trocarAssistente(id) { if (id === quem || pensando) return; quem = id; if (conversa.length === 1) conversa[0][1] = OLA[id]; else conversa.push(['ela', OLA[id]]); desenhar(); um(`[data-quem="${id}"]`, corpo)?.focus({ preventScroll: true }); }
+/* ---------- A aba Assistente: o Mordomo, um só (DEC-274) ---------- */
+const conversa = [['ela', 'Peça e veja a casa mudar na foto.']];
+let pensando = false, escrito = '', ultimaFala = '';
 const oNome = id => CASA[TODA].itens.find(i => i.id === id)?.nome || 'Living', lista = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l.at(-1);
 const temPorta = 'porta' in estado.entrada, cortina = () => emPalavras('living', CASA.living.itens[0], true).toLowerCase();
 // O cômodo à vista: é nele que "apaga a luz", sem dizer onde, mexe
@@ -290,34 +310,87 @@ function aplicar(a) {
 }
 // Depois do pedido, a pessoa vê o que mudou: fica onde está, se dali se vê o mesmo tanto; senão, vai à parada que mostra mais
 function mostrarMudanca(onde) {
-  if (!onde.length) return; const ve = p => onde.filter(l => l.includes(p)).length, todas = [...new Set(onde.flat())], maior = Math.max(...todas.map(ve));
+  if (!onde.length) return atual; const ve = p => onde.filter(l => l.includes(p)).length, todas = [...new Set(onde.flat())], maior = Math.max(...todas.map(ve));
   const p = ve(atual) === maior ? atual : todas.find(x => ve(x) === maior); mexeu[p] = true;   // ao chegar ali, a casa não mexe em mais nada
   if (vivo() && p !== atual) ir(p);
+  return p;
 }
+// Uma lâmpada só, pelo nome dela: o cômodo só é dito inteiro quando todas as luzes dele estão iguais
+const LAMPADA = { 'cozinha.pend': ['pendentes', 'apagados'], 'cozinha.jantar': ['luz da mesa de jantar', 'apagada'], 'cozinha.bancada': ['luz da bancada', 'apagada'], 'suite.abajur': ['abajures', 'apagados'], 'suite.rodape': ['luz do rodapé', 'apagada'], 'banheiro.espelho': ['luz do espelho', 'apagada'], 'banheiro.noite': ['luz da noite', 'apagada'] };
+const ONDE = { sala: 'no living', cozinha: 'na cozinha', entrada: 'na entrada', suite: 'na suíte', banheiro: 'no banheiro', varanda: 'na varanda' };
+function oQueMudou(antes, p) {
+  const mudou = k => k in real && real[k] !== antes[k], falas = [], luz = {}, igual = s => LUZES[s].every(k => real[k] === real[LUZES[s][0]]), forca = s => real[LUZES[s][0]];
+  if (mudou('sala.cortina')) falas.push(`cortina ${cortina()}`);
+  if (mudou('entrada.porta')) falas.push(`porta ${real['entrada.porta'] ? 'aberta' : 'fechada'}`);
+  for (const s of SALAS) if (LUZES[s].some(mudou)) {
+    if (igual(s)) (luz[forca(s)] ||= []).push(s);
+    else falas.push(`${lista(LUZES[s].filter(mudou).map(k => real[k] ? `${LAMPADA[k][0]} em ${real[k]}%` : LAMPADA[k].join(' ')))} ${ONDE[s]}`);
+  }
+  const acesos = SALAS.filter(s => LUZES[s].some(k => real[k])), aqui = AQUI[p], todas = SALAS.every(s => igual(s) && forca(s) === forca('sala')), quantos = Object.values(luz).flat().length; let resto = '';
+  const grupos = Object.entries(luz).sort((x, y) => y[0] - x[0]), emLuz = (v, onde) => +v ? `luz em ${v}%${onde}` : `luz apagada${onde}`, maiuscula = t => t[0].toUpperCase() + t.slice(1);
+  // Uma ou duas mudanças: diz onde. A casa toda igual: numa palavra. Uma cena: primeiro o cômodo da foto, depois os outros, um a um
+  if (grupos.length && !acesos.length) falas.push('todas as luzes apagadas');
+  else if (grupos.length && todas) falas.push(`todas as luzes em ${forca('sala')}%`);
+  else if (acesos.length === 1 && quantos > 2) falas.push(`luz só ${ONDE[acesos[0]]}${igual(acesos[0]) ? `, em ${forca(acesos[0])}%` : ''}`);
+  else if (aqui && quantos > 2) {
+    if (LUZES[aqui].some(mudou) && igual(aqui)) falas.push(emLuz(forca(aqui), ''));
+    const outros = grupos.map(([v, ss]) => [v, ss.filter(s => s !== aqui)]).filter(([, ss]) => ss.length).sort((x, y) => x[0] - y[0]);
+    resto = maiuscula(outros.map(([v, ss]) => +v ? `${lista(ss.map(s => oNome(s).toLowerCase()))} em ${v}%` : `luz apagada ${lista(ss.map(s => ONDE[s]))}`).join('; ')) + '.';
+  } else grupos.forEach(([v, ss]) => falas.push(emLuz(v, ' ' + lista(ss.map(s => ONDE[s])))));
+  if (mudou('sala.tela')) falas.push(`tela ${real['sala.tela'] ? 'ligada' : 'desligada'}`);
+  if (mudou('suite.ar')) falas.push(`ar da suíte em ${real['suite.ar']}°`);
+  if (mudou('central.internet')) falas.push(real['central.internet'] ? 'internet ligada' : 'internet desligada, e a casa segue funcionando');
+  return falas.length || resto ? ['Pronto' + (falas.length ? `: ${lista(falas)}` : '') + '.', resto].filter(Boolean).join(' ') : '';
+}
+// Da fala, só o que explica o que ficou de fora ("O som não entra nesta demonstração."): o que foi feito quem diz é a casa
+const EXPLICA = /\bnão\b|\?|equipe|formulário/i;
+const oQueExplica = fala => (String(fala).match(/[^.!?]+(?:[.!?]+|$)/g) || []).map(f => f.trim()).filter(f => EXPLICA.test(f)).map(f => f.replace(/^.*,\s*mas\s+/i, '')).join(' ');
+const noFim = (t, x) => x ? `${t.replace(/\.$/, '')}; ${x[0].toLowerCase()}${x.slice(1)}` : t;
+// O que o leitor de tela ouve: uma região fixa, fora do que se redesenha
+const ouvir = t => { const e = um('.app__ouvir'); e.textContent = ''; setTimeout(() => { e.textContent = t; }, 60); };
 async function enviar(texto) {
   texto = String(texto || '').trim().slice(0, 500); if (!texto || pensando) return;
-  conversa.push(['eu', texto]); pensando = true; escrito = ''; desenhar();
-  let r; try { r = await perguntarAoMordomo(texto, retratoDaCasa(), quem); } catch (e) { r = { fala: 'Não consegui agora. Tente de novo.', acoes: [] }; }
-  pensando = false; conversa.push(['ela', String(r.fala)]);
-  mostrarMudanca((r.acoes || []).slice(0, 20).map(aplicar).filter(Boolean));
+  conversa.push(['eu', texto]); JA.add(texto); pensando = true; escrito = ''; desenhar();
+  const aqui = retratoDaCasa().aqui; let r; try { r = await perguntarAoMordomo(texto, retratoDaCasa()); } catch (e) { r = { fala: 'Não consegui agora. Tente de novo.', acoes: [] }; }
+  pensando = false; const antes = { ...real }, onde = (r.acoes || []).slice(0, 20).map(aplicar).filter(Boolean), fez = oQueMudou(antes, mostrarMudanca(onde));
+  // Com ação: o que mudou na casa, ou que já estava assim, e só o que a fala explica além disso. Sem ação, a fala inteira
+  // A pergunta que veio junto é respondida primeiro, com a casa já mudada
+  ultimaFala = String(r.fala); const resposta = onde.length ? responderPerguntas(texto, { ...retratoDaCasa(), aqui }) : '', resto = resposta ? ultimaFala.split(resposta).join(' ') : ultimaFala;
+  const diz = onde.length ? `${resposta} ${noFim(fez || 'Já estava assim.', oQueExplica(resto))}`.trim() : ultimaFala; conversa.push([fez ? 'fez' : 'ela', diz]); ouvir(diz);
   desenhar();
   // No celular, o foco vai à conversa: voltar ao campo abriria o teclado de novo, em cima da casa que acabou de mudar
   if (noCelular() || deitado.matches) um('.conversa', corpo)?.focus({ preventScroll: true, focusVisible: false }); else um('#app-pedido', corpo)?.focus({ preventScroll: true });
 }
-function abaAssistente() {
-  const l = el('div', 'conversa'); l.setAttribute('role', 'log'); l.setAttribute('aria-label', `Conversa com ${quem === 'ava' ? 'a Ava' : 'o Mordomo'}`); l.tabIndex = 0;
-  conversa.slice(-12).forEach(([q, t]) => l.append(el('p', q, t))); if (pensando) l.append(el('p', 'ela ela--pensa', 'Um instante…'));
-  const s = el('div', 'pedidos');
-  if (conversa.length < 3) ['Vamos ver um filme', 'Apaga tudo, vou dormir'].forEach(t => { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', () => enviar(t)); s.append(b); });
-  const f = el('form', 'pedir'), i = document.createElement('input'), b = el('button', '', 'Enviar');
-  i.type = 'text'; i.id = 'app-pedido'; i.maxLength = 500; i.autocomplete = 'off'; i.placeholder = 'Peça algo'; i.value = escrito; i.setAttribute('aria-label', `Peça algo ${quem === 'ava' ? 'à Ava' : 'ao Mordomo'}`); i.addEventListener('input', () => { escrito = i.value; });
-  b.type = 'submit'; b.disabled = pensando; f.noValidate = true; f.append(i, b); f.addEventListener('submit', e => { e.preventDefault(); enviar(i.value); });
-  const ia = el('p', 'app__ia', 'Assistente virtual (IA). '), pol = el('a', '', 'Política'); pol.href = 'privacidade.html#chat'; ia.append(pol); ia.hidden = !servidorResponde();
-  const pe = el('div', 'app__pe'); pe.append(s, f, ia); corpo.append(l, pe);
-  // A última fala à vista, inteira ou pelo começo dela, também quando a altura muda (o teclado, a tela que gira)
-  new ResizeObserver(() => { const u = l.lastElementChild; l.scrollTop = u.offsetHeight > l.clientHeight ? u.offsetTop - l.offsetTop : l.scrollHeight; }).observe(l);
+// Os exemplos: curtos, sempre algo que muda a foto agora (com a cortina fechada, oferece abrir)
+const JA = new Set();
+function exemplos() {
+  const l = [estado.living.cortina ? 'Fecha a cortina' : 'Abre a cortina', 'Vamos ver um filme', DENTRO.some(k => real[k]) ? 'Apaga tudo' : 'Acende a casa', estado.entrada.porta ? 'Fecha a porta' : 'Abre a porta', 'Boa noite'];
+  return conversa.length < 2 ? l.slice(0, 4) : l.filter(t => !JA.has(t)).concat(l).slice(0, 2);
 }
-addEventListener('avx-maria', () => { const ia = um('.app__ia', corpo); if (ia) ia.hidden = !servidorResponde(); });
+// Só some na borda a fala que ficou cortada no meio
+const cortada = l => l.classList.toggle('tem-antes', [...l.children].some(f => f.offsetTop - l.offsetTop < l.scrollTop - 6 && f.offsetTop + f.offsetHeight - l.offsetTop > l.scrollTop + 2));
+function abaAssistente() {
+  const l = el('div', 'conversa'); l.setAttribute('role', 'group'); l.setAttribute('aria-label', 'Conversa com o Mordomo'); l.tabIndex = 0;
+  conversa.slice(-12).forEach(([q, t]) => { const p = el('p', q === 'fez' ? 'ela fez' : q); if (q === 'fez') p.append(icone('feito')); p.append(t); l.append(p); });
+  if (pensando) l.append(el('p', 'ela ela--pensa', 'Um instante…'));
+  const s = el('div', 'pedidos');
+  exemplos().forEach(t => { const b = el('button', '', t); b.type = 'button'; b.disabled = pensando; b.addEventListener('click', () => { JA.add(t); enviar(t); }); s.append(b); });
+  const f = el('form', 'pedir'), i = document.createElement('input'), b = el('button', '', 'Enviar');
+  i.type = 'text'; i.id = 'app-pedido'; i.maxLength = 500; i.autocomplete = 'off'; i.placeholder = 'Escreva aqui'; i.value = escrito; i.setAttribute('aria-label', 'Escreva um pedido ao Mordomo'); i.enterKeyHint = 'send'; i.addEventListener('input', () => { escrito = i.value; });
+  b.type = 'submit'; b.disabled = pensando; f.noValidate = true; f.append(i, b); f.addEventListener('submit', e => { e.preventDefault(); enviar(i.value); });
+  const pe = el('div', 'app__pe'); pe.append(s, f); corpo.append(l, pe);
+  corpo.dataset.comeco = conversa.length < 2 ? '1' : '0';
+  // A última fala à vista, inteira ou pelo começo dela, também quando a altura muda (o teclado, a tela que gira)
+  new ResizeObserver(() => { const u = l.lastElementChild; if (conversa.length > 1 && u.offsetHeight > l.clientHeight) s.hidden = true;   // a resposta comprida, com a letra ampliada, fica com o lugar dos exemplos
+    l.scrollTop = u.offsetHeight > l.clientHeight ? u.offsetTop - l.offsetTop : l.scrollHeight; cortada(l); }).observe(l);
+  l.addEventListener('scroll', () => cortada(l), { passive: true });
+  // Sem lugar para os quatro exemplos (a letra ampliada, o aviso de cookies), saem os últimos, e o campo fica à vista
+  const caber = () => { const b = [...s.children]; b.forEach(x => { x.hidden = false; }); for (const x of b.reverse()) { if (corpo.scrollHeight <= corpo.clientHeight + 1) break; x.hidden = true; } bordas(); };
+  if (conversa.length < 2) { caber(); new ResizeObserver(caber).observe(corpo); }
+}
+// Quem responde: com o servidor no ar, uma IA, com a Política (DEC-251); sem ele, o assistente da própria página
+const avisoIA = um('.app__ia'), semIA = () => servidorResponde() ? '' : 'O assistente desta demonstração';
+addEventListener('avx-maria', () => { if (aba === 'assistente' && !fechadaNoCelular()) { avisoIA.hidden = !servidorResponde(); todos('[data-sub], .app__cabeca .app__estado', app).forEach(e => { e.textContent = semIA(); }); } });
 
 // Na folha do celular, primeiro o que abre, fecha ou regula o ambiente, depois as luzes; o que só liga e desliga vai aos pares
 const ORDEM_NA_FOLHA = i => ['cortina', 'porta', 'ar', 'internet'].includes(i.id) ? 0 : i.t === 'luz' ? 1 : 2;
@@ -326,24 +399,28 @@ function naFolha(itens, g) {
   const so = itens.filter(i => ORDEM_NA_FOLHA(i) === 2); if (!so.length) return;
   const par = el('div', so.length > 1 ? 'pares' : ''); so.forEach(i => par.append(cartao(atual, i, so.length > 1))); g.append(par);
 }
+// Com um ou dois aparelhos, cada faixa ganha a largura do cartão; com mais, uma linha por aparelho
+const folgada = itens => itens.length < 3 && itens.every(i => ORDEM_NA_FOLHA(i) < 2);
 function desenhar() {
   const c = CASA[atual]; corpo.replaceChildren(); corpo.dataset.vista = fechadaNoCelular() ? 'ambiente' : aba; corpo.dataset.parada = atual;
-  um('[data-hora]').textContent = c.hora; um('[data-rede]').textContent = estado.central.internet ? 'Em casa' : 'Sem internet'; um('[data-titulo]').textContent = fechadaNoCelular() || aba === 'ambiente' ? c.nome : aba === 'casa' ? 'Minha casa' : 'Assistente';
+   um('[data-rede]').textContent = estado.central.internet ? 'Demonstração' : 'Sem internet'; const fechada = fechadaNoCelular(), noAssistente = !fechada && aba === 'assistente';
+  um('[data-titulo]').textContent = fechada ? 'Demonstração do app' : aba === 'ambiente' ? c.nome : aba === 'casa' ? 'Ambientes' : 'Mordomo';
+  um('[data-sub]').textContent = fechada ? 'Mexa e veja a casa mudar' : aba === 'ambiente' ? 'Mexa e veja mudar na foto' : aba === 'casa' ? 'Toque em um para ver na foto' : semIA();
+  avisoIA.hidden = !(noAssistente && servidorResponde()); if (avisoIA.parentElement !== app) corpo.before(avisoIA); app.dataset.vista = fechada ? 'fechada' : aba;
   abas.forEach(b => { const s = b.dataset.aba === aba; b.setAttribute('aria-selected', String(s)); b.tabIndex = s ? 0 : -1; });
   const cab = (t, s) => { const e = el('div', 'app__cabeca'); e.append(el('p', 'app__titulo', t), el('p', 'app__estado', s)); return e; };
   // No celular, com a folha fechada: só o primeiro controle, ao alcance do dedo
   if (fechadaNoCelular()) { corpo.append(atual === TODA ? botoesDeCena(['cheguei', 'cinema', 'boa-noite']) : cartao(atual, c.itens[0])); return; }
   if (aba === 'ambiente') {
     const l = el('div', 'app__lista'), casaToda = atual === TODA; if (casaToda) l.append(botoesDeCena(Object.keys(CENAS)));
-    const g = casaToda ? el('div', 'pequenos') : l; if (noCelular() && !casaToda) naFolha(c.itens, g); else c.itens.forEach(i => g.append(cartao(atual, i, casaToda))); if (casaToda) l.append(g); corpo.append(cab(c.nome, resumo(atual)), l);
-  } else if (aba === 'casa') corpo.append(cab('Minha casa', 'Toque para ir até o ambiente'), comodos(ORDEM));
+    const g = casaToda ? el('div', 'pequenos') : l; if (noCelular() && !casaToda) { naFolha(c.itens, g); l.classList.toggle('app__lista--folgada', folgada(c.itens)); } else c.itens.forEach(i => g.append(cartao(atual, i, casaToda))); if (casaToda) l.append(g); corpo.append(cab(c.nome, resumo(atual)), l);
+  } else if (aba === 'casa') corpo.append(cab('Ambientes', 'Toque em um para ver na foto'), comodos(ORDEM));
   else {
-    const t = el('div', 'quem'); t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Quem atende');
-    for (const [id, n] of Object.entries(NOMES)) { const b = el('button', '', n); b.type = 'button'; b.dataset.quem = id; b.setAttribute('aria-pressed', String(quem === id)); b.addEventListener('click', () => trocarAssistente(id)); t.append(b); }
-    corpo.append(t); abaAssistente(); }
+    const k = cab('Mordomo', semIA()); if (!noCelular()) k.append(avisoIA); corpo.append(k); abaAssistente(); }
+  bordas();
 }
 abas.forEach((b, k) => {
-  b.addEventListener('click', () => { aba = b.dataset.aba; desenhar(); });
+  b.addEventListener('click', () => { const muda = aba !== b.dataset.aba; aba = b.dataset.aba; desenhar(); corpo.scrollTop = 0; const c = um('[aria-current]', corpo); if (c && c.offsetTop + 2 * c.offsetHeight > corpo.offsetTop + corpo.clientHeight) corpo.scrollTop = c.offsetTop - corpo.offsetTop - 2 * c.offsetHeight; bordas(); if (muda && !menos.matches) corpo.animate({ opacity: [0, 1] }, { duration: 180, easing: 'ease-out' }); });
   b.addEventListener('keydown', e => { const n = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: abas.length - 1 }[e.key]; if (n == null) return; e.preventDefault(); const x = abas[(n + abas.length) % abas.length]; x.click(); x.focus({ preventScroll: true }); });
 });
 const naTela = () => { raiz.classList.toggle('folha-aberta', noCelular() && aberta()); teclado(); };
@@ -384,7 +461,7 @@ function escolher() {
   app.inert = vivo() && !indo() && cobre.some(c => { const r = c.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; });
   if (!vivo()) return;
   // Baixa a parada em que a pessoa está e as vizinhas; na abertura, só a primeira, até a página acabar de carregar
-  paradas.forEach((s, i) => { const q = quadros[s.dataset.parada]; q.classList.toggle('perto', i === k || (carregada && Math.abs(i - k) === 1)); q.classList.toggle('agora', i === k); q.classList.toggle('longe', i === 0 && k > 1); });
+  paradas.forEach((s, i) => { const q = quadros[s.dataset.parada]; q.classList.toggle('perto', i === k || s.dataset.parada === vouPara || (carregada && Math.abs(i - k) === 1)); q.classList.toggle('agora', i === k); q.classList.toggle('longe', i === 0 && k > 1); });
   // Os da parada à vista vêm assim que a pessoa chega, mesmo com a página ainda carregando
   for (const p of Object.keys(MOVEIS)) if (quadros[p].classList.contains('perto')) carregarQuadros(quadros[p], p, emPe.matches, MOVEIS[p].pontas, quadros[p].classList.contains('agora') && !indo(), () => { if (posicao[MOVEIS[p].chave]) mostrarMovel(p); }); else soltarQuadros(p);
   // O nome do aparelho na imagem sai quando o texto da parada chega nele (o celular e o iPad em pé)
@@ -393,7 +470,7 @@ function escolher() {
   if (id !== atual || !relogio) {
     if (id !== atual) {
       if (atual === 'central' && !tocou.has('central.internet')) { real['central.internet'] = 1; pintar('central'); }
-      atual = id; if (MOVEIS[id]) correr(MOVEIS[id].chave); if (aba === 'casa') aba = 'ambiente'; if (!(aba === 'assistente' && !fechadaNoCelular())) desenhar(); else { um('[data-hora]').textContent = CASA[id].hora;  }
+      atual = id; if (MOVEIS[id]) correr(MOVEIS[id].chave); if (aba === 'casa') aba = 'ambiente'; if (!(aba === 'assistente' && !fechadaNoCelular())) desenhar();
     }
     clearTimeout(relogio); relogio = setTimeout(() => { if (paradas[k].getBoundingClientRect().top > innerHeight / 2) { relogio = 0; return; } agir(id); if (carregada) girar(id); }, 800); marcar();
   }
@@ -409,7 +486,7 @@ function marcar() {
     const im = um('img', c), propria = emPe.matches && um('source[media]', c);   // a imagem em pé, feita para o celular
     const [largo, estreito, medio] = c.dataset.foco.split(',').map(Number), fx = propria || r.width / r.height > 1.25 ? largo : r.width < 700 ? estreito : medio; q.style.setProperty('--foco-x', fx + '%');
     // No celular, o que sobra se corta embaixo, no chão: o alto da casa sai de trás do topo do site (DEC-270)
-    const fy = noCelular() ? (q.dataset.cena === TODA ? 30 : 10) : 50; q.style.setProperty('--foco-y', fy + '%');
+    const fy = noCelular() ? (raiz.classList.contains('digitando') ? 38 : q.dataset.cena === TODA ? 30 : 10) : 50; q.style.setProperty('--foco-y', fy + '%');
     const m = um('.marca', c); if (!m) return;
     if (propria && !m.dataset.xPe) { m.style.visibility = 'hidden'; return; }   // a câmera em pé é outra: sem a posição nela, sem o nome
     const W = propria ? 3 : +im.getAttribute('width'), H = propria ? 4 : +im.getAttribute('height'), e = Math.max(r.width / W, r.height / H);
@@ -439,4 +516,4 @@ function modo() { const v = cabeNaTela(); if (v === vivo()) return; raiz.classLi
 deitado.addEventListener('change', modo);
 if (!carregada) addEventListener('load', () => { carregada = true; relogio = 0; pedirEscolha(); }, { once: true });
 desenhar(); escolher(); marcar();
-window.avxCasa = { estado, enviar, ir, cena, atual: () => atual };
+window.avxCasa = { estado, enviar, ir, cena, atual: () => atual, fala: () => ultimaFala };

@@ -219,17 +219,16 @@
     document.documentElement.style.setProperty('--chat-acima', h + 'px');
     // Nem um campo de formulário, a mensagem de erro dele ou o aviso do envio: enquanto um passa por baixo dele, o atalho sai da frente (DEC-250)
     const a = atalho.getBoundingClientRect();
-    // No simulador, também sai da frente da lista inteira: os botões de somar e tirar ficam embaixo dele (DEC-258); ali,
+    // No simulador, também sai da frente da lista inteira (os botões de somar e tirar ficam embaixo dele, DEC-258) e das do resumo; ali,
     // a conversa abre pela barra do fim
-    const lista = document.querySelector('.sim-linha'), l = lista && lista.getBoundingClientRect();
-    const naLista = !!l && l.height > 0 && l.top < a.bottom && l.bottom > a.top;
+    const naLista = [...document.querySelectorAll('.sim-linha, .sim-resumo .lista')].some(x => { const l = x.getBoundingClientRect(); return l.height > 0 && l.top < a.bottom && l.bottom > a.top && (x.matches('.sim-linha') || l.right > a.left); });
     const cobre = a.height > 0 && (naLista || [...document.querySelectorAll('form:not(.chat-form) :is(input:not([type="hidden"]), select, textarea, button, label, p), .form-aviso, .form-estado')].some(x => {
       const r = x.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top; }));
     // Fora da casa do Início (DEC-265): abaixo de 1024 px o atalho não existe (a conversa fica no menu e nos convites); no
     // computador, ele sai da frente dos blocos de texto que passam por baixo dele
     const embaixo = s => [...document.querySelectorAll(s)].some(x => { const r = x.getBoundingClientRect(); return r.height > 1 && r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top; });
     const casa = document.documentElement.classList.contains('vivo') && document.querySelector('.quadro');
-    const texto = innerWidth < 1024 ? !casa || embaixo('.cobre') : embaixo('.cobre :is(h2, .residencias, .valor, .passos, .oficio, .marcas, .faq-item, .faq-mais, .elo), .site-rodape__colunas, #normas, .doc, .sumario');
+    const texto = innerWidth < 1024 ? !casa || embaixo('.cobre') : embaixo('.cobre :is(h2, .prova__frase, .residencias, .valor, .passos, .oficio, .marcas, .faq-item, .faq-mais, .elo), .site-rodape__colunas, #normas, .doc, .sumario');
     atalho.classList.toggle('chat-atalho--fora', cobre || texto);
   }
   let quadro = 0;

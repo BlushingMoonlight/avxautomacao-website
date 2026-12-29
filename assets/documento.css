@@ -11,10 +11,9 @@ a{color:inherit}
 
 /* Cabeçalho do documento */
 .doc-topo{max-width:var(--max);margin:0 auto;padding:clamp(var(--espaco-7),9vh,calc(var(--espaco-8) * 1.5)) var(--shell) var(--espaco-6)}
-.doc-topo .eyebrow{font-weight:var(--peso-forte);color:var(--texto-3)}
 .doc-topo .regua{margin:var(--espaco-5) 0}
-.doc-topo h1{font-weight:var(--peso-normal);font-size:var(--letra-display);line-height:var(--altura-linha-titulo);letter-spacing:var(--ls-display)}
-.versao{margin-top:var(--espaco-4);color:var(--texto-3);font-size:var(--letra-pequena);letter-spacing:var(--ls-texto)}
+.doc-topo h1{text-wrap:balance;font-weight:var(--peso-leve);font-size:var(--letra-display);line-height:var(--altura-linha-titulo);letter-spacing:var(--ls-display)}
+.versao{text-wrap:balance;margin-top:var(--espaco-4);color:var(--texto-3);font-size:var(--letra-pequena);letter-spacing:var(--ls-texto)}
 
 /* Corpo */
 .doc-grade{max-width:var(--max);margin:0 auto;padding:0 var(--shell) clamp(var(--espaco-8),10vh,calc(var(--espaco-8) * 1.75));display:grid;grid-template-columns:minmax(0,1fr);gap:var(--espaco-7)}
@@ -23,10 +22,14 @@ a{color:inherit}
 @media (min-width:1000px){.sumario{position:sticky;top:calc(var(--navh) + var(--espaco-5))}}
 .sumario h2{font-size:var(--letra-pequena);font-weight:var(--peso-forte);letter-spacing: var(--ls-texto);color:var(--texto);margin-bottom:var(--espaco-2)}
 .sumario ol{list-style:none}
-.sumario a{display:flex;align-items:center;min-height:var(--alvo);padding:var(--espaco-1) 0;color:var(--texto-3);font-size:var(--letra-pequena);text-decoration:none;line-height:1.4}
+/* No iPad em pé, o sumário em duas colunas: o documento começa mais cedo */
+@media (min-width:44rem) and (max-width:999px){.sumario ol{columns:2;column-gap:var(--espaco-6)}.sumario li{break-inside:avoid}}
+.sumario a{text-wrap:pretty;display:flex;align-items:center;min-height:var(--alvo);padding:var(--espaco-1) 0;color:var(--texto-3);font-size:var(--letra-pequena);text-decoration:none;line-height:1.4}
 .sumario a:hover{color:var(--texto)}
 .doc{max-width:72ch}
 .doc section{scroll-margin-top:calc(var(--navh) + var(--espaco-4))}
+.doc h2,.doc h3{text-wrap:balance}
+.doc p,.doc li,.doc td{text-wrap:pretty}
 .doc h2{font-weight:var(--peso-medio);font-size:var(--letra-destaque);letter-spacing:var(--ls-display);line-height:1.25;margin:var(--espaco-7) 0 var(--espaco-4);padding-top:var(--espaco-5);border-top:var(--espessura-linha) solid var(--linha)}
 .doc section:first-of-type h2{margin-top:0}
 .doc h3{font-weight:var(--peso-forte);font-size:var(--letra-corpo);margin:var(--espaco-5) 0 var(--espaco-2);color:var(--texto)}
@@ -68,8 +71,7 @@ a{color:inherit}
 /* Ponto que ainda precisa ser preenchido antes de publicar (o verificar_site.mjs avisa enquanto existir) */
 .confirmar{background:var(--superficie-2);border:var(--espessura-linha) dashed var(--acento);color:var(--texto);padding:0 var(--espaco-1);font-weight:var(--peso-medio)}
 
-/* Escolha dos cookies (seção de cookies da política): o botão é o .botao dos componentes; o aceitar, o principal */
+/* Escolha dos cookies (seção de cookies da política): os dois são o .botao dos componentes, com o mesmo peso, como na tira de cookies */
 .escolha{display:flex;flex-wrap:wrap;gap:var(--espaco-3);margin:var(--espaco-5) 0}
-.escolha .botao.primario{background:var(--acento);border-color:var(--acento);color:var(--texto-sobre-acento)}
-.escolha .botao.primario:hover{background:var(--acento-hover);border-color:var(--acento-hover)}
+.escolha .botao{min-width:12.5rem}
 .escolha-estado{color:var(--texto-3);font-size:var(--letra-pequena)}

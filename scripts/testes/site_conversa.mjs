@@ -255,6 +255,15 @@ for (const l of [384, 820, 1180, 1440]) await grupo(`o atalho fora da casa e a c
 });
 
 // ---------- 3. A Maria não responde no meio ----------
+// Com o celular deitado e o aviso de erro na tela, o "Enviar" fica inteiro à vista
+await grupo('o "Enviar" à vista com o celular deitado e o aviso de erro', async () => {
+  const t = await aba(FALSO, c => c.modo === 'estado' ? null : { status: 429, corpo: { codigo: 'ocupada', conversa: ID } }, 390);
+  await t.page.setViewportSize({ width: 667, height: 300 }); await t.ir('catalogo.html'); await t.page.click('[data-chat-entrada] button'); await t.falar('Bom dia');
+  const b = await t.page.locator('.chat-form button').boundingBox();
+  if (!b || b.y < 0 || b.y + b.height > 300) falha(`667x300: o "Enviar" fora da tela (${b && Math.round(b.y + b.height)} de 300 px)`);
+  if (!(await t.page.locator('.chat-status').textContent())) falha('667x300: o aviso de erro não apareceu');
+  await t.ctx.close();
+});
 for (const [nome, r, aviso] of [['503', { status: 503, corpo: { codigo: 'indisponivel' } }, /fora do ar/], ['sem rede', 'sem-rede', /fora do ar|Sem conexão/], ['ocupada', { status: 429, corpo: { codigo: 'ocupada', conversa: ID } }, /ainda está respondendo/]])
   await grupo(`a Maria não responde (${nome}): o texto volta ao campo`, async () => {
     const t = await aba(FALSO, c => c.modo === 'estado' ? null : r, 390);

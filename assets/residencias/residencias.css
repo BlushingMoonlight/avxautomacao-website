@@ -1,0 +1,82 @@
+/* As páginas das residências (/residencias/<nome>/; DEC-275, o fluxo em docs/fluxo/residencias.md). Só tokens. O topo e o rodapé
+   são os de todas as páginas (assets/site.css); os cartões do Início moram no assets/inicio/inicio.css. */
+.res :is(h1, h2, h3, p, ol, figure) { margin: 0; padding: 0; }
+.res h1, .res h2 { font-size: var(--letra-cena); font-weight: var(--peso-normal); line-height: var(--altura-linha-cena); letter-spacing: var(--ls-cena); text-wrap: balance; }
+.junto { white-space: nowrap; }
+
+/* O alto: a sala na tela inteira, e a luz somada em duas camadas */
+.res-alto { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - var(--navh)); isolation: isolate; overflow: clip; }
+.res-sala { position: absolute; inset: 0; z-index: -1; }
+.res-sala img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.res .res-etiqueta { position: absolute; top: 0; right: 0; z-index: 1; padding: var(--espaco-1) var(--espaco-2); background: var(--veu-forte); font-size: var(--letra-rotulo); }
+.res-luz { mix-blend-mode: screen; transition: opacity var(--tempo-luz) var(--easing); }
+.res-luz--geral { opacity: var(--luz, 1); }
+.res-luz--cena { opacity: var(--cena, 1); }
+/* A foto fica no brilho original: só o canto atrás do texto escurece, o bastante para 4,5:1 sobre qualquer luz */
+.res-canto { position: relative; display: block; width: fit-content; max-width: 100%; }
+.res-canto::before { content: ""; position: absolute; inset: -4rem -4.5rem -10rem -10rem; z-index: -1; background: var(--veu-medio); filter: blur(2.25rem); }
+.res-alto__texto { padding-block: var(--espaco-8) var(--espaco-6); }
+.res-lugar { font-size: var(--letra-fala); }
+.res .res-lugar { margin-top: var(--espaco-3); }
+.res-cenas { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-top: var(--espaco-5); }
+.res-cenas[hidden], .res-diz[hidden] { display: none; }
+.res-cenas button { min-height: var(--alvo-confortavel); padding: 0 var(--espaco-5); border: 1px solid var(--borda-controle); border-radius: var(--raio-1); background: var(--veu-medio); color: var(--texto); font: inherit; font-size: var(--letra-nota); letter-spacing: var(--ls-texto); white-space: nowrap; cursor: pointer; transition: background-color var(--tempo-curto) var(--easing), color var(--tempo-curto) var(--easing); }
+.res-cenas button[aria-pressed="true"] { border-color: var(--bone); background: var(--bone); color: var(--ink); }
+.res-cenas button:active { opacity: .7; }
+.res .res-diz { margin-top: var(--espaco-3); font-size: var(--letra-nota); }
+.res .res-aviso { margin-top: var(--espaco-4); max-width: 48ch; font-size: var(--letra-pequena); line-height: 1.45; text-wrap: pretty; }
+
+/* Os momentos do dia */
+.res-dia { padding-block: clamp(4rem, 9vw, 8rem); }
+.res .res-momentos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espaco-6); margin-top: var(--espaco-7); list-style: none; }
+.res-momentos li { padding-top: var(--espaco-4); border-top: 1px solid var(--linha); }
+.res-hora { color: var(--texto-2); font-size: var(--letra-nota); font-feature-settings: var(--numeros-iguais); }
+.res .res-momentos h3 { margin-top: var(--espaco-3); font-size: var(--letra-sub); font-weight: var(--peso-normal); line-height: 1.25; letter-spacing: var(--ls-display); text-wrap: balance; }
+.res .res-momentos h3 + p { margin-top: var(--espaco-3); color: var(--texto-2); text-wrap: pretty; }
+
+/* O segundo ambiente */
+.res-segundo figure { position: relative; }
+.res-segundo img { width: 100%; height: min(86svh, 62.5vw); object-fit: cover; object-position: 50% 60%; }
+.res-segundo > .miolo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--espaco-4) var(--espaco-7); padding-top: var(--espaco-7); }
+.res-segundo > .miolo p { max-width: 46ch; color: var(--texto-2); font-size: var(--letra-fala); text-wrap: pretty; }
+
+/* A chamada e a próxima */
+.res-chamada { display: grid; justify-items: start; gap: var(--espaco-4); padding-block: clamp(5rem, 11vw, 10rem); }
+.res-chamada p { max-width: 46ch; color: var(--texto-2); font-size: var(--letra-fala); }
+.res-proxima { position: relative; display: flex; align-items: flex-end; min-height: min(60svh, 30rem); color: var(--texto); text-decoration: none; isolation: isolate; overflow: clip; }
+.res-proxima img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: transform var(--tempo-cena) var(--easing); }
+.res-proxima > .miolo { padding-block: var(--espaco-7) var(--espaco-6); }
+.res-proxima .res-canto { display: grid; gap: var(--espaco-1); }
+.res-proxima small { font-size: var(--letra-nota); }
+.res-proxima b { font-size: var(--letra-cena); font-weight: var(--peso-normal); line-height: 1.1; letter-spacing: var(--ls-cena); }
+.res-proxima:focus-visible { outline-offset: -6px; }
+@media (hover: hover) { .res-proxima:hover img { transform: scale(1.02); } .res-proxima:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; } .res-cenas button:not([aria-pressed="true"]):hover { background: var(--veu-forte); border-color: var(--bone); } }
+
+@media (max-width: 1100px) { .res .res-momentos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
+  .res h1, .res h2, .res-proxima b { font-size: var(--letra-cena-celular); }
+  .res-alto__texto { padding-block: var(--espaco-4); }
+  .res .res-lugar { margin-top: var(--espaco-2); font-size: var(--letra-nota); }
+  .res-cenas { flex-wrap: nowrap; gap: var(--espaco-2); margin-top: var(--espaco-4); }
+  .res-cenas button { flex: 1 1 0; min-width: max-content; min-height: var(--alvo); padding: 0 var(--espaco-2); font-size: var(--letra-pequena); letter-spacing: var(--ls-display); }
+  .res .res-diz { margin-top: var(--espaco-2); }
+  .res .res-aviso { margin-top: var(--espaco-2); }
+  .res .res-momentos { grid-template-columns: minmax(0, 1fr); gap: var(--espaco-5); margin-top: var(--espaco-6); }
+  .res-segundo img { height: auto; aspect-ratio: 4 / 5; }
+  .res-segundo > .miolo { grid-template-columns: minmax(0, 1fr); padding-top: var(--espaco-5); }
+  .res-segundo > .miolo p, .res-chamada p { font-size: var(--letra-corpo); }
+}
+/* A letra ampliada: os botões descem para a linha de baixo em vez de sair da tela */
+.res-alto { container-type: inline-size; }
+@container (max-width: 20rem) { .res-cenas { flex-wrap: wrap; } }
+/* No celular, em pé ou deitado, a foto inteira em cima, sem nada sobre ela, e o texto embaixo */
+@media (max-width: 699px), (max-height: 479px) {
+  .res-alto, .res-proxima { flex-direction: column; align-items: stretch; }
+  .res-sala { position: relative; flex: 1 0 14rem; }
+  .res-canto::before { display: none; }
+  .res-canto { width: auto; }
+  .res-proxima { min-height: 0; }
+  .res-proxima img { position: static; height: auto; aspect-ratio: 16 / 10; }
+  .res-proxima > .miolo { padding-block: var(--espaco-4) var(--espaco-6); }
+}
+@media (max-height: 479px) { .res-sala { flex-basis: 74svh; } .res-alto__texto { padding-block: var(--espaco-4); } }

@@ -7,7 +7,7 @@ tema: arquitetos
 pesquisa-alvo: infraestrutura elétrica e de rede para automação residencial
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-atualizado-em: 2026-12-23
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: automacao-no-projeto-de-arquitetura, matter-thread-zigbee-wifi, casa-que-funciona-sem-internet
 perguntas:

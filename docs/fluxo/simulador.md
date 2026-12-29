@@ -90,7 +90,7 @@ flowchart TD
   nada da pessoa, se a conversa está no ar. Desligada, no limite, sem resposta ou sem rede, o atalho e a entrada do
   simulador não aparecem, e o caminho é o formulário, como sempre. Ligada do lado da Maria, ela aparece na próxima aba
   aberta, sem mudar o site.
-- **A aba Assistente do aplicativo**, no Início, é outra: o Mordomo ou a Ava, da casa de demonstração, numa conversa separada ([`inicio.md`](inicio.md)).
+- **A aba Assistente do aplicativo**, no Início, é outra: o Mordomo, da casa de demonstração, numa conversa separada ([`inicio.md`](inicio.md)).
 
 ### O que vale na conversa
 

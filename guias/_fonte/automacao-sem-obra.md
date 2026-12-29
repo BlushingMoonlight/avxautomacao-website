@@ -7,7 +7,7 @@ tema: casa
 pesquisa-alvo: automação residencial sem obra
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-atualizado-em: 2026-12-23
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: o-que-e-automacao-residencial, matter-thread-zigbee-wifi, cortinas-e-persianas-motorizadas, como-escolher-empresa-de-automacao
 perguntas:

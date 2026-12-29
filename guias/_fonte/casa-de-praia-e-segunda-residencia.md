@@ -7,7 +7,7 @@ tema: casa
 pesquisa-alvo: automação para casa de praia
 publicado-em: 2026-12-05
 revisado-em: 2026-12-09
-atualizado-em: 2026-12-23
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: casa-que-funciona-sem-internet, climatizacao-e-energia, cameras-seguranca-e-privacidade
 perguntas:

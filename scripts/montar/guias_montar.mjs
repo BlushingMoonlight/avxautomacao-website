@@ -153,13 +153,13 @@ function paginaGuia(g, ctx) {
     else if (nome === 'passos') {
       const itens = dentro.filter(l => l.trim()).map(l => { const k = l.match(/^(?:-|\d+\.) (.+)$/); exige(k, 'cada passo numa linha começando com "- "'); return k[1]; });
       exige(itens.length >= 2, 'pelo menos 2 passos');
-      partes.push(preencher(pecas.passos, { ITENS: itens.map(t => `<li>${inline(t)}</li>`).join('') }));
+      partes.push(preencher(pecas.passos, { ITENS: itens.map(t => `<li><span>${inline(t)}</span></li>`).join('') }));
     } else if (nome === 'tabela') { exige(arg2, 'a legenda vem depois do nome (:::tabela Legenda)'); partes.push(preencher(pecas.tabela, { LEGENDA: esc(textoPuro(arg2)), TABELA: tabela(dentro) })); }
     else if (nome === 'para-conferir') {
       exige(arg2, 'a legenda vem depois do nome (:::para-conferir Legenda)');
       const itens = dentro.filter(l => l.trim()).map(l => { const k = l.match(/^- (.+)$/); exige(k, 'cada item numa linha começando com "- "'); return k[1]; });
       exige(itens.length >= 2, 'pelo menos 2 itens');
-      partes.push(preencher(pecas[nome], { LEGENDA: esc(textoPuro(arg2)), ITENS: itens.map(t => `<li>${inline(t)}</li>`).join('') }));
+      partes.push(preencher(pecas[nome], { LEGENDA: esc(textoPuro(arg2)), ITENS: itens.map(t => `<li><span>${inline(t)}</span></li>`).join('') }));
     }
     else if (nome === 'imagem') {
       const v = Object.fromEntries(dentro.filter(l => l.trim()).map(l => { const k = l.match(/^(\w+):\s*(.+)$/); exige(k, 'linhas "src:", "alt:", "legenda:", "largura:" e "altura:"'); return [k[1], k[2].trim()]; }));
@@ -198,7 +198,7 @@ function paginaGuia(g, ctx) {
       { '@type': 'ListItem', position: 1, name: 'Guias', item: `${SITE}/guias/` },
       { '@type': 'ListItem', position: 2, name: textoPuro(cab.titulo), item: url }] },
     ...(cab.perguntas.length ? [{ '@type': 'FAQPage', mainEntity: cab.perguntas.map(p => ({ '@type': 'Question', name: p.pergunta, acceptedAnswer: { '@type': 'Answer', text: p.resposta } })) }] : [])] };
-  const indice = h2.map(h => `<li><a href="#${h.id}">${esc(h.texto)}</a></li>`).join('');
+  const indice = h2.map(h => `<li><a href="#${h.id}"><span>${esc(h.texto)}</span></a></li>`).join('');
   const conteudo = preencher(pecas['pagina-guia'], {
     CAMINHO_GUIAS: ctx.temPublicado ? '<a href="/guias/">Guias</a>' : 'Guias', TITULO: esc(cab.titulo), TEMA_NOME: esc(TEMAS[cab.tema][1]), FAIXA_RASCUNHO: cab.rascunho ? pecas['faixa-rascunho'] : '',
     INDICE: indice, PUBLICADO_ISO: cab['publicado-em'], PUBLICADO: data(cab['publicado-em']), REVISADO_ISO: cab['revisado-em'], REVISADO: data(cab['revisado-em']),
@@ -206,9 +206,28 @@ function paginaGuia(g, ctx) {
   return pagina(ctx, { TITULO_PAGINA: esc(cab['titulo-busca'] || textoPuro(cab.titulo) + ' | Guias AVX'), TITULO: esc(textoPuro(cab.titulo)), DESCRICAO: esc(textoPuro(cab.descricao)), ROBOTS: cab.rascunho ? 'noindex, nofollow' : 'index, follow',
     URL: url, OG_TIPO: 'article', DADOS: dados, CONTEUDO: conteudo });
 }
+// O que não se parte no fim da linha: o hífen dos nomes ("AVX-Flood", "NR-10", "Wi-Fi", "ar-condicionado") e o número com a
+// unidade ("6 GHz"). Só no texto do conteúdo; o texto em si, os dados estruturados e os links não mudam.
+const INTEIROS = /(?<![\p{L}\d-])(?:AVX-[\p{L}\d-]+|NR-10|Wi-Fi|Z-Wave|ar-condicionado|\d[\d.,]* (?:GHz|MHz|[GM]bit\/s|mA|kW|TWh|°C|W|K)(?![\p{L}\d]))/gu;
+export const semQuebra = html => html.replace(/(<[^>]*>)|([^<]+)/g, (_, tag, texto) => tag || texto.replace(INTEIROS, '<span class="sem-quebra">$&</span>'));
+// Num pai flex ou grid, cada pedaço de texto solto vira um item: as palavras se sobrepõem ou perdem o espaço. Por isso o
+// conteúdo destes vai inteiro num <span> só. Devolve os que têm um .sem-quebra como filho direto (o verificar_site.mjs barra).
+const PAIS_FLEX = [/<(?:ol|ul) class="p-passos">.*?<\/(?:ol|ul)>/gs, /<figure class="p-conferir">.*?<\/figure>/gs, /<nav class="(?:caminho|indice|temas)".*?<\/nav>/gs, /<details class="indice-m">.*?<\/details>/gs];
+export function semQuebraSolto(html) {
+  const soltos = [];
+  for (const re of PAIS_FLEX) for (const [bloco] of html.matchAll(re)) {
+    const pais = [];
+    for (const [tag, fecha, nome] of bloco.matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/g)) {
+      if (fecha) { pais.pop(); continue; }
+      if (tag === '<span class="sem-quebra">' && !pais.includes('span')) soltos.push(bloco.slice(0, 40));
+      if (!['br', 'img', 'hr'].includes(nome)) pais.push(nome);
+    }
+  }
+  return soltos;
+}
 const linksSite = ctx => ({ RODAPE_GUIAS: ctx.temPublicado ? '<li><a href="/guias/">Guias</a></li>' : '' });
 function pagina(ctx, v) {
-  return preencher(ctx.molde.pagina, { ...v, DADOS_ESTRUTURADOS: `<script type="application/ld+json">${JSON.stringify(v.DADOS).replace(/</g, '\\u003c')}</script>`, ...linksSite(ctx) });
+  return preencher(ctx.molde.pagina, { ...v, CONTEUDO: semQuebra(v.CONTEUDO), DADOS_ESTRUTURADOS: `<script type="application/ld+json">${JSON.stringify(v.DADOS).replace(/</g, '\\u003c')}</script>`, ...linksSite(ctx) });
 }
 const DESCRICAO_GUIAS = 'O que saber antes de automatizar uma casa, para quem vai morar e para quem projeta, em textos curtos e com fonte.';
 function paginaGuias(ctx) {
@@ -216,7 +235,7 @@ function paginaGuias(ctx) {
   const temas = Object.entries(TEMAS).map(([k, [id, nome]]) => ({ id, nome, guias: ctx.lista.filter(g => g.cab.tema === k) })).filter(t => t.guias.length);
   const cartao = g => preencher(pecas['cartao-de-guia'], { ENDERECO: g.cab.endereco, TEMA_NOME: esc(TEMAS[g.cab.tema][1]), TITULO: esc(g.cab.titulo), DESCRICAO: esc(g.cab.descricao) });
   const conteudo = preencher(pecas['pagina-guias'], {
-    TEMAS_LINKS: temas.map(t => `<li><a href="#${t.id}">${esc(t.nome)}</a></li>`).join(''),
+    TEMAS_LINKS: temas.map(t => `<li><a href="#${t.id}"><span>${esc(t.nome)}</span></a></li>`).join(''),
     TEMAS: temas.map(t => preencher(pecas.tema, { TEMA_ID: t.id, TEMA_NOME: esc(t.nome), CARTOES: t.guias.map(cartao).join('') })).join('\n'),
     CHAMADA: preencher(pecas.chamada, { TITULO: CHAMADA[0], TEXTO: CHAMADA[1] }) });
   const url = `${SITE}/guias/`;

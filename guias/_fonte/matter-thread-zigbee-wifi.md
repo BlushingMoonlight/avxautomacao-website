@@ -7,7 +7,7 @@ tema: tecnologia
 pesquisa-alvo: diferença entre Matter, Thread, Zigbee e Wi-Fi
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-atualizado-em: 2026-12-26
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: casa-que-funciona-sem-internet, infraestrutura-eletrica-e-rede, automacao-sem-obra, como-escolher-empresa-de-automacao
 perguntas:

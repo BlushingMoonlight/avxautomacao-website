@@ -1,0 +1,327 @@
+[
+ {
+  "endereco": "seas-palace",
+  "nome": "Seas Palace",
+  "tipo": "Apartamento",
+  "forma": "apartamento",
+  "cidade": "Balneário Camboriú",
+  "uf": "SC",
+  "cenas": [
+   {
+    "nome": "Receber",
+    "luz": 100,
+    "cena": 100,
+    "diz": "A sala inteira acesa."
+   },
+   {
+    "nome": "Ler",
+    "luz": 0,
+    "cena": 100,
+    "diz": "Só os abajures, ao lado do sofá."
+   },
+   {
+    "nome": "Bom dia",
+    "luz": 0,
+    "cena": 0,
+    "diz": "Tudo apagado: o sol basta."
+   }
+  ],
+  "momentos": [
+   {
+    "hora": "7h",
+    "titulo": "A cortina abre com o dia",
+    "texto": "O AVX-Curtain abre no horário que a casa combinou. O sol faz o resto."
+   },
+   {
+    "hora": "12h",
+    "titulo": "O sol forte fica do lado de fora",
+    "texto": "Com o mar na janela, a cortina fecha até a metade, e a sala continua clara e fresca."
+   },
+   {
+    "hora": "18h30",
+    "titulo": "Um toque para receber",
+    "texto": "O AVX-Touchpad guarda a cena na parede. A luz sobe devagar, com o AVX-Dimmer."
+   },
+   {
+    "hora": "23h",
+    "titulo": "A casa dorme junto",
+    "texto": "Boa noite apaga as luzes, fecha a cortina e deixa só um caminho aceso."
+   }
+  ],
+  "segundo": {
+   "titulo": "Acordar sem despertador.",
+   "texto": "Numa suíte assim, a luz da cabeceira sobe aos poucos e a cortina abre depois. O AVX-H&T acompanha a temperatura do quarto a noite toda."
+  }
+ },
+ {
+  "endereco": "yachthouse",
+  "nome": "Yachthouse by Pininfarina",
+  "tipo": "Apartamento",
+  "forma": "apartamento",
+  "cidade": "Balneário Camboriú",
+  "uf": "SC",
+  "cenas": [
+   {
+    "nome": "Chegar",
+    "luz": 100,
+    "cena": 100,
+    "diz": "A sala inteira acesa."
+   },
+   {
+    "nome": "Um brinde",
+    "luz": 0,
+    "cena": 100,
+    "diz": "Só o bar e as luzes baixas."
+   },
+   {
+    "nome": "Ver a cidade",
+    "luz": 0,
+    "cena": 0,
+    "diz": "Tudo apagado: a vista fica com a sala."
+   }
+  ],
+  "momentos": [
+   {
+    "hora": "18h40",
+    "titulo": "A sala percebe quem chega",
+    "texto": "O AVX-MMWave sente a presença, e a luz acende antes de alguém procurar o interruptor."
+   },
+   {
+    "hora": "19h30",
+    "titulo": "O bar ganha a cena",
+    "texto": "Um toque baixa a luz geral e deixa acesas só as prateleiras."
+   },
+   {
+    "hora": "21h",
+    "titulo": "A música acompanha",
+    "texto": "O AVX-IP leva o mesmo som da sala para a mesa de jantar."
+   },
+   {
+    "hora": "23h30",
+    "titulo": "A última luz",
+    "texto": "Quem sai por último toca uma vez, e tudo apaga."
+   }
+  ],
+  "segundo": {
+   "titulo": "A mesa posta, a luz no ponto.",
+   "texto": "Numa sala de jantar assim, o pendente fica sobre a mesa e o resto da sala recua. O AVX-Dimmer guarda a intensidade de cada luz na cena."
+  }
+ },
+ {
+  "endereco": "sky-tower",
+  "nome": "Sky Tower",
+  "tipo": "Cobertura duplex",
+  "forma": "cobertura",
+  "cidade": "Balneário Camboriú",
+  "uf": "SC",
+  "cenas": [
+   {
+    "nome": "Chegar",
+    "luz": 100,
+    "cena": 100,
+    "diz": "Os dois andares acesos."
+   },
+   {
+    "nome": "Noite calma",
+    "luz": 10,
+    "cena": 100,
+    "diz": "Só a escada e as luzes baixas."
+   },
+   {
+    "nome": "Ver a cidade",
+    "luz": 10,
+    "cena": 0,
+    "diz": "Quase tudo apagado: a cidade ilumina."
+   }
+  ],
+  "momentos": [
+   {
+    "hora": "19h",
+    "titulo": "Dois andares, um toque",
+    "texto": "A mesma cena acende a sala e o andar de cima, sem ir de interruptor em interruptor."
+   },
+   {
+    "hora": "20h30",
+    "titulo": "A escada acende sozinha",
+    "texto": "O AVX-Motion percebe o passo, e a luz dos degraus acompanha quem sobe."
+   },
+   {
+    "hora": "22h",
+    "titulo": "A cidade vira o quadro",
+    "texto": "A luz da sala baixa até quase apagar, e o vidro deixa de refletir."
+   },
+   {
+    "hora": "0h30",
+    "titulo": "Tudo conferido, lá de cima",
+    "texto": "O aplicativo mostra o que ficou aceso no andar de baixo e apaga dali mesmo."
+   }
+  ],
+  "segundo": {
+   "titulo": "O filme começa com um toque.",
+   "texto": "Numa sala de cinema assim, a cena Cinema baixa a luz, acende a tela e leva o som às caixas pelo AVX-IP. No fim, a luz volta devagar."
+  }
+ },
+ {
+  "endereco": "albamar",
+  "nome": "Albamar Residence",
+  "tipo": "Apartamento",
+  "forma": "apartamento",
+  "cidade": "Itapema",
+  "uf": "SC",
+  "cenas": [
+   {
+    "nome": "Receber",
+    "luz": 100,
+    "cena": 100,
+    "diz": "Luzes acesas, discretas com o sol."
+   },
+   {
+    "nome": "Descansar",
+    "luz": 0,
+    "cena": 100,
+    "diz": "Só as luzes baixas."
+   },
+   {
+    "nome": "Tarde livre",
+    "luz": 0,
+    "cena": 0,
+    "diz": "Tudo apagado: a luz vem da praia."
+   }
+  ],
+  "momentos": [
+   {
+    "hora": "8h",
+    "titulo": "A varanda entra na sala",
+    "texto": "As cortinas abrem dos dois lados, com o AVX-Curtain, e a manhã atravessa a casa."
+   },
+   {
+    "hora": "14h",
+    "titulo": "A sombra na hora certa",
+    "texto": "A cortina do lado do sol fecha, e a outra fica aberta para a vista."
+   },
+   {
+    "hora": "18h",
+    "titulo": "O fim da praia",
+    "texto": "Um toque no AVX-Touchpad acende a sala e a varanda juntas."
+   },
+   {
+    "hora": "A semana inteira",
+    "titulo": "A casa sozinha",
+    "texto": "Entre uma viagem e outra, o aplicativo mostra a casa, e o AVX-Door avisa se uma porta abrir."
+   }
+  ],
+  "segundo": {
+   "titulo": "A cozinha acende por partes.",
+   "texto": "Numa cozinha assim, a bancada tem a luz do preparo e a ilha, a do café. Cada uma na sua tecla do AVX-Touchpad, ou as duas numa cena."
+  }
+ },
+ {
+  "endereco": "the-one-palace",
+  "nome": "The One Palace",
+  "tipo": "Cobertura",
+  "forma": "cobertura",
+  "cidade": "Itapema",
+  "uf": "SC",
+  "cenas": [
+   {
+    "nome": "Receber",
+    "luz": 100,
+    "cena": 100,
+    "diz": "A sala, a piscina e a lareira acesas."
+   },
+   {
+    "nome": "Beira da piscina",
+    "luz": 0,
+    "cena": 100,
+    "diz": "A piscina e a lareira; a sala, apagada."
+   },
+   {
+    "nome": "Fim de noite",
+    "luz": 0,
+    "cena": 0,
+    "diz": "Tudo apagado: fica o céu."
+   }
+  ],
+  "momentos": [
+   {
+    "hora": "17h50",
+    "titulo": "O terraço acende com o céu",
+    "texto": "Quando o dia cai, a luz da piscina e a do jardim entram no horário do pôr do sol."
+   },
+   {
+    "hora": "19h",
+    "titulo": "Dentro e fora, a mesma cena",
+    "texto": "Um toque junta a sala e o terraço, na mesma intensidade."
+   },
+   {
+    "hora": "21h",
+    "titulo": "O som vai para fora",
+    "texto": "O AVX-IP leva a música da sala para perto da piscina, sem outro aparelho para ligar."
+   },
+   {
+    "hora": "0h",
+    "titulo": "Ninguém volta para apagar",
+    "texto": "Boa noite apaga o terraço inteiro de dentro do quarto."
+   }
+  ],
+  "segundo": {
+   "titulo": "O banho que espera por você.",
+   "texto": "Numa sala de banho assim, a luz do espelho serve de manhã e quase some à noite. O AVX-Flood avisa se houver água onde não devia."
+  }
+ },
+ {
+  "endereco": "trevi",
+  "nome": "Trevi",
+  "tipo": "Apartamento",
+  "forma": "apartamento",
+  "cidade": "Curitiba",
+  "uf": "PR",
+  "bairro": "Batel",
+  "cenas": [
+   {
+    "nome": "Chegar",
+    "luz": 100,
+    "cena": 100,
+    "diz": "A sala inteira acesa."
+   },
+   {
+    "nome": "Ler",
+    "luz": 0,
+    "cena": 100,
+    "diz": "Só a estante e o abajur."
+   },
+   {
+    "nome": "Ver a chuva",
+    "luz": 0,
+    "cena": 0,
+    "diz": "Tudo apagado: fica a janela."
+   }
+  ],
+  "momentos": [
+   {
+    "hora": "7h",
+    "titulo": "O frio fica do lado de fora",
+    "texto": "O AVX-H&T lê a temperatura, e o AVX-RM liga o aquecimento do ar antes de a casa acordar."
+   },
+   {
+    "hora": "18h30",
+    "titulo": "A luz que recebe",
+    "texto": "A estante e o abajur acendem primeiro; a luz do teto, só se fizer falta."
+   },
+   {
+    "hora": "20h",
+    "titulo": "Uma cena para ler",
+    "texto": "Um toque deixa acesas a estante e a luz ao lado da poltrona."
+   },
+   {
+    "hora": "23h",
+    "titulo": "O último toque",
+    "texto": "Boa noite apaga a sala, fecha a cortina e confere a porta."
+   }
+  ],
+  "segundo": {
+   "titulo": "Um canto verde, mesmo com chuva.",
+   "texto": "Num jardim de inverno assim, a luz acompanha a hora: clara de dia, baixa à noite. O AVX-H&T mostra a umidade, que as plantas agradecem."
+  }
+ }
+]

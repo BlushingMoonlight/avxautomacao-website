@@ -1,4 +1,4 @@
-// Teste de tela do mordomo da demonstração do app (a aba Assistente do aplicativo, no Início: o Mordomo ou a Ava; DEC-242, DEC-265, DEC-266), no Chromium:
+// Teste de tela do mordomo da demonstração do app (a aba Assistente do aplicativo, no Início; DEC-242, DEC-265, DEC-266, DEC-274), no Chromium:
 //   node scripts/testes/inicio_mordomo.mjs [--saida=pasta]   (precisa do Playwright: npm install --no-save playwright)
 // O que confere:
 //   - com o endereço do workflow 98 vazio (trocado no chat.js que o navegador recebe), o mordomo responde pelo intérprete local,
@@ -10,7 +10,7 @@
 //   - com "desligado", com erro (503) e sem rede, volta o intérprete local, sem aviso de quebra; depois do "desligado",
 //     nada mais é pedido ao 98 nesta aba;
 //   - duas conversas (DEC-266): a do site e a da casa têm cada uma o seu id e a sua chave da aba (avxChat e avxCasa); o pedido leva
-//     quem atende ("mordomo" ou "ava"); a recusa (422) e a fala com o nome da assistente comercial caem no intérprete local;
+//     quem atende ("mordomo"); a recusa (422) e a fala com o nome da assistente comercial caem no intérprete local;
 //   - um estado só por cômodo (DEC-269): a parada, a Casa inteira, a fachada e o assistente mostram e mudam o mesmo, nos dois sentidos,
 //     e depois do pedido a pessoa vê o cômodo que mudou; a porta, a tela e a internet ficam na página, e o resto vai ao 98;
 //   - com a letra a 150%, o foco fica na conversa quando o pedido leva a outra parada, e a dúvida cabe na folha (DEC-272);
@@ -83,7 +83,8 @@ async function abrir(endereco, responder, { menos = true, l = 1280, a = 900, ant
     await page.fill('#app-pedido', texto); await page.locator('.pedir button').click();
     await page.waitForFunction(() => !document.querySelector('.ela--pensa'), null, { timeout: 25000 });
     if (await page.locator('.conversa p').count() < Math.min(12, antes + 2)) falha(`a conversa não andou com "${texto}"`);
-    return page.locator('.conversa p').last().textContent();
+    // Quando a casa muda, a tela mostra o que mudou (seção 5.1), e aqui se confere o que ele respondeu
+    return page.evaluate(() => window.avxCasa.fala());
   };
   const casa = () => page.evaluate(() => JSON.parse(JSON.stringify({ ...window.avxCasa.estado, cena: window.avxCasa.cena() })));
   return { ctx, page, erros, pedidos, falar, casa };
@@ -174,11 +175,11 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
     await t.page.waitForFunction(m => document.querySelectorAll('.chat-msg--maria').length > Math.max(m, 1), n, { timeout: 25000 });
   };
   await peloChat('Quero automatizar a minha casa'); await t.falar('apaga a sala');
-  await t.page.click('[data-quem="ava"]'); await t.falar('acende a sala'); await peloChat('É uma casa pronta');
+  await t.falar('acende a sala'); await peloChat('É uma casa pronta');
   const [p1, p2, p3, p4] = t.pedidos.map(p => p.corpo);
   if (p1?.modo !== 'maria' || 'conversa' in p1 || 'assistente' in p1) falha('duas conversas: o primeiro pedido do site');
   if (p2?.modo !== 'mordomo' || 'conversa' in p2 || p2.assistente !== 'mordomo') falha('duas conversas: a casa levou o id da conversa do site, ou não disse quem atende');
-  if (p3?.conversa !== CASA || p3.assistente !== 'ava') falha('duas conversas: com a Ava, o pedido não disse "ava" ou perdeu o id da casa');
+  if (p3?.conversa !== CASA || p3.assistente !== 'mordomo') falha('duas conversas: o segundo pedido da casa perdeu quem atende ou o id dela');
   if (p4?.modo !== 'maria' || p4.conversa !== SITE) falha('duas conversas: o site perdeu o id dele');
   if (t.pedidos.some(p => p.cab['x-avx-origem'] !== 'avx-site-2026')) falha('duas conversas: um pedido saiu sem o x-avx-origem do site');
   const g = await t.page.evaluate(() => JSON.parse(sessionStorage.getItem('avxChat') || '{}')); if (g.conversa !== SITE || !Array.isArray(g.msgs) || g.msgs.length !== 4) falha(`duas conversas: a casa mexeu na conversa do site (${JSON.stringify(g)})`);
@@ -215,12 +216,12 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
     const linha = t.page.locator('.app__ia');
     if (await linha.isVisible() !== visivel) falha(`aviso de IA, ${l}, ${nome}: ${visivel ? 'não apareceu' : 'apareceu'}`);
     if (visivel) {
-      const m = await linha.evaluate(p => { const r = document.createRange(); r.selectNodeContents(p); const t = [...r.getClientRects()], c = p.closest('.app__pe').getBoundingClientRect(); return { linhas: new Set(t.map(x => Math.round(x.bottom / 6))).size, cabe: Math.max(...t.map(x => x.right)) <= c.right + 1, para: p.querySelector('a').getAttribute('href') }; });
+      const m = await linha.evaluate(p => { const r = document.createRange(); r.selectNodeContents(p); const t = [...r.getClientRects()], c = p.closest('.app').getBoundingClientRect(); return { linhas: new Set(t.map(x => Math.round(x.bottom / 6))).size, cabe: Math.max(...t.map(x => x.right)) <= c.right + 1, para: p.querySelector('a').getAttribute('href') }; });
       if (m.linhas !== 1 || !m.cabe || m.para !== 'privacidade.html#chat') falha(`aviso de IA, ${l}: ${JSON.stringify(m)}`);
     }
     const f = await t.falar(CONTATO);
     if (visivel ? f !== CONFIRMA || t.pedidos.length !== 1 : !/formulário do site/.test(f) || t.pedidos.length) falha(`contato, ${l}, ${nome}: "${f}" (${t.pedidos.length} pedidos)`);
-    if (saida && ['no-ar', 'desligado'].includes(nome)) { await t.page.locator('.app__pe').evaluate(x => x.scrollIntoView({ block: 'center' })); await t.page.screenshot({ path: path.join(saida, `demonstracao-${nome}-${l}.png`) }); }
+    if (saida && ['no-ar', 'desligado'].includes(nome)) { await t.page.screenshot({ path: path.join(saida, `demonstracao-${nome}-${l}.png`) }); }
     if (t.erros.length) falha(`aviso de IA, ${l}, ${nome}: ${t.erros.join(' | ')}`);
     await t.ctx.close();
   }
@@ -261,6 +262,29 @@ for (const [l, a] of [[384, 740], [1440, 900]]) {
   // As cenas chegam às paradas
   await ir(t, 'casa-viva'); await aba(t, 'ambiente'); await t.page.click('.cenas [data-cena="boa-noite"]'); s = await t.casa(); igual([s.cena, s.suite.abajur, s.cozinha.pend, s.living.sanca, s.exterior.dentro], ['boa-noite', 25, 0, 0, 25], 'a cena Boa noite não chegou às paradas');
   if (t.erros.length) falha(`${rot}: ${t.erros.join(' | ')}`); if (falhas === antes) ok(`${rot}: a parada, a Casa inteira, a fachada e o assistente mostram o mesmo`); await t.ctx.close();
+}
+// ---------- 5.1 A linha do que mudou, lida da casa e não da fala, e os exemplos (DEC-274) ----------
+{
+  const antes = falhas, t = await abrir('', null, { l: 360, a: 640 }), linha = () => t.page.locator('.conversa p').last().textContent();
+  if (await t.page.locator('.pedidos button').count() !== 4) falha('os exemplos: no começo, não são quatro');
+  await ir(t, 'casa-viva'); await ir(t, 'suite');
+  for (const [frase, diz, em] of [['fecha a cortina', 'Pronto: cortina fechada.'], ['fecha a cortina', 'Já estava assim.'], ['abre a cortina', 'Pronto: cortina aberta.'], ['ar em 21', 'Pronto: ar da suíte em 21°.'], ['apaga tudo', 'Pronto: todas as luzes apagadas.'], ['boa noite', 'Pronto: luz em 25% na suíte.'], ['acende a casa', 'Pronto: todas as luzes em 100%.'], ['vamos ver um filme', 'Pronto: cortina fechada, luz em 35% e tela ligada. Luz apagada na cozinha, na entrada, na suíte e no banheiro; varanda em 25%.'], ['faz um bolo', /^Não entendi/],
+    // Uma lâmpada só, pelo nome (a revisão do PR 137), e o pedido misto: só o que mudou e o que ficou de fora, uma vez
+    ['apaga os pendentes', 'Pronto: pendentes apagados na cozinha.', 'cozinha'], ['pendentes em 30', 'Pronto: pendentes em 30% na cozinha.'], ['apaga o abajur', 'Pronto: abajures apagados na suíte.', 'suite'], ['apaga a luz do espelho', 'Pronto: luz do espelho apagada no banheiro.', 'banheiro'], ['apaga o banheiro', 'Pronto: luz apagada no banheiro.'],
+    ['a sala em 50', 'Pronto: luz em 50% no living.'], ['Apaga a sala e toca uma música', 'Pronto: luz apagada no living; o som não entra nesta demonstração.'], ['Apaga a sala e toca uma música', 'Já estava assim; o som não entra nesta demonstração.'], ['Ava, apaga a cozinha', /^Não entendi/],
+    // O cumprimento com interrogação não é pergunta: só o pedido tem resposta
+    ['a cozinha em 50', 'Pronto: luz em 50% na cozinha.'], ['Oi, tudo bem? Apaga a cozinha', 'Pronto: luz apagada na cozinha.'], ['Tudo certo? Acende a cozinha', 'Pronto: luz em 100% na cozinha.'], ['Beleza? Apaga a cozinha', 'Pronto: luz apagada na cozinha.'], ['Como vai? Acende a cozinha', 'Pronto: luz em 100% na cozinha.'],
+    // Só cumprimento não liga a cena; "boa noite" sozinho liga
+    ['Boa noite, tudo bem?', /^Olá\./], ['Bom dia, tudo bem?', /^Olá\./], ['Boa noite, tudo bem? Apaga a cozinha', 'Pronto: luz apagada na cozinha.'], ['Boa noite', /na suíte/], ['acende a casa', 'Pronto: todas as luzes em 100%.'],
+    // A pergunta junto com o pedido tem resposta, com a casa como ficou
+    ['a suíte em 60', 'Pronto: luz em 60% na suíte.'], ['A porta está aberta? Apaga a suíte', 'A porta da entrada está fechada. Pronto: luz apagada na suíte.'], ['A cortina está aberta? Apaga a suíte e toca uma música', 'A cortina do living está fechada. Já estava assim; o som não entra nesta demonstração.'], ['a cortina está aberta?', 'A cortina do living está fechada.']]) {
+    if (em) { await t.falar('acende a casa'); await t.page.evaluate(([p, l]) => { window.avxCasa.estado[p][l] = 80; }, { cozinha: ['cozinha', 'bancada'], suite: ['suite', 'rodape'], banheiro: ['banheiro', 'noite'] }[em]); }
+    await t.falar(frase); const d = await linha(); if (typeof diz === 'string' ? d !== diz : !diz.test(d)) falha(`a linha do que mudou, "${frase}": "${d}"`);
+  }
+  const ouviu = await t.page.waitForFunction(x => document.querySelector('.app__ouvir').textContent === x, await linha(), { timeout: 3000 }).then(() => true, () => false); if (!ouviu || await t.page.locator('.app__corpo [aria-live], .app__corpo [role="log"]').count()) falha('o leitor de tela: a resposta não chegou à região fixa');
+  await aba(t, 'casa'); if (!/ na foto$/.test(await t.page.locator('.comodos [aria-current] .comodos__nome').textContent())) falha('a aba Ambientes: falta o espaço antes de "na foto"'); await aba(t, 'assistente');
+  if (await t.page.locator('.pedidos button').count() !== 2) falha('os exemplos: depois de um pedido, não são dois');
+  if (t.erros.length) falha('a linha do que mudou: ' + t.erros.join(' | ')); if (falhas === antes) ok('a linha diz o que mudou na casa, e só o que mudou; os exemplos seguem à mão'); await t.ctx.close();
 }
 // Com o 98 no ar: a parte da porta e a da tela ficam na página, e o resto vai a ele, com as palavras da pessoa
 {
@@ -303,7 +327,7 @@ for (const [l, a] of [[344, 620], [384, 740]]) for (const letra of ['16px', '24p
   const antes = falhas, t = await abrir('', null, { menos: false, l, a }), rot = `o foco, ${l}, letra ${letra}`; await t.page.evaluate(x => { document.documentElement.style.fontSize = x; }, letra); await t.page.waitForTimeout(400);
   for (const [de, frase, para] of [['suite', 'acende a cozinha', 'cozinha'], ['cozinha', 'apaga a suíte', 'suite'], ['entrada', 'desliga a tela', 'cinema'], ['suite', 'apaga tudo', 'casa-viva']]) {
     await ir(t, de); await t.falar(frase); await t.page.waitForFunction(p => window.avxCasa.atual() === p, para).catch(() => falha(`${rot}: "${frase}" não levou a ${para}`)); await t.page.waitForTimeout(1300);
-    const f = await t.page.evaluate(() => document.activeElement.className || document.activeElement.tagName); if (f !== 'conversa') falha(`${rot}: depois de "${frase}", o foco está em ${f}`);
+    const f = await t.page.evaluate(() => document.activeElement.matches('.conversa') ? 'conversa' : document.activeElement.className || document.activeElement.tagName); if (f !== 'conversa') falha(`${rot}: depois de "${frase}", o foco está em ${f}`);
   }
   await t.falar('apaga a luz, não'); await t.page.waitForTimeout(300); const c = await t.page.evaluate(() => { const l = document.querySelector('.conversa'), u = l.lastElementChild; return { fala: u.offsetHeight, folha: l.clientHeight }; }); if (l === 384 && c.fala > c.folha) falha(`${rot}: a dúvida não cabe sem rolar (${JSON.stringify(c)})`); 
   if (SAIDA && letra === '24px') await t.page.screenshot({ path: path.join(SAIDA, `duvida-150-${l}.png`) });

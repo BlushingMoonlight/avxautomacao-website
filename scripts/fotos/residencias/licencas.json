@@ -1,0 +1,328 @@
+[
+ {
+  "item": "oak_veneer_01",
+  "nome": "Oak Veneer 01",
+  "tipo": "textura",
+  "autores": [
+   "Jenelle van Heerden"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/oak_veneer_01"
+ },
+ {
+  "item": "european_walnut_veneer_04",
+  "nome": "European Walnut Veneer 04",
+  "tipo": "textura",
+  "autores": [
+   "Jenelle van Heerden"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/european_walnut_veneer_04"
+ },
+ {
+  "item": "american_walnut_veneer",
+  "nome": "American Walnut Veneer",
+  "tipo": "textura",
+  "autores": [
+   "Jenelle van Heerden"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/american_walnut_veneer"
+ },
+ {
+  "item": "smoked_walnut_veneer",
+  "nome": "Smoked Walnut Veneer",
+  "tipo": "textura",
+  "autores": [
+   "Jenelle van Heerden"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/smoked_walnut_veneer"
+ },
+ {
+  "item": "black_oak_veneer",
+  "nome": "Black Oak Veneer",
+  "tipo": "textura",
+  "autores": [
+   "Jenelle van Heerden"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/black_oak_veneer"
+ },
+ {
+  "item": "teak_veneer",
+  "nome": "Teak Veneer",
+  "tipo": "textura",
+  "autores": [
+   "Jenelle van Heerden"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/teak_veneer"
+ },
+ {
+  "item": "herringbone_parquet",
+  "nome": "Herringbone Parquet",
+  "tipo": "textura",
+  "autores": [
+   "Jenelle van Heerden",
+   "Sergej Majboroda"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/herringbone_parquet"
+ },
+ {
+  "item": "rough_linen",
+  "nome": "Rough Linen",
+  "tipo": "textura",
+  "autores": [
+   "colormass",
+   "Rico Cilliers"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/rough_linen"
+ },
+ {
+  "item": "wool_boucle",
+  "nome": "Wool Boucle",
+  "tipo": "textura",
+  "autores": [
+   "colormass",
+   "Rico Cilliers"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/wool_boucle"
+ },
+ {
+  "item": "poly_wool_herringbone",
+  "nome": "Poly Wool Herringbone",
+  "tipo": "textura",
+  "autores": [
+   "colormass",
+   "Rico Cilliers"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/poly_wool_herringbone"
+ },
+ {
+  "item": "fabric_leather_01",
+  "nome": "Fabric Leather 01",
+  "tipo": "textura",
+  "autores": [
+   "Rob Tuytel"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/fabric_leather_01"
+ },
+ {
+  "item": "knitted_fleece",
+  "nome": "Knitted Fleece",
+  "tipo": "textura",
+  "autores": [
+   "colormass",
+   "Rico Cilliers"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/knitted_fleece"
+ },
+ {
+  "item": "velour_velvet",
+  "nome": "Velour Velvet",
+  "tipo": "textura",
+  "autores": [
+   "colormass",
+   "Rico Cilliers"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/velour_velvet"
+ },
+ {
+  "item": "castle_wall_slates",
+  "nome": "Castle Wall Slates",
+  "tipo": "textura",
+  "autores": [
+   "Rob Tuytel"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/castle_wall_slates"
+ },
+ {
+  "item": "stone_tile_wall",
+  "nome": "Stone Tile Wall",
+  "tipo": "textura",
+  "autores": [
+   "Charlotte Baglioni"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/stone_tile_wall"
+ },
+ {
+  "item": "qwantani_morning_puresky",
+  "nome": "Qwantani Morning (Pure Sky)",
+  "tipo": "céu (HDRI)",
+  "autores": [
+   "Jarod Guest"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/qwantani_morning_puresky"
+ },
+ {
+  "item": "rosendal_park_sunset_puresky",
+  "nome": "Rosendal Park Sunset (Pure Sky)",
+  "tipo": "céu (HDRI)",
+  "autores": [
+   "Dimitrios Savva",
+   "Jarod Guest"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/rosendal_park_sunset_puresky"
+ },
+ {
+  "item": "qwantani_night_puresky",
+  "nome": "Qwantani Night (Pure Sky)",
+  "tipo": "céu (HDRI)",
+  "autores": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/qwantani_night_puresky"
+ },
+ {
+  "item": "kloofendal_48d_partly_cloudy_puresky",
+  "nome": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+  "tipo": "céu (HDRI)",
+  "autores": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"
+ },
+ {
+  "item": "qwantani_dusk_1_puresky",
+  "nome": "Qwantani Dusk 1 (Pure Sky)",
+  "tipo": "céu (HDRI)",
+  "autores": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/qwantani_dusk_1_puresky"
+ },
+ {
+  "item": "qwantani_dusk_2_puresky",
+  "nome": "Qwantani Dusk 2 (Pure Sky)",
+  "tipo": "céu (HDRI)",
+  "autores": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/qwantani_dusk_2_puresky"
+ },
+ {
+  "item": "kloofendal_overcast_puresky",
+  "nome": "Kloofendal Overcast (Pure Sky)",
+  "tipo": "céu (HDRI)",
+  "autores": [
+   "Greg Zaal"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/kloofendal_overcast_puresky"
+ },
+ {
+  "item": "pachira_aquatica_01",
+  "nome": "Pachira Aquatica 01",
+  "tipo": "modelo 3D",
+  "autores": [
+   "Rob Tuytel",
+   "Rico Cilliers"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/pachira_aquatica_01"
+ },
+ {
+  "item": "calathea_orbifolia_01",
+  "nome": "Calathea Orbifolia 01",
+  "tipo": "modelo 3D",
+  "autores": [
+   "Rob Tuytel",
+   "Rico Cilliers"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/calathea_orbifolia_01"
+ },
+ {
+  "item": "fern_02",
+  "nome": "Fern 02",
+  "tipo": "modelo 3D",
+  "autores": [
+   "Rob Tuytel",
+   "Rico Cilliers"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/fern_02"
+ },
+ {
+  "item": "anthurium_botany_01",
+  "nome": "Anthurium Botany 01",
+  "tipo": "modelo 3D",
+  "autores": [
+   "Rob Tuytel",
+   "Rico Cilliers"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/anthurium_botany_01"
+ },
+ {
+  "item": "wooden_bowl_01",
+  "nome": "Wooden Bowl 01",
+  "tipo": "modelo 3D",
+  "autores": [
+   "Oliver Harries"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/wooden_bowl_01"
+ },
+ {
+  "item": "jacaranda_tree",
+  "nome": "Jacaranda Tree",
+  "tipo": "modelo 3D",
+  "autores": [
+   "Rob Tuytel",
+   "Rico Cilliers"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/jacaranda_tree"
+ },
+ {
+  "item": "lemon",
+  "nome": "Lemon",
+  "tipo": "modelo 3D",
+  "autores": [
+   "Kuutti Siitonen"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/lemon"
+ },
+ {
+  "item": "wicker_basket_02",
+  "nome": "Wicker Basket 02",
+  "tipo": "modelo 3D",
+  "autores": [
+   "Kuutti Siitonen"
+  ],
+  "licenca": "CC0 1.0",
+  "origem": "https://polyhaven.com/a/wicker_basket_02"
+ },
+ {
+  "item": "cenas",
+  "nome": "arquitetura, móveis, luminárias, cortinas, vistas e objetos",
+  "tipo": "modelo 3D",
+  "autores": [
+   "AVX (feito em código nesta pasta)"
+  ],
+  "licenca": "próprio",
+  "origem": "cena/*.py"
+ }
+]

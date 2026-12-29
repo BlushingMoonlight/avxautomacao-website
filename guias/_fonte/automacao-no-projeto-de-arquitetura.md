@@ -7,7 +7,7 @@ tema: arquitetos
 pesquisa-alvo: automação residencial no projeto de arquitetura
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-atualizado-em: 2026-12-23
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: infraestrutura-eletrica-e-rede, iluminacao-cenas-dimerizacao, cortinas-e-persianas-motorizadas, como-escolher-empresa-de-automacao
 perguntas:

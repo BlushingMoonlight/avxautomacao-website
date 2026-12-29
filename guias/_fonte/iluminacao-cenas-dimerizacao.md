@@ -7,7 +7,7 @@ tema: arquitetos
 pesquisa-alvo: iluminação automatizada com cenas e dimerização de LED
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-atualizado-em: 2026-12-23
+atualizado-em: 2026-12-28
 rascunho: não
 relacionados: automacao-no-projeto-de-arquitetura, cortinas-e-persianas-motorizadas, infraestrutura-eletrica-e-rede
 perguntas:
