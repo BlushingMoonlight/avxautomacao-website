@@ -363,7 +363,6 @@ def sofa_curvo(cxx, cyy, r, a0, a1, mat, base=None, n=3, viv=None):
     for i in range(n): b0 = a0 + (a1 - a0) * i / n; b1 = a0 + (a1 - a0) * (i + 1) / n; g = .25; varre(arco(cxx, cyy, r - .085, b0 + g, b1 - g, 40), .74, .175, mat, z=.262, r=.060, tampa=.055, cheio=.01)
 def bandeja(loc, mat, r=.19):
     torno([(0, 0), (r - .01, 0), (r, .004), (r, .022), (r - .004, .024), (r - .008, .022), (r - .010, .008), (0, .008)], mat, loc, 72, sub=0)
-def cobogo_luz(*a, **k): pass
 def banheira(w, d, h, mat, loc=(0, 0, 0), rz=0, agua=True):
     """Banheira solta de borda fina."""
     P = 64; aneis = [(.80, .74, 0), (.82, .76, .004), (.86, .82, h * .25), (.94, .93, h * .7), (.995, .99, h - .008), (1, 1, h - .002), (.995, .99, h), (.965, .93, h), (.955, .92, h - .006), (.90, .84, h * .62), (.80, .70, h * .28), (.60, .50, .13), (.0, .0, .12)]; vs, fs = [], []

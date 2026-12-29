@@ -39,7 +39,7 @@ Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cli
 | `assets/favicon-avx.png`, `assets/og-avx.png`, `assets/logo-avx-quadrado.png` | o ícone, a prévia de compartilhamento e o logo para o Google (`logo_quadrado.mjs`) |
 | `maria/` | o que a Maria pode dizer pela AVX e as perguntas; as perguntas frequentes e a API saem daqui. **O endereço é lido de fora: não mude** |
 | `prototipo/componentes/` | a página que mostra cada componente do visual em todos os estados; não é publicada |
-| `docs/` | o fluxo do site (`fluxo/`), o contrato da API (`api/`) e o registro do plano do site novo; não é publicado |
+| `docs/` | o fluxo do site (`fluxo/`) e o contrato da API (`api/`); não é publicado |
 | `CNAME` | o domínio |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | o que os buscadores e os assistentes de IA leem |
 | `171422290e3bb6a6311c9291b2229ee4.txt` | a chave pública do aviso IndexNow; não mude o nome nem o conteúdo |
@@ -58,7 +58,7 @@ Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cli
 | `scripts/conferir/` | o que roda sem navegador: `verificar_site.mjs` (a conferência geral, que chama outras), `verificar_design.mjs`, `seo.mjs`, `maria_conhecimento.mjs` (confere, publica na Maria e gera o FAQ), as frases do assistente (`mordomo_frases.mjs`) e os casos do IndexNow. Mais o `testes_tela.mjs`, que roda os testes, e o `seo_velocidade.mjs`, que mede no Chrome |
 | `scripts/testes/` | os testes de tela, com o servidor da Maria simulado e dados inventados. **Todo `.mjs` desta pasta é um teste** |
 | `scripts/testes/apoio/` | o que os testes têm em comum (o site servido na própria máquina); não é teste |
-| `scripts/fotos/` | os geradores de imagem: os aparelhos em 3D, a casa, as residências (`residencias/`, com as licenças) e o logo quadrado |
+| `scripts/fotos/` | os geradores de imagem: os aparelhos em 3D, a casa, o logo quadrado e as residências (`residencias/`, com as licenças; o alto de cada script diz como usar, e o último passo é o `levar.py`) |
 | `scripts/dados/` | os dados que os scripts leem: o manifesto da casa, as residências, as perguntas frequentes e a referência do SEO |
 
 **O nome do teste:** `<página ou parte>_<o que confere>.mjs`, em português, sem sigla nem código. O começo é `inicio`, `simulador`,

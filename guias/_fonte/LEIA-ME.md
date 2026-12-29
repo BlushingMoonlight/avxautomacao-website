@@ -1,6 +1,6 @@
 # Fontes dos guias
 
-As fontes dos guias do site da AVX (DEC-203, no `DECISOES.md` da raiz), no mesmo formato dos guias do site do RXSync.
+As fontes dos guias do site da AVX (DEC-203, no `DECISOES.md` da raiz).
 Para as sessões do Claude e o revisor. Esta pasta começa com "_" e fica fora da publicação (a Action "Material de vendas"
 copia o site sem ela): nada daqui vira página, nem este arquivo. As páginas são montadas por
 `node scripts/montar/guias_montar.mjs` e conferidas pelo `node scripts/conferir/verificar_site.mjs` e pelo `node scripts/testes/guias_paginas.mjs`.

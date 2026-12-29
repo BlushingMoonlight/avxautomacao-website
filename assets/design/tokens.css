@@ -128,9 +128,8 @@
   --easing: cubic-bezier(.4, 0, 0, 1);
   --tempo-curto: 160ms;
   --tempo-medio: 280ms;
-  /* A casa do Início (DEC-265): a luz que acende, a cortina que corre, a troca de parada e a imagem que assenta */
+  /* A casa do Início (DEC-265): a luz que acende, a troca de parada e a imagem que assenta */
   --tempo-luz: 900ms;
-  --tempo-cortina: 1400ms;
   --tempo-cena: 700ms;
   --tempo-assentar: 2600ms;
   --easing-assentar: cubic-bezier(.16, 1, .3, 1);
@@ -198,7 +197,6 @@
     --tempo-curto: 0ms;
     --tempo-medio: 0ms;
     --tempo-luz: 0ms;
-    --tempo-cortina: 0ms;
     --tempo-cena: 0ms;
     --tempo-assentar: 0ms;
   }

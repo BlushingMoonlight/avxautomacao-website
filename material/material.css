@@ -86,7 +86,6 @@ td { color: var(--texto-2); }
 /* As fotos: de ponta a ponta da folha, com a legenda na margem */
 .foto { display: flex; flex-direction: column; gap: var(--espaco-2); margin: 0 calc(-1 * var(--material-margem)); }
 .foto img { display: block; width: 100%; height: 360px; object-fit: cover; }
-.foto--alta img { height: 440px; }
 .foto--baixa img { height: 290px; }
 .foto--alto img { object-position: 50% 30%; }
 .foto--piso img { object-position: 50% 78%; }

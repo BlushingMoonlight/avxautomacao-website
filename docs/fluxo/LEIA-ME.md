@@ -32,9 +32,8 @@ O fluxo do que a AVX diz de si para fora, sem servidor (DEC-256), é o [`api.md`
 
 Fora deles, o caminho de quem vai morar na casa e do arquiteto (o Início, o simulador e o formulário, que vai
 direto à Maria) é o da prancheta aprovada (DEC-231), que virou o site e saiu do repositório. A área do instalador e a página do AVX-Suporte Retrátil
-saíram com a DEC-234: o produto entra só na categoria AI Security, como mais um da linha. O código já saiu inteiro (o resumo em
-[plano-site-novo.md](../plano-site-novo.md)). Uma página que o site não tem passa por um fluxo aqui antes da
-prancheta e do código.
+saíram com a DEC-234: o produto entra só na categoria AI Security, como mais um da linha. O código já saiu inteiro, sem
+mudar endereço nenhum. Uma página que o site não tem passa por um fluxo aqui antes da prancheta e do código.
 
 ## O acabamento visual (DEC-238)
 

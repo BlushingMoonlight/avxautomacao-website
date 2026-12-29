@@ -291,7 +291,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   const PLATAFORMA = /Home[\s-]?Assistant|Nabu Casa|home-assistant\.io/i;
   const DEMO = /<!-- demonstracao: começo -->[\s\S]*?<!-- demonstracao: fim -->/;   // a casa inteira, com o aplicativo (DEC-265)
   const onde = andar('.', f => f === '.git' || f === 'node_modules' || f === 'prototipo' || f === 'docs')
-    .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY|DECISOES)\.md$/.test(f) && !f.endsWith('LEIA-ME.md') && f !== path.join('scripts', 'seo_referencia.json'));
+    .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY|DECISOES)\.md$/.test(f) && !f.endsWith('LEIA-ME.md') && f !== path.join('scripts', 'dados', 'seo_referencia.json'));
   for (const f of onde) {
     let s = fs.readFileSync(f, 'utf8');
     const demo = f === 'index.html' ? s.match(DEMO) : null;
