@@ -12,7 +12,7 @@ import { conferir as conferirCasa } from '../montar/casa_montar.mjs';
 import { conferir as conferirResidencias, RESIDENCIAS, AVISO } from '../montar/residencias_montar.mjs';
 // O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222): o
 // endereço é público por natureza; a proteção é o cabeçalho de origem, a armadilha contra robô e o limite por hora.
-const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
+const N8N = 'https://maria-n8nwithpostgres-41028a-187-127-49-110.sslip.io';
 const FORMULARIO = N8N + '/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92', ORIGEM = 'avx-site-2026';
 let erros = 0, avisos = 0;
 const erro = m => { erros++; console.log('::error::' + m); };

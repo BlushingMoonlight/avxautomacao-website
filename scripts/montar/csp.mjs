@@ -14,7 +14,7 @@
 // Mudou um <script> escrito numa página: rode o --gravar (o hash muda) e mande no mesmo PR.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 
-const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
+const N8N = 'https://maria-n8nwithpostgres-41028a-187-127-49-110.sslip.io';
 const GA = { script: ['https://www.googletagmanager.com'], img: ['https://*.google-analytics.com', 'https://*.googletagmanager.com'],
   connect: ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com'] };
 const JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';

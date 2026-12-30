@@ -21,7 +21,7 @@ import { raiz, servir } from './apoio/servidor.mjs';
 const require = createRequire(import.meta.url);
 let pw;
 try { pw = require('playwright'); } catch { console.log('Falta o Playwright (npm install --no-save playwright).'); process.exit(1); }
-const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
+const N8N = 'https://maria-n8nwithpostgres-41028a-187-127-49-110.sslip.io';
 const FALSO = N8N + '/webhook/teste-do-mordomo';
 const CHAT = fs.readFileSync(path.join(raiz, 'assets/chat/chat.js'), 'utf8');
 const POLITICA = CHAT.match(/const POLITICA = '([^']*)';/)[1];
