@@ -18,7 +18,7 @@
   'use strict';
   // O endereço do workflow 98, público como o do formulário (vazio, nada aparece). Quem liga e desliga a conversa é a Maria
   // (o touch point avx.chat_site): desligada, ela responde "desligado", e nada aparece (DEC-252).
-  const ENDERECO = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-e0578516518afbc1014cd6d9179855bf38c496c2088a89c1';
+  const ENDERECO = 'https://maria-n8nwithpostgres-41028a-187-127-49-110.sslip.io/webhook/ml-e0578516518afbc1014cd6d9179855bf38c496c2088a89c1';
   const ORIGEM = 'avx-site-2026';
   const POLITICA = '2026-12-v18';
   const LIMITE = 500;
