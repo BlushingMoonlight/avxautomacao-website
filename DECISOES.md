@@ -95,6 +95,7 @@ continua, e a linha aponta para a que vale no resto.
 
 | DEC | O que vale |
 | --- | --- |
+| DEC-279 | A Action "Publicar na Maria" só roda e só manda pela `main` (30/12/2026): o "Run workflow" em outro ramo pula tudo. Antes de publicar, ela testa a conexão com o n8n da Maria e, sem conexão, passa a outra máquina, até 4; só a última fica vermelha. Sem os segredos, continua desligada e verde. |
 | DEC-276 | A prospecção de empresas pode usar também o número comercial que alguém indicou à AVX, além do que a empresa publicou e a busca no Google Maps achou (29/12/2026; Política 2026-12-v18). A indicação não é chamada de fonte pública. A origem guardada é a busca ou a indicação, e a data; se perguntarem, a assistente diz que veio do Google ou por indicação, sem dizer de quem. Quando é a própria empresa procurada que passa o número de quem cuida do assunto, ela continua dizendo quem indicou. Continuam proibidos o celular pessoal achado fora disso, a lista comprada, os dados de clientes da AVX e a pessoa física a frio. |
 | DEC-189 | Reclamação de cliente e contato de imprensa vão direto à equipe da AVX. |
 | DEC-191 | Nesses casos, a Maria não responde ao mérito, não promete prazo e não comenta o caso (em "O que ela nunca diz"). |

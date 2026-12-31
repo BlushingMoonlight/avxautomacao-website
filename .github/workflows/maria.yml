@@ -5,6 +5,8 @@ name: Publicar na Maria
 # preços vão vazios. Nasce desligada, esperando a chave de conhecimento nova que a sessão da Maria emite: sem os
 # segredos MARIA_URL e MARIA_CHAVE_CONHECIMENTO neste repositório, só diz que está desligada e fica verde.
 # Quando roda (ADR 0016): só no Merge que muda o conhecimento, e pelo "Run workflow". A publicação não cancela.
+# Só roda pela main, e a conexão com o n8n é testada antes (DEC-279): cada job tenta por uns 50 segundos e, sem conexão,
+# passa a outro, em outra máquina, até 4.
 on:
   push:
     branches: [main]
@@ -20,19 +22,59 @@ concurrency:
 
 jobs:
   publicar:
+    # Só na main (DEC-279): o "Run workflow" num ramo mandaria à Maria o conhecimento daquele ramo.
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    env:
+    outputs: &saidas
+      conectou: ${{ steps.conexao.outputs.conectou }}
+    env: &ambiente
       MARIA_URL: ${{ secrets.MARIA_URL }}
       MARIA_CHAVE_CONHECIMENTO: ${{ secrets.MARIA_CHAVE_CONHECIMENTO }}
-    steps:
+    steps: &passos
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      # Sem conexão, nenhum dos passos abaixo roda, e o próximo job tenta em outra máquina (DEC-279).
+      - name: Testar a conexão com o n8n
+        id: conexao
+        env:
+          # Faltando um dos dois segredos, vai vazio: a publicação está desligada, e não há o que testar.
+          N8N_URL: ${{ secrets.MARIA_CHAVE_CONHECIMENTO != '' && secrets.MARIA_URL || '' }}
+        run: node scripts/conferir/conexao_n8n.mjs
       - name: Conferir o conhecimento
+        if: ${{ steps.conexao.outputs.conectou == 'sim' }}
         run: node scripts/conferir/maria_conhecimento.mjs
       - name: Publicar na Maria
+        if: ${{ steps.conexao.outputs.conectou == 'sim' }}
         run: node scripts/conferir/maria_conhecimento.mjs --publicar
+
+  # A mesma coisa em outra máquina, só se a de antes não conectou (e, por isso, não fez nada). Os jobs são da mesma rodada,
+  # um depois do outro: nunca há dois trabalhando, e o que conectou é o último, dê certo ou não.
+  publicar_2:
+    needs: publicar
+    if: ${{ needs.publicar.outputs.conectou == 'nao' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: *saidas
+    env: *ambiente
+    steps: *passos
+  publicar_3:
+    needs: publicar_2
+    if: ${{ needs.publicar_2.outputs.conectou == 'nao' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: *saidas
+    env: *ambiente
+    steps: *passos
+  publicar_4:
+    needs: publicar_3
+    if: ${{ needs.publicar_3.outputs.conectou == 'nao' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: *saidas
+    env: *ambiente
+    steps: *passos
