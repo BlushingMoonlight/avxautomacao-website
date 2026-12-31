@@ -5,7 +5,7 @@
    Duas formas, com o mesmo contrato de resposta { fala, acoes[] }:
    - o workflow 98, no modo "mordomo": o endereço, a origem e a versão da Política vêm de um lugar só, o
      assets/chat/chat.js (que os publica em window.avxMaria, congelados, antes de qualquer outra coisa). O pedido é um
-     POST com o cabeçalho x-avx-origem e o corpo { conversa?, mensagem, modo: "mordomo", assistente: "mordomo",
+     POST com o cabeçalho x-avx-origem e o corpo { conversa?, mensagem, modo: "mordomo",
      contexto: { hora: "HH:MM", comodos: [{ id, luz, cortina, clima, musica }], cenas: [...] }, politica_versao };
    - o intérprete da página (entenderPedido): entende pedidos simples, sem rede; as frases que ele tem de acertar estão no
      scripts/conferir/mordomo_frases.mjs. Vale enquanto o servidor não diz que este modo está no ar (a
@@ -90,7 +90,7 @@ export function traduzirAcao(a, casa) {
 // Pergunta ao 98. Devolve { fala, acoes } quando ele respondeu de verdade; null para o local responder.
 async function perguntarAoServidor(m, mensagem, casa) {
   const e = ler();
-  const corpo = { mensagem, modo: 'mordomo', assistente: 'mordomo', contexto: contextoDaCasa(casa), politica_versao: m.politica };
+  const corpo = { mensagem, modo: 'mordomo', contexto: contextoDaCasa(casa), politica_versao: m.politica };
   if (e.conversa) corpo.conversa = e.conversa;
   const parar = new AbortController(), relogio = setTimeout(() => parar.abort(), ESPERA);
   let status = 0, r = {};

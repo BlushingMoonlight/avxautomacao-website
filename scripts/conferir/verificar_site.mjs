@@ -261,7 +261,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     const pub = c.indexOf("Object.defineProperty(window, 'avxMaria'"), para = c.indexOf('if (!ENDERECO) return;');
     if (pub < 0 || para < 0 || pub > para || !/Object\.freeze\(\{ endereco: ENDERECO, origem: ORIGEM, politica: POLITICA \}\)/.test(c)) erro(`${CHAT}: publica o window.avxMaria (congelado, com o ENDERECO, a ORIGEM e a POLITICA) antes do "if (!ENDERECO) return;"`);
     if (!/if \(m && servidorResponde\(\)\)/.test(m) || !/avisoIA\.hidden = !servidorResponde\(\)/.test(fs.readFileSync('assets/app/casa.js', 'utf8'))) erro(`${MORDOMO}: só fala com o servidor quando ele está no ar, com o aviso de IA e a Política junto do campo (DEC-251)`);
-    if (!/modo: 'mordomo', assistente: 'mordomo'/.test(m)) erro(`${MORDOMO}: o pedido vai no modo "mordomo", com o nome de quem atende (assistente)`);
+    if (!/modo: 'mordomo', contexto: /.test(m)) erro(`${MORDOMO}: o pedido vai no modo "mordomo"`);
     // A Maria é a assistente comercial da AVX: não mora na casa do cliente (DEC-266)
     const casa = (fs.readFileSync('index.html', 'utf8').match(/<!-- demonstracao: começo -->[\s\S]*?<!-- demonstracao: fim -->/) || [''])[0].replace(/<!--[\s\S]*?-->/g, '');
     for (const [f, t] of [['index.html (a casa)', casa], [MORDOMO, m], ['assets/app/casa.js', fs.readFileSync('assets/app/casa.js', 'utf8')]]) if (/\bMaria\b/.test(t)) erro(`${f}: a Maria não aparece na casa nem no aplicativo; ali quem atende é o Mordomo ou a Ava (DEC-266)`);
@@ -298,6 +298,8 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     let s = fs.readFileSync(f, 'utf8');
     const demo = f === 'index.html' ? s.match(DEMO) : null;
     if (demo) { const m = demo[0].match(NA_DEMO); if (m) erro(`${f}: a demonstração do app cita "${m[0]}" (DEC-221, DEC-239)`); s = s.replace(demo[0], ' '); }
+    // O texto do assistente da casa, que a AVX publica na Maria (DEC-282): só nessa linha, em "Os fatos".
+    if (f === path.join('maria', 'conhecimento.md')) s = s.replace(/^- mordomo: .*$/m, ' ');
     const m = s.match(SAIU); if (m) erro(`${f}: cita "${m[0]}" fora da demonstração do Início (DEC-221, DEC-239, DEC-265)`);
     // O site nunca cita a plataforma de automação por trás do app (regra do Jean): nem nos guias (e nas fontes deles),
     // nem no material, nem no conhecimento da Maria.

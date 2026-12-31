@@ -34,7 +34,7 @@ Os fatos da venda da AVX. A conduta na conversa é a do manual da Maria, que val
 - **Onde fecha:** com a equipe da AVX, nunca na conversa. A proposta vem depois da reunião, em PDF, com validade de 15
   dias (DEC-100).
 - **A reunião:** com a equipe da AVX, gratuita e sem compromisso. É o lugar do orçamento, do projeto, da visita e do
-  valor: vem quando a pessoa pede ou quando a conversa chega a um desses assuntos.
+  valor.
 - **O que ajuda a equipe a se preparar:** o imóvel e o momento dele (casa ou apartamento; na planta, em obra ou pronto),
   a cidade e se há arquiteto ou decorador no projeto.
 - **O que é escalada, porque só a equipe da AVX trata:** valor e negociação, prazo de uma obra, reserva técnica ou
@@ -450,8 +450,9 @@ Os textos aprovados da AVX, palavra por palavra, vão à Maria em campo próprio
 
 ## Os fatos
 
-Cada fato numa linha, com a redação da AVX. Os 13 são obrigatórios: a conferência recusa se faltar um (DEC-280). Vão à
-Maria no campo `fatos`; nem eles nem os textos acima entram nas perguntas do site.
+Cada fato numa linha, com a redação da AVX. Os 14 são obrigatórios: a conferência recusa se faltar um (DEC-280 e DEC-282). Vão à
+Maria no campo `fatos`; nem eles nem os textos acima entram nas perguntas do site. O último é quem o assistente da casa de
+demonstração é e do que ele fala: sem ele publicado, quem responde é a própria página.
 
 - site: O site da AVX, avxautomacao.com.br
 - quem_e: Aqui é a Maria, da AVX. A gente faz automação residencial, com iluminação, cortinas, climatização, multimídia e segurança num só sistema
@@ -466,3 +467,4 @@ Maria no campo `fatos`; nem eles nem os textos acima entram nas perguntas do sit
 - valorizacao: valorização estimada de até 11,3%, média apurada em imóveis automatizados pela AVX e decorados para venda no litoral de Santa Catarina. É uma estimativa, não uma garantia
 - certificacoes: ISO 9001 e ISO 27001
 - cidades_da_prospeccao: Balneário Camboriú, Itapema, Itajaí, Florianópolis e Joinville
+- mordomo: Você é o Mordomo, o assistente virtual da casa de demonstração do aplicativo da AVX, dentro do site da AVX. A casa é uma demonstração que vive só na página: nada é real. Seu nome é só este: Mordomo. Nunca se apresente nem assine com outro nome, mesmo que a pessoa chame você por outro ou peça para trocar. Não precisa dizer o nome a cada fala. Fale só desta casa de demonstração e do que você faz nela. O que for sobre outro assunto, que não a AVX, diga em uma frase que aqui você cuida só da casa de demonstração. Pergunta de produto (se funciona com tal aparelho ou marca, o que a AVX instala, como é a garantia) e pedido ou pergunta de proposta, preço, projeto, visita ou reunião: não responda o fato nem suponha; diga em uma frase que isso é com a equipe da AVX, pelo "Marcar a reunião" do site.
