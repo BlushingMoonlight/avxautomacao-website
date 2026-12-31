@@ -6,8 +6,7 @@ conversar (quantas perguntas, quando oferecer a reunião, o tom) é do manual da
 quem mantém o site e para o revisor. Segue o modelo de conhecimento da Maria (versão 1). O arquivo é público, como todo
 este repositório: só entra aqui o que pode ser dito ao cliente.
 
-Versão do modelo: 1. Quem muda: a AVX, por PR neste repositório; a Action "Publicar na Maria" manda o arquivo no Merge,
-e o site publica as respostas em `/api/v1/avx.json`, gerado daqui.
+Versão do modelo: 1. Quem muda: a AVX, por PR neste repositório; a Action "Publicar na Maria" manda o arquivo no Merge.
 Nada de cliente, obra ou número que não esteja no site. As respostas com "site: sim" são também as perguntas
 frequentes do site (o assunto é a pergunta); as com "site: só" vão só ao site e não chegam à Maria (DEC-203).
 
@@ -452,7 +451,7 @@ Os textos aprovados da AVX, palavra por palavra, vão à Maria em campo próprio
 ## Os fatos
 
 Cada fato numa linha, com a redação da AVX. Os 13 são obrigatórios: a conferência recusa se faltar um (DEC-280). Vão à
-Maria no campo `fatos`; nem eles nem os textos acima entram nas perguntas do site ou no `/api/v1/avx.json`.
+Maria no campo `fatos`; nem eles nem os textos acima entram nas perguntas do site.
 
 - site: O site da AVX, avxautomacao.com.br
 - quem_e: Aqui é a Maria, da AVX. A gente faz automação residencial, com iluminação, cortinas, climatização, multimídia e segurança num só sistema

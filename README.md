@@ -20,7 +20,6 @@ Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cli
 | `privacidade.html`, `termos.html` | a Política de Privacidade e os Termos de Uso, com a versão no topo | |
 | `material/arquiteto/`, `material/cliente/`, `material/ficha/` | o material de vendas em A4, fora da busca | os PDFs, por `material_pdf.mjs`, na publicação: não entram no repositório |
 | `404.html` | página "não encontrada" | |
-| `api/v1/avx.json` | a API pública da AVX, só leitura: as respostas oficiais | tudo, de `maria/`, por `api_montar.mjs` |
 
 ### Pastas e arquivos de apoio
 
@@ -37,9 +36,9 @@ Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cli
 | `assets/fontes/` | a letra Inter, com a licença |
 | `assets/material/` | as fotos do material de vendas |
 | `assets/favicon-avx.png`, `assets/og-avx.png`, `assets/logo-avx-quadrado.png` | o ícone, a prévia de compartilhamento e o logo para o Google (`logo_quadrado.mjs`) |
-| `maria/` | o que a Maria pode dizer pela AVX e as perguntas; as perguntas frequentes e a API saem daqui. **O endereço é lido de fora: não mude** |
+| `maria/` | o que a Maria pode dizer pela AVX e as perguntas; as perguntas frequentes saem daqui. **O endereço é lido de fora: não mude** |
 | `prototipo/componentes/` | a página que mostra cada componente do visual em todos os estados; não é publicada |
-| `docs/` | o fluxo do site (`fluxo/`) e o contrato da API (`api/`); não é publicado |
+| `docs/` | o fluxo do site (`fluxo/`); não é publicado |
 | `CNAME` | o registro do domínio; o que vale é o dos ajustes do Pages (DEC-277) |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | o que os buscadores e os assistentes de IA leem |
 | `171422290e3bb6a6311c9291b2229ee4.txt` | a chave pública do aviso IndexNow; não mude o nome nem o conteúdo |
@@ -54,7 +53,7 @@ Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cli
 
 | Pasta | O que tem |
 |---|---|
-| `scripts/montar/` | o que grava ou publica: os guias, as perguntas, as imagens da casa no Início, as residências, a API, a regra de segurança (`csp.mjs`), os PDFs (`material_pdf.mjs`) e o aviso ao Bing (`indexnow.mjs`) |
+| `scripts/montar/` | o que grava ou publica: os guias, as perguntas, as imagens da casa no Início, as residências, a regra de segurança (`csp.mjs`), os PDFs (`material_pdf.mjs`) e o aviso ao Bing (`indexnow.mjs`) |
 | `scripts/conferir/` | o que roda sem navegador: `verificar_site.mjs` (a conferência geral, que chama outras), `verificar_design.mjs`, `seo.mjs`, `maria_conhecimento.mjs` (confere, publica na Maria e gera o FAQ), o teste da conexão com o n8n antes de publicar na Maria (`conexao_n8n.mjs`), as frases do assistente (`mordomo_frases.mjs`) e os casos do IndexNow, da conexão (`conexao_n8n_casos.mjs`) e do envio à Maria (`maria_publicar_casos.mjs`). Mais o `testes_tela.mjs`, que roda os testes, e o `seo_velocidade.mjs`, que mede no Chrome |
 | `scripts/testes/` | os testes de tela, com o servidor da Maria simulado e dados inventados. **Todo `.mjs` desta pasta é um teste** |
 | `scripts/testes/apoio/` | o que os testes têm em comum (o site servido na própria máquina); não é teste |

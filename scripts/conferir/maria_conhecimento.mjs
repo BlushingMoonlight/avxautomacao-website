@@ -24,7 +24,7 @@ const SECOES = ['A marca', 'O jeito', 'Os preços', 'As respostas', 'O que ela n
 // Os fatos e os textos aprovados que a Maria espera da AVX (DEC-280): faltou um, a conferência recusa.
 export const FATOS = ['site', 'quem_e', 'o_que_e', 'preco', 'endereco', 'onde_atende', 'instalacao', 'garantia', 'sem_internet', 'interruptor', 'valorizacao', 'certificacoes', 'cidades_da_prospeccao'];
 export const MOMENTOS = ['arquitetura_a', 'arquitetura_b', 'interiores_a', 'interiores_b', 'construtoras_a', 'construtoras_b'];
-// O que a Maria recusa fora de "O que ela nunca diz" (a mesma expressão da ml.api_publicar_conhecimento).
+// O que a Maria recusa fora de "O que ela nunca diz" (a mesma expressão da porta dela).
 const DINHEIRO = /R\$|desconto|condi[cç][aã]o especial|s[oó] pra voc[eê]|s[oó] para voc[eê]/i;
 // Os claims da AVX (o padrão de marca do CLAUDE.md): quem cita o assunto usa a redação fechada.
 const CLAIMS = [
