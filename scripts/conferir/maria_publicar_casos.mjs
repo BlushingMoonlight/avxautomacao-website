@@ -18,7 +18,7 @@ const rodar = async (...rs) => { respostas = rs; const tela = [], log = console.
 const comProva = () => { process.env.ACTIONS_ID_TOKEN_REQUEST_URL = base + '/prova?v=1'; process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN = 'pedido'; };
 comProva();
 
-await caso('o pedido: a prova no Authorization, sem chave, com os 13 fatos e as 6 aberturas fora do arquivo', async () => {
+await caso('o pedido: a prova no Authorization, sem chave, com os 14 fatos e as 6 aberturas fora do arquivo', async () => {
   const r = await rodar(OK); assert.equal(r.codigo, 0); assert.equal(pedidos.length, 1);
   const { metodo, url, cab, corpo } = pedidos[0];
   assert.deepEqual([metodo, url, cab.authorization, cab['x-ml-chave']], ['POST', '/webhook/api/v1/conhecimento', 'Bearer prova-1', undefined]);

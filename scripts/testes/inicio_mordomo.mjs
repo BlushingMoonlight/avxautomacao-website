@@ -130,7 +130,7 @@ const LOCAL_APAGA = 'Pronto, apaguei: living.';
   else {
     if (p.url !== FALSO) falha(`servidor: o pedido foi a ${p.url}`);
     if (p.cab['x-avx-origem'] !== 'avx-site-2026') falha('servidor: falta o cabeçalho x-avx-origem: avx-site-2026');
-    if (p.corpo.modo !== 'mordomo' || p.corpo.assistente !== 'mordomo') falha('servidor: o modo não é "mordomo", ou não disse quem atende');
+    if (p.corpo.modo !== 'mordomo' || 'assistente' in p.corpo) falha('servidor: o modo não é "mordomo", ou foi o campo que a Maria não usa mais');
     if (p.corpo.politica_versao !== POLITICA) falha(`servidor: a versão da Política (${p.corpo.politica_versao}) não é a do chat.js (${POLITICA})`);
     if ('conversa' in p.corpo) falha('servidor: a primeira mensagem já levou um id de conversa');
     if (Object.keys(p.corpo).some(k => !['conversa', 'mensagem', 'modo', 'assistente', 'contexto', 'politica_versao'].includes(k))) falha('servidor: o corpo leva um campo que o 98 não conhece');
@@ -178,8 +178,8 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   await t.falar('acende a sala'); await peloChat('É uma casa pronta');
   const [p1, p2, p3, p4] = t.pedidos.map(p => p.corpo);
   if (p1?.modo !== 'maria' || 'conversa' in p1 || 'assistente' in p1) falha('duas conversas: o primeiro pedido do site');
-  if (p2?.modo !== 'mordomo' || 'conversa' in p2 || p2.assistente !== 'mordomo') falha('duas conversas: a casa levou o id da conversa do site, ou não disse quem atende');
-  if (p3?.conversa !== CASA || p3.assistente !== 'mordomo') falha('duas conversas: o segundo pedido da casa perdeu quem atende ou o id dela');
+  if (p2?.modo !== 'mordomo' || 'conversa' in p2) falha('duas conversas: a casa levou o id da conversa do site, ou não foi no modo dela');
+  if (p3?.conversa !== CASA || p3.modo !== 'mordomo') falha('duas conversas: o segundo pedido da casa perdeu o modo ou o id dela');
   if (p4?.modo !== 'maria' || p4.conversa !== SITE) falha('duas conversas: o site perdeu o id dele');
   if (t.pedidos.some(p => p.cab['x-avx-origem'] !== 'avx-site-2026')) falha('duas conversas: um pedido saiu sem o x-avx-origem do site');
   const g = await t.page.evaluate(() => JSON.parse(sessionStorage.getItem('avxChat') || '{}')); if (g.conversa !== SITE || !Array.isArray(g.msgs) || g.msgs.length !== 4) falha(`duas conversas: a casa mexeu na conversa do site (${JSON.stringify(g)})`);

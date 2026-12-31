@@ -4,7 +4,7 @@
   "sairam": { "docs/api/avx.v1.json": "DEC-281: ninguém lia o arquivo público, e a Maria recebe tudo pela publicação." },
   "provas": [],
   "escopos": {
-    "publicado": { "tipo": "texto", "caminhos": ["index.html", "catalogo.html", "privacidade.html", "termos.html", "llms.txt", "assets/", "guias/", "material/", "residencias/", "maria/"], "extensoes": [".html", ".js", ".css", ".json", ".md", ".txt"], "menos": ["assets/3d/vendor/"] },
+    "publicado": { "tipo": "texto", "caminhos": ["index.html", "404.html", "catalogo.html", "privacidade.html", "termos.html", "llms.txt", "robots.txt", "sitemap.xml", "assets/", "guias/", "material/", "residencias/", "maria/"], "extensoes": [".html", ".js", ".css", ".json", ".md", ".txt", ".xml", ".svg", ".webmanifest"], "menos": ["assets/3d/vendor/"] },
     "scripts": { "tipo": "texto", "caminhos": ["scripts/", ".github/"], "extensoes": [".mjs", ".js", ".json", ".yml"], "menos": ["scripts/fronteira"] },
     "conhecimento": { "tipo": "texto", "caminhos": ["maria/conhecimento.md"] }
   },
@@ -12,22 +12,28 @@
     { "projeto": "BlushingMoonlight/marialuisa-sistema", "contrato": "docs/api/maria.v1.json", "portas": [
       { "porta": "POST /site/ficha", "prova": "x-avx-origem", "quem_envia": [{ "arquivo": "assets/inicio/inicio.js" }],
         "listas": [{ "nome": "os campos do formulário", "cabe_em": "/components/schemas/FichaDaAvx/properties", "tem_de_ter": "/components/schemas/FichaDaAvx/required",
-          "onde": [{ "arquivo": "index.html", "procura": "<(?:input|textarea|select)(?![^>]*form=\"fora\")[^>]*\\sname=\"(\\w+)\"" }, { "arquivo": "assets/inicio/inicio.js", "procura": "\\bdados\\.(\\w+)=" }] }] },
+          "onde": [{ "arquivo": "index.html", "procura": "<(?:input|textarea|select)(?![^>]*form=\"fora\")[^>]*\\sname=\"(\\w+)\"" }, { "arquivo": "assets/inicio/inicio.js", "procura": "\\bdados(?:\\.|\\[['\"`])(\\w+)['\"`]?\\]?\\s*=(?!=)" }] }] },
       { "porta": "POST /site/chat", "prova": "x-avx-origem", "quem_envia": [{ "arquivo": "assets/chat/chat.js" }, { "arquivo": "assets/app/mordomo.js" }],
         "listas": [
           { "nome": "os campos da conversa", "cabe_em": "/components/schemas/PedidoDoChat/properties", "tem_de_ter": "/components/schemas/PedidoDoChat/required",
             "onde": [{ "arquivo": "assets/chat/chat.js", "procura": "(?<=const corpo = (?:\\{ |\\{[^}]*, )|\\bcorpo\\.)(\\w+)" }, { "arquivo": "assets/app/mordomo.js", "procura": "(?<=const corpo = (?:\\{ |\\{[^}]*, )|\\bcorpo\\.)(\\w+)" }] },
+          { "nome": "o que vai do simulador", "cabe_em": "/components/schemas/ContextoDoSimulador/properties", "onde": [{ "arquivo": "assets/chat/chat.js", "procura": "(?<=return \\{ (?:[^}]*, )?)(\\w+)(?=: [a-z]+(?:,|\\.slice))" }] },
+          { "nome": "o retrato da casa", "cabe_em": "/components/schemas/ContextoDaCasa/properties", "onde": [{ "arquivo": "assets/app/mordomo.js", "procura": "(?<=function contextoDaCasa\\((?:(?!\\n\\}\\n)[^])*\\n)    (\\w+): " }] },
+          { "nome": "o retrato de cada cômodo", "cabe_em": "/components/schemas/ContextoDaCasa/properties/comodos/items/properties",
+            "onde": [{ "arquivo": "assets/app/mordomo.js", "procura": "(?<=const c = \\{ )(\\w+)(?=: )" }, { "arquivo": "assets/app/mordomo.js", "procura": "[ ;]c\\.(\\w+) = " }] },
           { "nome": "os modos da conversa", "cabe_em": "/components/schemas/PedidoDoChat/properties/modo/enum",
             "onde": [{ "arquivo": "assets/chat/chat.js", "procura": "\\bmodo: '(\\w+)'" }, { "arquivo": "assets/app/mordomo.js", "procura": "\\bmodo: '(\\w+)'" }] }] },
       { "porta": "POST /webhook/api/v1/conhecimento", "prova": "authorization", "quem_envia": [{ "arquivo": "scripts/conferir/maria_conhecimento.mjs" }],
         "listas": [
+          { "nome": "o que a publicação leva", "cabe_em": "/components/schemas/Conhecimento/properties", "tem_de_ter": "/components/schemas/Conhecimento/required",
+            "onde": [{ "arquivo": "scripts/conferir/maria_conhecimento.mjs", "procura": "(?<=export const pacote = \\(\\) => \\(\\{ (?:[^\\n]*?, )?)(\\w+)(?=: )" }, { "arquivo": "scripts/conferir/maria_conhecimento.mjs", "procura": "(?<=\\.\\.\\.pacote\\(\\), (?:[^\\n}]*, )?)(\\w+)(?=[:,]| \\})" }] },
           { "nome": "os fatos", "tem_de_ter": "/components/schemas/Conhecimento/properties/fatos/x-fatos/avx", "onde": [{ "arquivo": "scripts/conferir/maria_conhecimento.mjs", "lista": "export const FATOS = \\[([^\\]]*)\\]" }] },
           { "nome": "as aberturas", "tem_de_ter": "/components/schemas/Conhecimento/properties/textos/x-momentos/avx", "onde": [{ "arquivo": "scripts/conferir/maria_conhecimento.mjs", "lista": "export const MOMENTOS = \\[([^\\]]*)\\]" }] }] }
     ] }
   ],
   "regras": [
     { "id": "outro-negocio", "classes": ["preco", "link", "regra"], "escopos": ["publicado"], "procura": "rx[\\s-]?sync|r\\$ ?\\d|dias gr[aá]tis|reservio", "porque": "A AVX não fala de outro negócio nem escreve valor.", "conserto": "Tire; o que é do outro fica com ele." },
-    { "id": "banco-do-outro", "classes": ["etapa", "tabela", "funcao"], "escopos": ["publicado", "scripts"], "procura": "\\bml\\.[a-z]+_[a-z_]+|\\brx_[a-z_]{2,}|'(?:a_contatar|contatado|sem_interesse)'", "porque": "A tabela, a função e a etapa são do banco de outro projeto.", "conserto": "O site só fala com a Maria pela porta dela." },
+    { "id": "banco-do-outro", "classes": ["etapa", "tabela", "funcao"], "escopos": ["publicado", "scripts"], "procura": "\"?\\bml\"?\\.\"?[a-z]+_[a-z_]+|\\brx_[a-z_]{2,}|'(?:a_contatar|contatado|sem_interesse)'", "porque": "A tabela, a função e a etapa são do banco de outro projeto.", "conserto": "O site só fala com a Maria pela porta dela." },
     { "id": "conduta-da-maria", "classes": ["regra"], "escopos": ["conhecimento"], "procura": "a maria (oferece|pergunta|pede|passa|agradece|avisa|responde|manda|marca|diz)\\b|dois horários|uma por mensagem|no máximo \\d+ perguntas|(primeira|segunda) resposta", "porque": "O conhecimento é fato, não roteiro: a conduta na conversa é do manual da Maria.", "conserto": "Escreva o fato da AVX e deixe o jeito de conversar para o manual dela (DEC-256)." }
   ],
   "permitidas": [
