@@ -1,9 +1,10 @@
 name: Publicar na Maria
 
 # O conhecimento da Maria (maria/conhecimento.md, ADR 0014, DEC-192): no Merge que muda maria/ ou o script, confere de
-# novo e manda o arquivo inteiro ao n8n dela (POST /webhook/api/v1/conhecimento). A AVX não tem tabela de preços: os
-# preços vão vazios. Nasce desligada, esperando a chave de conhecimento nova que a sessão da Maria emite: sem os
-# segredos MARIA_URL e MARIA_CHAVE_CONHECIMENTO neste repositório, só diz que está desligada e fica verde.
+# novo e manda o arquivo, os textos aprovados e os fatos ao n8n dela (POST /webhook/api/v1/conhecimento). A AVX não tem
+# tabela de preços: os preços vão vazios. Nenhum segredo (DEC-280): quem prova que o envio é daqui é o token do GitHub
+# ("id-token: write"), e a Maria confere o repositório, a main e o nome deste arquivo, que não muda. O endereço é o do
+# assets/chat/chat.js. Se ela não disser que publicou, a Action fica vermelha.
 # Quando roda (ADR 0016): só no Merge que muda o conhecimento, e pelo "Run workflow". A publicação não cancela.
 # Só roda pela main, e a conexão com o n8n é testada antes (DEC-279): cada job tenta por uns 50 segundos e, sem conexão,
 # passa a outro, em outra máquina, até 4.
@@ -15,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write   # a prova do GitHub, no lugar da chave (DEC-280)
 
 concurrency:
   group: publicar-maria
@@ -28,9 +30,6 @@ jobs:
     timeout-minutes: 5
     outputs: &saidas
       conectou: ${{ steps.conexao.outputs.conectou }}
-    env: &ambiente
-      MARIA_URL: ${{ secrets.MARIA_URL }}
-      MARIA_CHAVE_CONHECIMENTO: ${{ secrets.MARIA_CHAVE_CONHECIMENTO }}
     steps: &passos
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,10 +40,10 @@ jobs:
       # Sem conexão, nenhum dos passos abaixo roda, e o próximo job tenta em outra máquina (DEC-279).
       - name: Testar a conexão com o n8n
         id: conexao
-        env:
-          # Faltando um dos dois segredos, vai vazio: a publicação está desligada, e não há o que testar.
-          N8N_URL: ${{ secrets.MARIA_CHAVE_CONHECIMENTO != '' && secrets.MARIA_URL || '' }}
-        run: node scripts/conferir/conexao_n8n.mjs
+        run: |
+          N8N_URL="$(node scripts/conferir/maria_conhecimento.mjs --endereco)"
+          export N8N_URL
+          node scripts/conferir/conexao_n8n.mjs
       - name: Conferir o conhecimento
         if: ${{ steps.conexao.outputs.conectou == 'sim' }}
         run: node scripts/conferir/maria_conhecimento.mjs
@@ -60,7 +59,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs: *saidas
-    env: *ambiente
     steps: *passos
   publicar_3:
     needs: publicar_2
@@ -68,7 +66,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs: *saidas
-    env: *ambiente
     steps: *passos
   publicar_4:
     needs: publicar_3
@@ -76,5 +73,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs: *saidas
-    env: *ambiente
     steps: *passos

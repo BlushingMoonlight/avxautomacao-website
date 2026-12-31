@@ -6,10 +6,12 @@
 //   Maria confere quando recebe (nada de R$ nem desconto fora de "O que ela nunca diz", um assunto e um id por
 //   resposta) e as da AVX: os claims com a redação fechada do CLAUDE.md do site,
 //   a data de revisão em até 6 meses, o modelo de alto risco só com "travado" no título do PR e as perguntas.
-// - node scripts/conferir/maria_conhecimento.mjs --publicar: manda o arquivo à Maria (a Action "Publicar na Maria", no Merge).
-//   Precisa de MARIA_URL (o endereço do n8n dela) e MARIA_CHAVE_CONHECIMENTO (a chave do conhecimento da AVX), os dois
-//   nos segredos do GitHub deste repositório; sem eles, diz que está desligada e sai sem erro. A AVX não tem tabela de preços: os preços
-//   vão vazios. Tenta até 3 vezes; se não entrar, sai com erro (a Action fica vermelha). Nunca escreve a chave na tela.
+// - node scripts/conferir/maria_conhecimento.mjs --publicar: manda o arquivo, os textos aprovados e os fatos à Maria (a Action
+//   "Publicar na Maria"). Sem segredo nenhum (DEC-280): quem prova que é este repositório, na main, é o token que o GitHub dá
+//   à rodada (OIDC), e o endereço é o do ENDERECO do assets/chat/chat.js. A AVX não tem tabela de preços: os preços vão vazios.
+//   Tenta até 3 vezes, cada uma com um token novo; se a Maria não disser que publicou, sai com erro (a Action fica vermelha).
+//   Nunca escreve o token na tela. Os casos: scripts/conferir/maria_publicar_casos.mjs.
+// - node scripts/conferir/maria_conhecimento.mjs --endereco: escreve o endereço do n8n da Maria, para o teste da conexão.
 //   Os blocos "site: só" não vão à Maria (são só do FAQ do site).
 // - node scripts/conferir/maria_conhecimento.mjs --faq scripts/dados/faq.json: grava o FAQ do site (as respostas com "site: sim" ou
 //   "site: só", na ordem do arquivo; o assunto é a pergunta); depois, node scripts/montar/faq_montar.mjs monta as perguntas
@@ -17,8 +19,11 @@
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-export const ARQUIVO = 'maria/conhecimento.md', PERGUNTAS = 'maria/perguntas.json';
-const SECOES = ['A marca', 'O jeito', 'Os preços', 'As respostas', 'O que ela nunca diz', 'Os modelos de mensagem'];
+export const ARQUIVO = 'maria/conhecimento.md', PERGUNTAS = 'maria/perguntas.json', CHAT = 'assets/chat/chat.js';
+const SECOES = ['A marca', 'O jeito', 'Os preços', 'As respostas', 'O que ela nunca diz', 'Os modelos de mensagem', 'Os fatos'];
+// Os fatos e os textos aprovados que a Maria espera da AVX (DEC-280): faltou um, a conferência recusa.
+export const FATOS = ['site', 'quem_e', 'o_que_e', 'preco', 'endereco', 'onde_atende', 'instalacao', 'garantia', 'sem_internet', 'interruptor', 'valorizacao', 'certificacoes', 'cidades_da_prospeccao'];
+export const MOMENTOS = ['arquitetura_a', 'arquitetura_b', 'interiores_a', 'interiores_b', 'construtoras_a', 'construtoras_b'];
 // O que a Maria recusa fora de "O que ela nunca diz" (a mesma expressão da ml.api_publicar_conhecimento).
 const DINHEIRO = /R\$|desconto|condi[cç][aã]o especial|s[oó] pra voc[eê]|s[oó] para voc[eê]/i;
 // Os claims da AVX (o padrão de marca do CLAUDE.md): quem cita o assunto usa a redação fechada.
@@ -38,8 +43,10 @@ const REFERENCIAS = /Rolls-Royce|Patek|Tesla|Palantir|Anduril|SpaceX|Starlink/;
 
 // O que vai à Maria: o arquivo a partir do título (um comentário no começo é só para quem mantém o arquivo).
 export const corpoDoArquivo = t => t.replace(/^\s*<!--[\s\S]*?-->\s*/, '');
-// O que vai à Maria: sem os blocos "site: só" (só do FAQ do site; a Maria não os usa na conversa). O mesmo do RXSync.
-export const corpoParaMaria = t => corpoDoArquivo(t).split(/\n(?=##?#? )/).filter(b => !/\n- site: só\s*(\n|$)/.test(b)).join('\n');
+// O que vai no "arquivo": sem os blocos "site: só" (só do FAQ do site; a Maria não os usa na conversa) e sem o que vai em campo
+// próprio, os textos aprovados ("só nos textos: sim") e "Os fatos".
+export const corpoParaMaria = t => corpoDoArquivo(t).split(/\n(?=##?#? )/)
+  .filter(b => !/\n- (site: só|só nos textos: sim)\s*(\n|$)/.test(b) && !b.startsWith('## Os fatos')).join('\n').replace(/\s*$/, '\n');
 // As seções "## " do arquivo, em ordem, com o texto de cada uma.
 const secoes = t => { const r = []; let at = null;
   for (const l of t.split('\n')) { const m = l.match(/^## (.+?)\s*$/); if (m) { at = { nome: m[1], linhas: [] }; r.push(at); } else if (at) at.linhas.push(l); }
@@ -54,6 +61,14 @@ export function ler(t = fs.readFileSync(ARQUIVO, 'utf8')) {
   const corpo = corpoDoArquivo(t), ss = secoes(corpo), por = Object.fromEntries(ss.map(s => [s.nome, s.texto]));
   return { corpo, secoes: ss, respostas: blocos(por['As respostas'] || ''), modelos: blocos(por['Os modelos de mensagem'] || '') };
 }
+
+// Os textos aprovados, um por momento, com o id fixo dele ("- momentos: arquitetura_a (T-001)"), e os fatos ("- chave: texto").
+export const textosDoArquivo = t => ler(t).modelos.filter(m => m.campos.momentos).map(m => {
+  const [, momento, id] = m.campos.momentos.match(/^(\S+) \((\S+)\)$/) || [, m.campos.momentos, ''];
+  const d = (m.campos.aprovado || '').match(/^sim \((\d{2})\/(\d{2})\/(\d{4})\)$/);
+  return { id, momento, texto: m.campos.texto || '', aprovado_em: d ? `${d[3]}-${d[2]}-${d[1]}` : '' }; });
+const linhasDosFatos = t => (ler(t).secoes.find(s => s.nome === 'Os fatos')?.texto || '').split('\n').map(l => l.match(/^- ([^:]*): *(.*)$/)).filter(Boolean).map(m => [m[1], m[2].trim()]);
+export const fatosDoArquivo = t => Object.fromEntries(linhasDosFatos(t));
 
 const evento = () => { const f = process.env.GITHUB_EVENT_PATH; return f && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; };
 // O arquivo como está na base do PR: null quando a base não está no clone (quem confere é o revisor); '' quando o
@@ -93,6 +108,27 @@ export function conferir({ hoje = new Date(), ev = evento() } = {}) {
   // Marcador que não é de preço só nos modelos de mensagem (o nome, a saudação e os horários vêm da conversa).
   for (const s of k.secoes.filter(s => s.nome !== 'Os modelos de mensagem'))
     for (const m of s.texto.matchAll(/\{\{(?!preco:)([^}]*)\}\}/g)) erros.push(`${ARQUIVO}, "${s.nome}": o marcador {{${m[1]}}} só vale nos modelos de mensagem`);
+  // Os textos aprovados e os fatos (DEC-280): o que a Maria aceita (o dinheiro e os claims já foram usados acima, na seção).
+  const textos = textosDoArquivo(), linhas = linhasDosFatos(), fatos = Object.fromEntries(linhas), usados = new Set(), noArquivo = corpoParaMaria(fs.readFileSync(ARQUIVO, 'utf8'));
+  const formato = x => !x || x.length > 1000 || /[[\]{}\u0000-\u001f\u007f]/.test(x) ? 'de 1 a 1.000 letras, numa linha, sem marcador' : /\bjean\b/i.test(x) ? 'para fora, "a equipe da AVX" (DEC-226)' : '';
+  for (const x of textos) {
+    const onde = `${ARQUIVO}, texto "${x.momento}"`, f = formato(x.texto);
+    if (!/^T-\d{3,4}$/.test(x.id)) erros.push(`${onde}: falta o id fixo ("- momentos: ${x.momento} (T-001)")`);
+    if (!/^[a-z][a-z0-9_]{1,40}$/.test(x.momento)) erros.push(`${onde}: o momento é em minúsculas, com _`);
+    for (const v of [x.id, x.momento]) { if (v && usados.has(v)) erros.push(`${onde}: "${v}" se repete`); usados.add(v); }
+    if (!x.aprovado_em || new Date(`${x.aprovado_em}T00:00Z`).toJSON()?.slice(0, 10) !== x.aprovado_em || x.aprovado_em > dia(hoje)) erros.push(`${onde}: falta "aprovado: sim (DD/MM/AAAA)", com um dia que já chegou`);
+    if (f) erros.push(`${onde}: ${f}`);
+    if (noArquivo.includes(x.texto)) erros.push(`${onde}: vai só no campo próprio; falta "- só nos textos: sim"`);
+  }
+  for (const m of MOMENTOS) if (!usados.has(m)) erros.push(`${ARQUIVO}: falta o texto do momento "${m}"`);
+  for (const c of FATOS) if (!fatos[c]) erros.push(`${ARQUIVO}, "Os fatos": falta "${c}"`);
+  if (linhas.length > 60) erros.push(`${ARQUIVO}, "Os fatos": passa de 60`);
+  linhas.forEach(([c, v], i) => { const onde = `${ARQUIVO}, "Os fatos", "${c}"`, f = formato(v);
+    if (!/^[a-z][a-z0-9_]{1,40}$/.test(c)) erros.push(`${onde}: a chave é em minúsculas, com _`);
+    if (linhas.findIndex(x => x[0] === c) !== i) erros.push(`${onde}: repetido`);
+    if (f) erros.push(`${onde}: ${f}`); });
+  // O endereço também está no arquivo e no fato "site": a Maria segura a mensagem com um link que o arquivo não traz.
+  if (fatos.endereco && !(noArquivo.includes(fatos.endereco) && (fatos.site || '').includes(fatos.endereco))) erros.push(`${ARQUIVO}, "Os fatos": o "endereco" tem de aparecer no arquivo e no fato "site"`);
   // As respostas: um assunto e um id por resposta, os campos do modelo, a revisão em até 6 meses.
   const limite = seisMeses(hoje), ids = new Set(), assuntos = new Set();
   for (const r of k.respostas) {
@@ -154,21 +190,35 @@ export function conferir({ hoje = new Date(), ev = evento() } = {}) {
   return { erros, avisos };
 }
 
-async function publicar() {
-  const url = (process.env.MARIA_URL || '').replace(/\/+$/, ''), chave = process.env.MARIA_CHAVE_CONHECIMENTO || '';
-  if (!url || !chave) { console.log('A publicação na Maria está desligada (sem MARIA_URL ou MARIA_CHAVE_CONHECIMENTO nos segredos, DEC-192). Nada foi enviado.'); return 0; }
-  if (!/^https:\/\//.test(url)) { console.log('::error::MARIA_URL precisa começar com https://.'); return 1; }
-  const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-  const corpo = JSON.stringify({ versao_modelo: 1, commit, arquivo: corpoParaMaria(fs.readFileSync(ARQUIVO, 'utf8')), precos: {} });
+// O que vai no POST, menos o commit.
+export const pacote = () => ({ versao_modelo: 1, arquivo: corpoParaMaria(fs.readFileSync(ARQUIVO, 'utf8')), precos: {}, textos: textosDoArquivo(), fatos: fatosDoArquivo() });
+
+// O n8n da Maria: o mesmo da conversa do site, lido do ENDERECO do chat.js (público, DEC-252), e de nenhum outro lugar.
+export const enderecoDaMaria = () => { const m = fs.readFileSync(CHAT, 'utf8').match(/^\s*const ENDERECO = '(https:\/\/[^'/]+)\//m);
+  if (!m) throw new Error(`não achei o ENDERECO da Maria no ${CHAT}`); return m[1]; };
+
+// A prova do GitHub (OIDC): um token curto que diz o repositório, o ramo e o workflow desta rodada. Só existe na Action, com "id-token: write".
+async function prova() {
+  const { ACTIONS_ID_TOKEN_REQUEST_URL: url, ACTIONS_ID_TOKEN_REQUEST_TOKEN: token } = process.env;
+  if (!url || !token) throw new Error('sem a prova do GitHub: só a Action "Publicar na Maria", com "id-token: write", publica');
+  const r = await fetch(`${url}&audience=maria-conhecimento`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`o GitHub não deu a prova (${r.status})`);
+  const valor = (await r.json()).value; if (!valor) throw new Error('o GitHub respondeu sem a prova');
+  console.log('::add-mask::' + valor); return valor;
+}
+
+export async function publicar({ base = enderecoDaMaria(), espera = 10000 } = {}) {
+  const { erros } = conferir({ ev: null }); if (erros.length) { for (const e of erros) console.log('::error::' + e); return 1; }
+  const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), corpo = JSON.stringify({ ...pacote(), commit });
   for (let t = 1; t <= 3; t++) {
     try {
-      const r = await fetch(url + '/webhook/api/v1/conhecimento', { method: 'POST', headers: { 'content-type': 'application/json', 'x-ml-chave': chave }, body: corpo, signal: AbortSignal.timeout(30000) });
-      const txt = (await r.text()).slice(0, 300);
-      if (r.ok) { console.log(`Publicado na Maria (${r.status}): ${txt}`); return 0; }
-      console.log(`Tentativa ${t}: a Maria respondeu ${r.status}: ${txt}`);
-      if ([400, 401, 403, 409].includes(r.status)) break;   // erro definitivo: tentar de novo não muda
-    } catch (e) { console.log(`Tentativa ${t}: ${e.name === 'TimeoutError' ? 'sem resposta em 30 s' : e.message}`); }
-    if (t < 3) await new Promise(s => setTimeout(s, 10000 * t));
+      const r = await fetch(base + '/webhook/api/v1/conhecimento', { method: 'POST', redirect: 'error', headers: { 'content-type': 'application/json', authorization: `Bearer ${await prova()}` }, body: corpo, signal: AbortSignal.timeout(30000) });
+      const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch { /* não é a resposta dela */ }
+      if (r.ok && j?.publicado === true) { console.log(`Publicado na Maria (${r.status}): ${txt.slice(0, 300)}`); return 0; }
+      console.log(`Tentativa ${t}: a Maria respondeu ${r.status}${r.ok ? ', sem dizer que publicou' : ''}: ${txt.slice(0, 300)}`);
+      if ([400, 403, 409].includes(r.status)) break;   // erro definitivo; no 401, o token pode ter vencido: vai outro
+    } catch (e) { console.log(`Tentativa ${t}: ${e.name === 'TimeoutError' ? 'sem resposta no prazo' : e.message}`); }
+    if (t < 3) await new Promise(s => setTimeout(s, espera * t));
   }
   console.log('::error::O conhecimento não entrou na Maria. Confira a resposta acima e rode a Action de novo.');
   return 1;
@@ -184,10 +234,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     fs.writeFileSync(saida, JSON.stringify({ _sobre: 'FAQ da página inicial, gerado do maria/conhecimento.md (as respostas com site: sim ou só) por node scripts/conferir/maria_conhecimento.mjs --faq scripts/dados/faq.json. Não edite à mão: mude a resposta no conhecimento, no mesmo PR (DEC-203).', respostas: faq() }, null, 2) + '\n');
     console.log(`FAQ gravado em ${saida} (${faq().length} perguntas).`); process.exit(0);
   }
+  if (process.argv[2] === '--endereco') { console.log(enderecoDaMaria()); process.exit(0); }
   if (process.argv[2] === '--publicar') process.exit(await publicar());
   const { erros, avisos } = conferir();
   for (const a of avisos) console.log(`::warning title=Conhecimento da Maria::${a}`);
   for (const e of erros) console.log('❌ ' + e);
-  console.log(erros.length ? `${erros.length} problema(s) no conhecimento da Maria.` : `Conhecimento da Maria: tudo certo (${ler().respostas.length} respostas).`);
+  console.log(erros.length ? `${erros.length} problema(s) no conhecimento da Maria.` : `Conhecimento da Maria: tudo certo (${ler().respostas.length} respostas, ${textosDoArquivo().length} textos e ${Object.keys(fatosDoArquivo()).length} fatos).`);
   process.exit(erros.length ? 1 : 0);
 }

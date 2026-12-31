@@ -8,6 +8,7 @@ import { montar as montarGuias, paginasExistentes, semQuebraSolto } from '../mon
 import { conferir as conferirSeo } from './seo.mjs';
 import { testes } from './testes_tela.mjs';
 import { conferir as conferirCsp } from '../montar/csp.mjs';
+import { textosDoArquivo } from './maria_conhecimento.mjs';
 import { conferir as conferirCasa } from '../montar/casa_montar.mjs';
 import { conferir as conferirResidencias, RESIDENCIAS, AVISO } from '../montar/residencias_montar.mjs';
 // O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222): o
@@ -343,6 +344,12 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (/\bJean\b/.test(s)) erro(`${f}: cita o Jean; para fora, "a equipe da AVX" (DEC-226)`);
     const priv = s.match(/[a-z]+-sistema\b/);
     if (priv) erro(`${f}: cita um repositório de sistema ("${priv[0]}"); este repositório é público`);
+  }
+  // As aberturas da prospecção vão só à Maria (DEC-280): nem a frase de cada uma aparece em página, script, dado ou API do site
+  const frases = textosDoArquivo().flatMap(x => x.texto.split(' / ').filter(p => /\?$|^Achei/.test(p) && p !== 'Oi, tudo bem?'));
+  for (const f of [...todos.filter(f => /\.(html|js|json|txt|xml)$/.test(f) && !/[\\/]vendor[\\/]/.test(f)), 'scripts/dados/faq.json']) {
+    const s = fs.readFileSync(f, 'utf8').replace(/\s+/g, ' ');
+    for (const p of frases) if (s.includes(p)) erro(`${f}: traz uma abertura da prospecção ("${p.slice(0, 50)}…"), que vai só à Maria (DEC-280)`);
   }
   if (fs.existsSync('scripts/dados/faq.json') && /\bJean\b/.test(fs.readFileSync('scripts/dados/faq.json', 'utf8'))) erro('scripts/dados/faq.json: cita o Jean; para fora, "a equipe da AVX" (DEC-226)');
   for (const f of todos) if (/^material[\/\\].*\.pdf$/.test(f)) erro(`${f}: o PDF do material não entra no repositório; a Action "Material de vendas" gera no Merge`);

@@ -6,7 +6,7 @@
 // - Qualquer resposta HTTP conta como conexão, também o erro do n8n ou do proxy (503): aí o trabalho roda e diz o que houve.
 // - Só o job final (o nome termina em _4) fica vermelho aqui.
 // - O log é público: mostra a etapa que falhou e o IP da máquina do GitHub, nunca o endereço do n8n.
-// - Sem endereço (a publicação desligada), não testa nada e não avisa nada.
+// - Sem um endereço http de verdade, não testa nada: avisa, sem mostrar o que veio, e o trabalho roda e diz o que falta.
 // Uso: node scripts/conferir/conexao_n8n.mjs (com N8N_URL; na Action, GITHUB_OUTPUT e GITHUB_JOB)
 import fs from 'node:fs'; import http from 'node:http'; import https from 'node:https'; import { pathToFileURL } from 'node:url';
 
@@ -54,9 +54,9 @@ async function ipDaMaquina() {
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const base = (process.env.N8N_URL || '').replace(/\/+$/, '');
-  // Sem o segredo, ou com ele torto, não é falha de conexão: o trabalho roda e diz o que falta (ou, desligada, que está).
-  if (!URL.canParse(base)) {
-    if (base) console.log('::warning title=Conexão::O segredo com o endereço do n8n não é um endereço (Settings › Secrets and variables › Actions).');
+  // Não é falha de conexão: o trabalho roda e diz o que falta. O "servidor:443" passa no canParse, e o pedido estouraria.
+  if (!/^https?:\/\//i.test(base) || !URL.canParse(base)) {
+    console.log('::warning title=Conexão::O endereço do n8n não é um endereço: confira o ENDERECO do assets/chat/chat.js.');
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'conectou=sim\n'); process.exit(0);
   }
   const r = await testar(base + '/healthz');
