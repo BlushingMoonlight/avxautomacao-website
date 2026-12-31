@@ -47,6 +47,8 @@ jobs:
       - run: node scripts/fronteira_teste.mjs
       # O aviso aos buscadores (DEC-262), com um servidor falso: nunca chama o de verdade.
       - run: node scripts/conferir/indexnow_casos.mjs
+      # A "Publicar na Maria" só pela main e com a troca de máquina (DEC-279), com servidores locais.
+      - run: node scripts/conferir/conexao_n8n_casos.mjs
       - run: node scripts/fronteira.mjs
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
