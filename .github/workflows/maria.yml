@@ -3,8 +3,8 @@ name: Publicar na Maria
 # O conhecimento da Maria (maria/conhecimento.md, ADR 0014, DEC-192): no Merge que muda maria/ ou o script, confere de
 # novo e manda o arquivo, os textos aprovados e os fatos ao n8n dela (POST /webhook/api/v1/conhecimento). A AVX não tem
 # tabela de preços: os preços vão vazios. Nenhum segredo (DEC-280): quem prova que o envio é daqui é o token do GitHub
-# ("id-token: write"), e a Maria confere o repositório, a main e o nome deste arquivo, que não muda. O endereço é o do
-# assets/chat/chat.js. Se ela não disser que publicou, a Action fica vermelha.
+# ("id-token: write"), e a Maria confere o repositório, a main e o nome deste arquivo, que não muda. O endereço é o
+# N8N_DA_MARIA do script. Se ela não disser que publicou, a Action fica vermelha.
 # Quando roda (ADR 0016): só no Merge que muda o conhecimento, e pelo "Run workflow". A publicação não cancela.
 # Só roda pela main, e a conexão com o n8n é testada antes (DEC-279): cada job tenta por uns 50 segundos e, sem conexão,
 # passa a outro, em outra máquina, até 4.

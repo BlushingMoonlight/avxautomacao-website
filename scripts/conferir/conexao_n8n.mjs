@@ -56,7 +56,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const base = (process.env.N8N_URL || '').replace(/\/+$/, '');
   // Não é falha de conexão: o trabalho roda e diz o que falta. O "servidor:443" passa no canParse, e o pedido estouraria.
   if (!/^https?:\/\//i.test(base) || !URL.canParse(base)) {
-    console.log('::warning title=Conexão::O endereço do n8n não é um endereço: confira o ENDERECO do assets/chat/chat.js.');
+    console.log('::warning title=Conexão::O endereço do n8n não é um endereço: confira o N8N_DA_MARIA do maria_conhecimento.mjs.');
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'conectou=sim\n'); process.exit(0);
   }
   const r = await testar(base + '/healthz');

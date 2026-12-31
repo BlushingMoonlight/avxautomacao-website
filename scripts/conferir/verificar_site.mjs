@@ -8,7 +8,7 @@ import { montar as montarGuias, paginasExistentes, semQuebraSolto } from '../mon
 import { conferir as conferirSeo } from './seo.mjs';
 import { testes } from './testes_tela.mjs';
 import { conferir as conferirCsp } from '../montar/csp.mjs';
-import { textosDoArquivo } from './maria_conhecimento.mjs';
+import { N8N_DA_MARIA, textosDoArquivo } from './maria_conhecimento.mjs';
 import { conferir as conferirCasa } from '../montar/casa_montar.mjs';
 import { conferir as conferirResidencias, RESIDENCIAS, AVISO } from '../montar/residencias_montar.mjs';
 // O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222): o
@@ -17,6 +17,7 @@ const N8N = 'https://maria-n8nwithpostgres-41028a-187-127-49-110.sslip.io';
 const FORMULARIO = N8N + '/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92', ORIGEM = 'avx-site-2026';
 let erros = 0, avisos = 0;
 const erro = m => { erros++; console.log('::error::' + m); };
+if (N8N_DA_MARIA !== N8N) erro('scripts/conferir/maria_conhecimento.mjs: o N8N_DA_MARIA não é o n8n da Maria que o site usa; a prova do GitHub iria a outro lugar (DEC-280)');
 const aviso = m => { avisos++; console.log('::warning::' + m); };
 const andar = (d, pular) => fs.readdirSync(d).flatMap(f => { const p = path.join(d, f); if (pular(f)) return []; return fs.statSync(p).isDirectory() ? andar(p, pular) : [p]; });
 const todos = andar('.', f => f.startsWith('.') || f === 'node_modules' || f === 'scripts');

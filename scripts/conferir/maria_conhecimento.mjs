@@ -8,7 +8,7 @@
 //   a data de revisão em até 6 meses, o modelo de alto risco só com "travado" no título do PR e as perguntas.
 // - node scripts/conferir/maria_conhecimento.mjs --publicar: manda o arquivo, os textos aprovados e os fatos à Maria (a Action
 //   "Publicar na Maria"). Sem segredo nenhum (DEC-280): quem prova que é este repositório, na main, é o token que o GitHub dá
-//   à rodada (OIDC), e o endereço é o do ENDERECO do assets/chat/chat.js. A AVX não tem tabela de preços: os preços vão vazios.
+//   à rodada (OIDC), e o endereço é o N8N_DA_MARIA, abaixo. A AVX não tem tabela de preços: os preços vão vazios.
 //   Tenta até 3 vezes, cada uma com um token novo; se a Maria não disser que publicou, sai com erro (a Action fica vermelha).
 //   Nunca escreve o token na tela. Os casos: scripts/conferir/maria_publicar_casos.mjs.
 // - node scripts/conferir/maria_conhecimento.mjs --endereco: escreve o endereço do n8n da Maria, para o teste da conexão.
@@ -19,7 +19,7 @@
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-export const ARQUIVO = 'maria/conhecimento.md', PERGUNTAS = 'maria/perguntas.json', CHAT = 'assets/chat/chat.js';
+export const ARQUIVO = 'maria/conhecimento.md', PERGUNTAS = 'maria/perguntas.json';
 const SECOES = ['A marca', 'O jeito', 'Os preços', 'As respostas', 'O que ela nunca diz', 'Os modelos de mensagem', 'Os fatos'];
 // Os fatos e os textos aprovados que a Maria espera da AVX (DEC-280): faltou um, a conferência recusa.
 export const FATOS = ['site', 'quem_e', 'o_que_e', 'preco', 'endereco', 'onde_atende', 'instalacao', 'garantia', 'sem_internet', 'interruptor', 'valorizacao', 'certificacoes', 'cidades_da_prospeccao'];
@@ -193,9 +193,9 @@ export function conferir({ hoje = new Date(), ev = evento() } = {}) {
 // O que vai no POST, menos o commit.
 export const pacote = () => ({ versao_modelo: 1, arquivo: corpoParaMaria(fs.readFileSync(ARQUIVO, 'utf8')), precos: {}, textos: textosDoArquivo(), fatos: fatosDoArquivo() });
 
-// O n8n da Maria: o mesmo da conversa do site, lido do ENDERECO do chat.js (público, DEC-252), e de nenhum outro lugar.
-export const enderecoDaMaria = () => { const m = fs.readFileSync(CHAT, 'utf8').match(/^\s*const ENDERECO = '(https:\/\/[^'/]+)\//m);
-  if (!m) throw new Error(`não achei o ENDERECO da Maria no ${CHAT}`); return m[1]; };
+// O n8n da Maria, para onde vai a prova do GitHub. Fixo aqui, e não lido do site: o chat.js pode ficar sem endereço (é como a
+// conversa sai do ar) e a publicação continua. O verificar_site.mjs confere que é o mesmo do formulário e da conversa.
+export const N8N_DA_MARIA = 'https://maria-n8nwithpostgres-41028a-187-127-49-110.sslip.io';
 
 // A prova do GitHub (OIDC): um token curto que diz o repositório, o ramo e o workflow desta rodada. Só existe na Action, com "id-token: write".
 async function prova() {
@@ -207,7 +207,7 @@ async function prova() {
   console.log('::add-mask::' + valor); return valor;
 }
 
-export async function publicar({ base = enderecoDaMaria(), espera = 10000 } = {}) {
+export async function publicar({ base = N8N_DA_MARIA, espera = 10000 } = {}) {
   const { erros } = conferir({ ev: null }); if (erros.length) { for (const e of erros) console.log('::error::' + e); return 1; }
   const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), corpo = JSON.stringify({ ...pacote(), commit });
   for (let t = 1; t <= 3; t++) {
@@ -234,7 +234,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     fs.writeFileSync(saida, JSON.stringify({ _sobre: 'FAQ da página inicial, gerado do maria/conhecimento.md (as respostas com site: sim ou só) por node scripts/conferir/maria_conhecimento.mjs --faq scripts/dados/faq.json. Não edite à mão: mude a resposta no conhecimento, no mesmo PR (DEC-203).', respostas: faq() }, null, 2) + '\n');
     console.log(`FAQ gravado em ${saida} (${faq().length} perguntas).`); process.exit(0);
   }
-  if (process.argv[2] === '--endereco') { console.log(enderecoDaMaria()); process.exit(0); }
+  if (process.argv[2] === '--endereco') { console.log(N8N_DA_MARIA); process.exit(0); }
   if (process.argv[2] === '--publicar') process.exit(await publicar());
   const { erros, avisos } = conferir();
   for (const a of avisos) console.log(`::warning title=Conhecimento da Maria::${a}`);
