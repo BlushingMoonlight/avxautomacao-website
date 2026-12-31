@@ -55,7 +55,7 @@ Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cli
 | Pasta | O que tem |
 |---|---|
 | `scripts/montar/` | o que grava ou publica: os guias, as perguntas, as imagens da casa no Início, as residências, a API, a regra de segurança (`csp.mjs`), os PDFs (`material_pdf.mjs`) e o aviso ao Bing (`indexnow.mjs`) |
-| `scripts/conferir/` | o que roda sem navegador: `verificar_site.mjs` (a conferência geral, que chama outras), `verificar_design.mjs`, `seo.mjs`, `maria_conhecimento.mjs` (confere, publica na Maria e gera o FAQ), o teste da conexão com o n8n antes de publicar na Maria (`conexao_n8n.mjs`), as frases do assistente (`mordomo_frases.mjs`) e os casos do IndexNow e da conexão (`conexao_n8n_casos.mjs`). Mais o `testes_tela.mjs`, que roda os testes, e o `seo_velocidade.mjs`, que mede no Chrome |
+| `scripts/conferir/` | o que roda sem navegador: `verificar_site.mjs` (a conferência geral, que chama outras), `verificar_design.mjs`, `seo.mjs`, `maria_conhecimento.mjs` (confere, publica na Maria e gera o FAQ), o teste da conexão com o n8n antes de publicar na Maria (`conexao_n8n.mjs`), as frases do assistente (`mordomo_frases.mjs`) e os casos do IndexNow, da conexão (`conexao_n8n_casos.mjs`) e do envio à Maria (`maria_publicar_casos.mjs`). Mais o `testes_tela.mjs`, que roda os testes, e o `seo_velocidade.mjs`, que mede no Chrome |
 | `scripts/testes/` | os testes de tela, com o servidor da Maria simulado e dados inventados. **Todo `.mjs` desta pasta é um teste** |
 | `scripts/testes/apoio/` | o que os testes têm em comum (o site servido na própria máquina); não é teste |
 | `scripts/fotos/` | os geradores de imagem: os aparelhos em 3D, a casa, o logo quadrado e as residências (`residencias/`, com as licenças; o alto de cada script diz como usar, e o último passo é o `levar.py`) |
@@ -90,7 +90,7 @@ node scripts/conferir/testes_tela.mjs inicio_  # só os que começam com esse no
 | Telas do 3D | o PR mexe no 3D ou no simulador | os aparelhos em 3D do simulador |
 | SEO e velocidade | o PR mexe em página, estilo ou imagem | o que o Google lê, a velocidade e as fotos, antes e depois |
 | Material de vendas | muda o material ou os `assets/`; e todo Merge | gera os PDFs; no Merge, **publica o site inteiro** |
-| Publicar na Maria | Merge que mexe em `maria/`, ou "Run workflow" na `main` | manda o conhecimento à Maria |
+| Publicar na Maria | Merge que mexe em `maria/`, ou "Run workflow" na `main` | manda o conhecimento, os fatos e as aberturas à Maria, com a prova do GitHub, sem segredo |
 | IndexNow | depois de cada publicação | conta ao Bing quais páginas mudaram |
 
 ## Como publicar

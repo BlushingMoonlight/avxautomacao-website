@@ -40,10 +40,9 @@ await caso('o que o job grava: sim e nao; só o último job fica vermelho, e o l
   const um = await rodar(`http://127.0.0.1:${p}`, 'vigiar_3'), quatro = await rodar(`http://127.0.0.1:${p}`, 'vigiar_4');
   assert.deepEqual([um.codigo, um.gravou, quatro.codigo, quatro.gravou], [0, 'conectou=nao\n', 1, 'conectou=nao\n']);
   assert.match(quatro.out, /^::error title=Sem conexão/); for (const x of [um, quatro]) assert.ok(!x.out.includes('127.0.0.1:' + p));
-  // Sem o segredo, ou com ele torto: passa ao trabalho, que fica vermelho pelo motivo certo, e não como falha de conexão.
-  for (const url of ['', 'torto']) { const r = await rodar(url, 'vigiar_4'); assert.deepEqual([r.codigo, r.gravou], [0, 'conectou=sim\n']); assert.ok(!r.out.includes('torto')); }
-  // Desligada (sem endereço), nem aviso.
-  assert.equal((await rodar('', 'vigiar')).out, '');
+  // Sem o endereço, ou com ele torto: passa ao trabalho, que fica vermelho pelo motivo certo, e não como falha de conexão.
+  for (const url of ['', 'torto', 'torto:443', 'ftp://torto', 'https://']) { const r = await rodar(url, 'vigiar_4');
+    assert.deepEqual([r.codigo, r.gravou], [0, 'conectou=sim\n'], url); assert.match(r.out, /^::warning title=Conexão::[^\n]+\n$/); assert.ok(!r.out.includes('torto')); }
 });
 
 await caso('maria.yml: só na main, 4 máquinas, uma depois da outra, e nada antes do teste', () => {

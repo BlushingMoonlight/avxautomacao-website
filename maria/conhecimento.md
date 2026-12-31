@@ -405,4 +405,65 @@ resposta R-010.
 
 ## Os modelos de mensagem
 
-Nenhum modelo de mensagem.
+Os textos aprovados da AVX, palavra por palavra, vão à Maria em campo próprio.
+
+### arquitetura-a
+- risco: médio
+- momentos: arquitetura_a (T-001)
+- só nos textos: sim
+- texto: Oi, tudo bem? Aqui é a Maria, da AVX, de automação residencial / Achei o escritório de vocês no Google, pelos projetos residenciais / Como vocês resolvem a automação nos projetos, pra ela não desenhar por cima do que vocês desenharam?
+- aprovado: sim (17/12/2026)
+
+### arquitetura-b
+- risco: médio
+- momentos: arquitetura_b (T-002)
+- só nos textos: sim
+- texto: Oi, tudo bem? Aqui é a Maria, da AVX, de automação residencial / Achei o escritório de vocês no Google, pelos projetos residenciais / Quando alguma coisa da automação para numa casa que vocês entregaram, quem o cliente costuma procurar?
+- aprovado: sim (17/12/2026)
+
+### interiores-a
+- risco: médio
+- momentos: interiores_a (T-003)
+- só nos textos: sim
+- texto: Oi, tudo bem? Aqui é a Maria, da AVX, de automação residencial / Achei o escritório de vocês no Google, pelos projetos de interiores residenciais / Como vocês fazem quando o cliente quer automação e o ambiente não pode ficar cheio de teclas na parede?
+- aprovado: sim (17/12/2026)
+
+### interiores-b
+- risco: médio
+- momentos: interiores_b (T-004)
+- só nos textos: sim
+- texto: Oi, tudo bem? Aqui é a Maria, da AVX, de automação residencial / Achei o escritório de vocês no Google, pelos projetos de interiores residenciais / Quando alguma coisa da automação para num ambiente que vocês entregaram, quem o cliente costuma procurar?
+- aprovado: sim (17/12/2026)
+
+### construtoras-a
+- risco: médio
+- momentos: construtoras_a (T-005)
+- só nos textos: sim
+- texto: Oi, tudo bem? Aqui é a Maria, da AVX, de automação residencial / Achei a construtora de vocês no Google, pelos empreendimentos de alto padrão / Como a automação entra hoje nos empreendimentos de vocês, já no projeto ou depois, com cada morador?
+- aprovado: sim (17/12/2026)
+
+### construtoras-b
+- risco: médio
+- momentos: construtoras_b (T-006)
+- só nos textos: sim
+- texto: Oi, tudo bem? Aqui é a Maria, da AVX, de automação residencial / Achei a construtora de vocês no Google, pelos empreendimentos de alto padrão / Em que fase da obra vocês costumam definir o que deixar previsto pra iluminação e cortinas?
+- aprovado: sim (17/12/2026)
+
+## Os fatos
+
+Cada fato numa linha, com a redação da AVX. Os 13 são obrigatórios: a conferência recusa se faltar um (DEC-280). Vão à
+Maria no campo `fatos`; nem eles nem os textos acima entram nas perguntas do site ou no `/api/v1/avx.json`.
+
+- site: O site da AVX, avxautomacao.com.br
+- quem_e: Aqui é a Maria, da AVX. A gente faz automação residencial, com iluminação, cortinas, climatização, multimídia e segurança num só sistema
+- o_que_e: É sobre a AVX, que faz automação residencial, com iluminação, cortinas, climatização, multimídia e segurança num só sistema
+- preco: Cada projeto é desenhado para a casa, e o valor vem na proposta, que a equipe da AVX trata na reunião
+- endereco: avxautomacao.com.br
+- onde_atende: Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil
+- instalacao: instalação sem obras, em média 7 dias úteis
+- garantia: 5 anos de garantia com check-ups anuais inclusos
+- sem_internet: processamento 100% local — a casa funciona com ou sem internet
+- interruptor: O interruptor da parede funciona sempre, mesmo sem internet e sem a Central
+- valorizacao: valorização estimada de até 11,3%, média apurada em imóveis automatizados pela AVX e decorados para venda no litoral de Santa Catarina. É uma estimativa, não uma garantia
+- certificacoes: ISO 9001 e ISO 27001
+- cidades_da_prospeccao: Balneário Camboriú, Itapema, Itajaí, Florianópolis e Joinville

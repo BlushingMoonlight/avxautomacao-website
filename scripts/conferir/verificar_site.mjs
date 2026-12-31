@@ -8,6 +8,7 @@ import { montar as montarGuias, paginasExistentes, semQuebraSolto } from '../mon
 import { conferir as conferirSeo } from './seo.mjs';
 import { testes } from './testes_tela.mjs';
 import { conferir as conferirCsp } from '../montar/csp.mjs';
+import { N8N_DA_MARIA, textosDoArquivo } from './maria_conhecimento.mjs';
 import { conferir as conferirCasa } from '../montar/casa_montar.mjs';
 import { conferir as conferirResidencias, RESIDENCIAS, AVISO } from '../montar/residencias_montar.mjs';
 // O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222): o
@@ -16,6 +17,7 @@ const N8N = 'https://maria-n8nwithpostgres-41028a-187-127-49-110.sslip.io';
 const FORMULARIO = N8N + '/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92', ORIGEM = 'avx-site-2026';
 let erros = 0, avisos = 0;
 const erro = m => { erros++; console.log('::error::' + m); };
+if (N8N_DA_MARIA !== N8N) erro('scripts/conferir/maria_conhecimento.mjs: o N8N_DA_MARIA não é o n8n da Maria que o site usa; a prova do GitHub iria a outro lugar (DEC-280)');
 const aviso = m => { avisos++; console.log('::warning::' + m); };
 const andar = (d, pular) => fs.readdirSync(d).flatMap(f => { const p = path.join(d, f); if (pular(f)) return []; return fs.statSync(p).isDirectory() ? andar(p, pular) : [p]; });
 const todos = andar('.', f => f.startsWith('.') || f === 'node_modules' || f === 'scripts');
@@ -343,6 +345,12 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (/\bJean\b/.test(s)) erro(`${f}: cita o Jean; para fora, "a equipe da AVX" (DEC-226)`);
     const priv = s.match(/[a-z]+-sistema\b/);
     if (priv) erro(`${f}: cita um repositório de sistema ("${priv[0]}"); este repositório é público`);
+  }
+  // As aberturas da prospecção vão só à Maria (DEC-280): nem a frase de cada uma aparece em página, script, dado ou API do site
+  const frases = textosDoArquivo().flatMap(x => x.texto.split(' / ').filter(p => /\?$|^Achei/.test(p) && p !== 'Oi, tudo bem?'));
+  for (const f of [...todos.filter(f => /\.(html|js|json|txt|xml)$/.test(f) && !/[\\/]vendor[\\/]/.test(f)), 'scripts/dados/faq.json']) {
+    const s = fs.readFileSync(f, 'utf8').replace(/\s+/g, ' ');
+    for (const p of frases) if (s.includes(p)) erro(`${f}: traz uma abertura da prospecção ("${p.slice(0, 50)}…"), que vai só à Maria (DEC-280)`);
   }
   if (fs.existsSync('scripts/dados/faq.json') && /\bJean\b/.test(fs.readFileSync('scripts/dados/faq.json', 'utf8'))) erro('scripts/dados/faq.json: cita o Jean; para fora, "a equipe da AVX" (DEC-226)');
   for (const f of todos) if (/^material[\/\\].*\.pdf$/.test(f)) erro(`${f}: o PDF do material não entra no repositório; a Action "Material de vendas" gera no Merge`);
