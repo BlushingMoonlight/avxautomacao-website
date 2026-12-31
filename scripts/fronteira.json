@@ -1,16 +1,37 @@
 {
-  "_leia": "A fronteira da AVX (ADR 0026, DEC-256): os contratos dela e o que não pode entrar aqui. Quem lê é o scripts/fronteira.mjs.",
-  "contratos": ["docs/api/avx.v1.json"],
+  "_leia": "A fronteira da AVX (ADR 0026, DEC-256 e DEC-281), lida pelo scripts/fronteira.mjs. contratos: as APIs de que ela é dona (nenhuma). sairam: o contrato que saiu, com o motivo. usa: as portas da Maria que o site e a Action chamam, com a prova de quem envia e as listas que cabem no contrato de lá. regras: o que é de outro negócio e não mora aqui, com as classes que cada uma cobre. permitidas: a exceção, com o motivo.",
+  "contratos": [],
+  "sairam": { "docs/api/avx.v1.json": "DEC-281: ninguém lia o arquivo público, e a Maria recebe tudo pela publicação." },
   "provas": [],
   "escopos": {
-    "publicado": { "tipo": "texto", "caminhos": ["index.html", "catalogo.html", "privacidade.html", "termos.html", "llms.txt", "assets/", "guias/", "material/", "api/", "maria/conhecimento.md"], "extensoes": [".html", ".js", ".css", ".json", ".md", ".txt"], "menos": ["assets/3d/vendor/"] },
+    "publicado": { "tipo": "texto", "caminhos": ["index.html", "catalogo.html", "privacidade.html", "termos.html", "llms.txt", "assets/", "guias/", "material/", "residencias/", "maria/"], "extensoes": [".html", ".js", ".css", ".json", ".md", ".txt"], "menos": ["assets/3d/vendor/"] },
+    "scripts": { "tipo": "texto", "caminhos": ["scripts/", ".github/"], "extensoes": [".mjs", ".js", ".json", ".yml"], "menos": ["scripts/fronteira"] },
     "conhecimento": { "tipo": "texto", "caminhos": ["maria/conhecimento.md"] }
   },
+  "usa": [
+    { "projeto": "BlushingMoonlight/marialuisa-sistema", "contrato": "docs/api/maria.v1.json", "portas": [
+      { "porta": "POST /site/ficha", "prova": "x-avx-origem", "quem_envia": [{ "arquivo": "assets/inicio/inicio.js" }],
+        "listas": [{ "nome": "os campos do formulário", "cabe_em": "/components/schemas/FichaDaAvx/properties", "tem_de_ter": "/components/schemas/FichaDaAvx/required",
+          "onde": [{ "arquivo": "index.html", "procura": "<(?:input|textarea|select)(?![^>]*form=\"fora\")[^>]*\\sname=\"(\\w+)\"" }, { "arquivo": "assets/inicio/inicio.js", "procura": "\\bdados\\.(\\w+)=" }] }] },
+      { "porta": "POST /site/chat", "prova": "x-avx-origem", "quem_envia": [{ "arquivo": "assets/chat/chat.js" }, { "arquivo": "assets/app/mordomo.js" }],
+        "listas": [
+          { "nome": "os campos da conversa", "cabe_em": "/components/schemas/PedidoDoChat/properties", "tem_de_ter": "/components/schemas/PedidoDoChat/required",
+            "onde": [{ "arquivo": "assets/chat/chat.js", "procura": "(?<=const corpo = (?:\\{ |\\{[^}]*, )|\\bcorpo\\.)(\\w+)" }, { "arquivo": "assets/app/mordomo.js", "procura": "(?<=const corpo = (?:\\{ |\\{[^}]*, )|\\bcorpo\\.)(\\w+)" }] },
+          { "nome": "os modos da conversa", "cabe_em": "/components/schemas/PedidoDoChat/properties/modo/enum",
+            "onde": [{ "arquivo": "assets/chat/chat.js", "procura": "\\bmodo: '(\\w+)'" }, { "arquivo": "assets/app/mordomo.js", "procura": "\\bmodo: '(\\w+)'" }] }] },
+      { "porta": "POST /webhook/api/v1/conhecimento", "prova": "authorization", "quem_envia": [{ "arquivo": "scripts/conferir/maria_conhecimento.mjs" }],
+        "listas": [
+          { "nome": "os fatos", "tem_de_ter": "/components/schemas/Conhecimento/properties/fatos/x-fatos/avx", "onde": [{ "arquivo": "scripts/conferir/maria_conhecimento.mjs", "lista": "export const FATOS = \\[([^\\]]*)\\]" }] },
+          { "nome": "as aberturas", "tem_de_ter": "/components/schemas/Conhecimento/properties/textos/x-momentos/avx", "onde": [{ "arquivo": "scripts/conferir/maria_conhecimento.mjs", "lista": "export const MOMENTOS = \\[([^\\]]*)\\]" }] }] }
+    ] }
+  ],
   "regras": [
-    { "id": "outro-negocio", "escopos": ["publicado"], "procura": "rx[\\s-]?sync", "porque": "A AVX não fala de outro negócio.", "conserto": "Tire o nome; o que é do outro fica com ele." },
-    { "id": "conduta-da-maria", "escopos": ["conhecimento"], "procura": "a maria (oferece|pergunta|pede|passa|agradece|avisa|responde|manda|marca|diz)\\b|dois horários|uma por mensagem|no máximo \\d+ perguntas|(primeira|segunda) resposta", "porque": "O conhecimento é fato, não roteiro: a conduta na conversa é do manual da Maria.", "conserto": "Escreva o fato da AVX e deixe o jeito de conversar para o manual dela (DEC-256)." }
+    { "id": "outro-negocio", "classes": ["preco", "link", "regra"], "escopos": ["publicado"], "procura": "rx[\\s-]?sync|r\\$ ?\\d|dias gr[aá]tis|reservio", "porque": "A AVX não fala de outro negócio nem escreve valor.", "conserto": "Tire; o que é do outro fica com ele." },
+    { "id": "banco-do-outro", "classes": ["etapa", "tabela", "funcao"], "escopos": ["publicado", "scripts"], "procura": "\\bml\\.[a-z]+_[a-z_]+|\\brx_[a-z_]{2,}|'(?:a_contatar|contatado|sem_interesse)'", "porque": "A tabela, a função e a etapa são do banco de outro projeto.", "conserto": "O site só fala com a Maria pela porta dela." },
+    { "id": "conduta-da-maria", "classes": ["regra"], "escopos": ["conhecimento"], "procura": "a maria (oferece|pergunta|pede|passa|agradece|avisa|responde|manda|marca|diz)\\b|dois horários|uma por mensagem|no máximo \\d+ perguntas|(primeira|segunda) resposta", "porque": "O conhecimento é fato, não roteiro: a conduta na conversa é do manual da Maria.", "conserto": "Escreva o fato da AVX e deixe o jeito de conversar para o manual dela (DEC-256)." }
   ],
   "permitidas": [
-    { "regra": "outro-negocio", "onde": "^privacidade\\.html$", "porque": "A Política conta por onde os contatos antigos passaram (LGPD): é transparência, não mistura." }
+    { "regra": "outro-negocio", "onde": "^privacidade\\.html$", "motivo": "A Política conta por onde os contatos antigos passaram (LGPD): é transparência, não mistura." },
+    { "regra": "outro-negocio", "onde": "^maria/perguntas\\.json$", "motivo": "As iscas: a pergunta de outra marca, para provar que a Maria não responde pela AVX o que não é dela." }
   ]
 }

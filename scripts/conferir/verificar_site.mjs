@@ -285,7 +285,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
 // (app.html) também não. A DEC-239 traz o app AVX e o mordomo de volta só como a demonstração da seção "A casa viva"
 // do Início (desde a DEC-265, a casa inteira, entre os marcadores "demonstracao:", com o código em assets/app/): fora dela, nenhuma página,
 // guia, material ou o FAQ cita esses nomes. Dentro dela e no código do app, nada de mensalidade nem da plataforma por
-// trás do app. Ficam de fora só os documentos que não viram página (docs/, DECISOES.md e os LEIA-ME).
+// trás do app. Ficam de fora só os documentos que não viram página (docs/, DECISOES.md e os LEIA-ME) e o scripts/fronteira.json, que cita o caminho do arquivo do app.
 {
   if (fs.existsSync('app.html')) erro('app.html: a demonstração antiga do app saiu com o produto (DEC-221); o app fica só na seção "A casa viva" do Início (DEC-239)');
   const SAIU = /App AVX|mordomo|mensalidade opcional|painel t[ée]cnico/i;
@@ -293,7 +293,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   const PLATAFORMA = /Home[\s-]?Assistant|Nabu Casa|home-assistant\.io/i;
   const DEMO = /<!-- demonstracao: começo -->[\s\S]*?<!-- demonstracao: fim -->/;   // a casa inteira, com o aplicativo (DEC-265)
   const onde = andar('.', f => f === '.git' || f === 'node_modules' || f === 'prototipo' || f === 'docs')
-    .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY|DECISOES)\.md$/.test(f) && !f.endsWith('LEIA-ME.md') && f !== path.join('scripts', 'dados', 'seo_referencia.json'));
+    .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY|DECISOES)\.md$/.test(f) && !f.endsWith('LEIA-ME.md') && ![path.join('scripts', 'dados', 'seo_referencia.json'), path.join('scripts', 'fronteira.json')].includes(f));
   for (const f of onde) {
     let s = fs.readFileSync(f, 'utf8');
     const demo = f === 'index.html' ? s.match(DEMO) : null;
@@ -346,7 +346,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     const priv = s.match(/[a-z]+-sistema\b/);
     if (priv) erro(`${f}: cita um repositório de sistema ("${priv[0]}"); este repositório é público`);
   }
-  // As aberturas da prospecção vão só à Maria (DEC-280): nem a frase de cada uma aparece em página, script, dado ou API do site
+  // As aberturas da prospecção vão só à Maria (DEC-280): nem a frase de cada uma aparece em página, script ou dado do site
   const frases = textosDoArquivo().flatMap(x => x.texto.split(' / ').filter(p => /\?$|^Achei/.test(p) && p !== 'Oi, tudo bem?'));
   for (const f of [...todos.filter(f => /\.(html|js|json|txt|xml)$/.test(f) && !/[\\/]vendor[\\/]/.test(f)), 'scripts/dados/faq.json']) {
     const s = fs.readFileSync(f, 'utf8').replace(/\s+/g, ' ');
