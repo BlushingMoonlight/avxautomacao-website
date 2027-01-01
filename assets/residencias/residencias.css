@@ -12,9 +12,13 @@
 .res-luz { mix-blend-mode: screen; transition: opacity var(--tempo-luz) var(--easing); }
 .res-luz--geral { opacity: var(--luz, 1); }
 .res-luz--cena { opacity: var(--cena, 1); }
-/* A foto fica no brilho original: só o canto atrás do texto escurece, o bastante para 4,5:1 sobre qualquer luz */
 .res-canto { position: relative; display: block; width: fit-content; max-width: 100%; }
-.res-canto::before { content: ""; position: absolute; inset: -4rem -4.5rem -10rem -10rem; z-index: -1; background: var(--veu-medio); filter: blur(2.25rem); }
+/* A foto fica no brilho original: só o canto atrás do texto escurece, o bastante para 4,5:1 sobre qualquer luz.
+   A beirada some em degradê (máscara), e não com filter: blur, que no motor do Safari deixa um retângulo preto no alto da foto */
+.res-canto::before { content: ""; position: absolute; inset: -8.5rem -9rem -10rem -10rem; z-index: -1; background: var(--veu-medio);
+  --some: black calc(100% - 9rem), var(--veu-forte) calc(100% - 7rem), var(--veu-medio) calc(100% - 5.4rem), var(--veu-leve) calc(100% - 4rem), transparent;
+  -webkit-mask-image: linear-gradient(90deg, var(--some)), linear-gradient(0deg, var(--some)); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, var(--some)), linear-gradient(0deg, var(--some)); mask-composite: intersect; }
 .res-alto__texto { padding-block: var(--espaco-8) var(--espaco-6); }
 .res-lugar { font-size: var(--letra-fala); }
 .res .res-lugar { margin-top: var(--espaco-3); }

@@ -13,7 +13,7 @@
 //     quem atende ("mordomo"); a recusa (422) e a fala com o nome da assistente comercial caem no intérprete local;
 //   - um estado só por cômodo (DEC-269): a parada, a Casa inteira, a fachada e o assistente mostram e mudam o mesmo, nos dois sentidos,
 //     e depois do pedido a pessoa vê o cômodo que mudou; a porta, a tela e a internet ficam na página, e o resto vai ao 98;
-//   - com a letra a 150%, o foco fica na conversa quando o pedido leva a outra parada, e a dúvida cabe na folha (DEC-272);
+//   - com a letra a 150%, o foco fica na conversa quando o pedido leva a outra parada, e a dúvida cabe na folha (DEC-272), com a linha do Mordomo inteira;
 //   - "Fechando…" enquanto a cortina espera os quadros, que baixam ao chegar na parada. As frases são o scripts/conferir/mordomo_frases.mjs.
 // A casa, as paradas e a rolagem são o scripts/testes/inicio_paradas_e_aplicativo.mjs.
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
@@ -330,6 +330,7 @@ for (const [l, a] of [[344, 620], [384, 740]]) for (const letra of ['16px', '24p
     const f = await t.page.evaluate(() => document.activeElement.matches('.conversa') ? 'conversa' : document.activeElement.className || document.activeElement.tagName); if (f !== 'conversa') falha(`${rot}: depois de "${frase}", o foco está em ${f}`);
   }
   await t.falar('apaga a luz, não'); await t.page.waitForTimeout(300); const c = await t.page.evaluate(() => { const l = document.querySelector('.conversa'), u = l.lastElementChild; return { fala: u.offsetHeight, folha: l.clientHeight }; }); if (l === 384 && c.fala > c.folha) falha(`${rot}: a dúvida não cabe sem rolar (${JSON.stringify(c)})`); 
+  const ia = await t.page.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('.app__ia')); return Math.round(innerWidth - r.getBoundingClientRect().right); }); if (ia < 20) falha(`${rot}: a linha embaixo do nome do Mordomo fica a ${ia} px da borda da tela`);
   if (SAIDA && letra === '24px') await t.page.screenshot({ path: path.join(SAIDA, `duvida-150-${l}.png`) });
   if (t.erros.length) falha(`${rot}: ${t.erros.join(' | ')}`); if (falhas === antes) ok(`${rot}: na conversa, em qualquer caminho`); await t.ctx.close();
 }
