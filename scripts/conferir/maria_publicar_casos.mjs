@@ -47,7 +47,7 @@ await caso('sem a prova do GitHub, nada é enviado e fica vermelho', async () =>
 await caso('a Action: a permissão da prova, nenhum segredo e o endereço fixo do script', () => {
   const y = fs.readFileSync('.github/workflows/maria.yml', 'utf8');
   assert.match(y, /^permissions:\n  contents: read\n  id-token: write/m); assert.doesNotMatch(y, /secrets\.|pull_request/); assert.match(y, /maria_conhecimento\.mjs --endereco/);
-  assert.match(N8N_DA_MARIA, /^https:\/\/[a-z0-9.-]+$/); assert.equal(pacote().fatos.certificacoes, 'ISO 9001 e ISO 27001');
+  assert.match(N8N_DA_MARIA, /^https:\/\/[a-z0-9.-]+$/); assert.equal(pacote().fatos.certificacoes, 'nenhuma');
 });
 s.closeAllConnections(); s.close();
 console.log(`O envio à Maria: ${n} casos certos.`);

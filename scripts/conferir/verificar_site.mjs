@@ -91,13 +91,10 @@ for (const f of htmls) {
   { const fotos = (s.match(/<figure class="(?:site-imagem|foto)\b/g) || []).length, legendas = (s.match(/>Imagem ilustrativa</g) || []).length; if (legendas < fotos) erro(`${f}: ${fotos} fotos do banco de imagens e só ${legendas} legendas "Imagem ilustrativa"`); }
   // Portfólio sem nome de construtora (decisão do Jean)
   if (/Construtora/.test(texto)) erro(`${f}: cita construtora (o portfólio não leva o nome das construtoras)`);
-  // "Certificações" leva à lista, não a "#"
-  if (/>Certificações</.test(s) && (/href="#">Certificações</.test(s) || !/id="certificacoes"/.test(s))) erro(`${f}: o link "Certificações" leva à lista (#certificacoes)`);
-  // Certificações da AVX: só as que ela tem (decisão do Jean). LEED, PMI e LGPD ficam em "Normas e métodos que seguimos",
-  // nunca como certificação. Certificação nova entra aqui antes de entrar na página.
-  const CERTIFICACOES = ['ISO 9001', 'ISO 27001'];
-  const grupo = s.match(/<h2[^>]*>Certificações<\/h2>\s*<ul[^>]*>([\s\S]*?)<\/ul>/);
-  if (grupo) for (const m of grupo[1].matchAll(/<b>([^<]+)<\/b>/g)) if (!CERTIFICACOES.includes(m[1].trim())) erro(`${f}: "${m[1].trim()}" está em "Certificações", mas a AVX só tem ${CERTIFICACOES.join(' e ')}`);
+  // A AVX não tem certificação nenhuma, nem ISO (DEC-283): nenhuma página, guia ou material diz que tem. Citar a ISO como norma técnica (a 9223, a 11801) pode.
+  for (const re of [/\bISO(?:\/IEC)?\s*(?:9001|14001|27001|45001)\b/i, />\s*Certifica(?:ções|ção|dos?)(?: da AVX)?\s*</i, /\b(?:a )?AVX\b[^.<]{0,30}\b(?:é|tem|possui|foi)\b[^.<]{0,30}\bcertifica/i]) {
+    const m = s.replace(/&nbsp;/g, ' ').match(re); if (m) erro(`${f}: "${m[0].trim()}": a AVX não tem certificação (DEC-283)`);
+  }
   // Também as normas (NR-10, NR-12, NBR 5410) e o Padrão AVX, que são o que a AVX segue, nunca certificação dela.
   const NORMAS = '(LEED|PMI|LGPD|NR-10|NR-12|NBR 5410|Padrão AVX)';
   for (const m of texto.replace(/\s+/g, ' ').matchAll(new RegExp(`${NORMAS}[^.]{0,40}certifica|certifica\\w*[^.]{0,40}${NORMAS}`, 'gi'))) erro(`${f}: ${m[1] || m[2]} aparece como certificação da AVX ("${m[0]}"); é norma ou método que seguimos`);
@@ -410,7 +407,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     telephone: 'o WhatsApp e o telefone nunca vão ao site; o canal de entrada é o formulário',
     streetAddress: 'a sede é publicada só pela cidade (a Política); rua e número não estão publicados',
     postalCode: 'a sede é publicada só pela cidade (a Política); o CEP não está publicado',
-    hasCertification: 'certificação é só a ISO 9001 e a ISO 27001, com a prova na página; as normas e os métodos nunca viram certificação',
+    hasCertification: 'a AVX não tem certificação (DEC-283); as normas e os métodos nunca viram certificação',
     award: 'não há prêmio publicado; nada de inventar',
     priceRange: 'o preço é do projeto, na reunião com a equipe da AVX; o site não publica faixa de preço',
     aggregateRating: 'não há avaliação publicada; uma nota inventada é avaliação falsa',

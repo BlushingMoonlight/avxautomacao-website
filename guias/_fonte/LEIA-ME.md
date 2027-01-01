@@ -40,7 +40,7 @@ chamada-texto: (opcional) o texto da chamada
   do GEO, na pesquisa de design da AVX).
 - O padrão de marca do `CLAUDE.md` deste repositório vale inteiro: os claims só com a redação fechada ("instalação sem
   obras, em média 7 dias úteis"; "5 anos de garantia com check-ups anuais inclusos"; "processamento 100% local — a casa
-  funciona com ou sem internet"), a valorização só com o asterisco e a fonte, certificação só ISO 9001 e ISO 27001,
+  funciona com ou sem internet"), a valorização só com o asterisco e a fonte, nenhuma certificação da AVX (DEC-283),
   marca de terceiro só como compatibilidade (com a linha "As marcas citadas pertencem aos seus donos. Compatibilidade,
   sem vínculo oficial.") e nada de número, cliente, projeto ou certificação inventados. Nada de WhatsApp nem telefone.
 - No fim, a seção `## Fontes`, com o link de cada fonte usada no texto (cada item com `[Nome, ano](https://…)`), e a
