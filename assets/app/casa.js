@@ -509,7 +509,7 @@ function girar(id) {
   if (visor && motor) { const velho = visor; motor.then(m => { try { m.remover(velho); } catch (e) { /* já saiu */ } }); }
   visor = null; dono = lugar; if (!lugar || !vivo() || menos.matches) return;
   if (!motor) motor = import('../3d/motor.js').then(m => m.criarMotor({ reduzido: () => menos.matches }));
-  motor.then(async m => { await m.preparar(lugar.dataset.aparelho); if (dono === lugar) visor = m.visor(lugar, lugar.dataset.aparelho, { giroSozinho: true }); }).catch(e => console.warn('3D indisponível:', e.message));
+  motor.then(async m => { await m.preparar(lugar.dataset.aparelho); if (dono === lugar && !visor) visor = m.visor(lugar, lugar.dataset.aparelho, { giroSozinho: true }); }).catch(e => console.warn('3D indisponível:', e.message));
 }
 
 function modo() { const v = cabeNaTela(); if (v === vivo()) return; raiz.classList.toggle('vivo', v); naTela(); if (!v) { Object.keys(MOVEIS).forEach(soltarQuadros); escuro = false; for (const p of ORDEM.filter(x => x !== TODA && x !== 'cinema')) agir(p); if (!tocou.has('sala.tela')) real['sala.tela'] = 1; if (!tocou.has('central.internet')) real['central.internet'] = 1; atual = TODA; } pintarTudo(); desenhar(); encaixar(); escolher(); marcar(); }

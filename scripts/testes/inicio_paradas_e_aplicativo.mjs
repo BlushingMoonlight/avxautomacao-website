@@ -29,7 +29,7 @@ const PARADAS = ['exterior', 'entrada', 'living', 'cozinha', 'cinema', 'suite', 
 
 for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
   let nav; try { nav = await pw[motor].launch(); } catch { console.log(`(sem ${motor} nesta máquina; pulei)`); continue; }
-  const abrir = async (l, { menos = false, js = true, cookies = 'denied', antes = null, atraso = 0, some = false, alto = ALTURA[l], teclado = false } = {}) => {
+  const abrir = async (l, { menos = false, js = true, cookies = 'denied', antes = null, atraso = 0, some = false, motorLento = 0, alto = ALTURA[l], teclado = false } = {}) => {
     const ctx = await nav.newContext({ viewport: { width: l, height: alto }, reducedMotion: menos ? 'reduce' : 'no-preference', javaScriptEnabled: js, hasTouch: l < 1200 });
     if (js) await ctx.addInitScript(([c, a]) => {
       try { if (c && !localStorage.getItem('avxConsent')) localStorage.setItem('avxConsent', c); if (a) sessionStorage.setItem('avxProjectSummary', a); } catch (e) {}
@@ -47,6 +47,7 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
       const c = JSON.parse(q.postData() || '{}'); if (c.modo === 'estado') return r.fulfill({ status: 200, contentType: 'application/json', headers: cab, body: '{"codigo":"ligado","mordomo":true}' });
       envios.push({ c, cab: q.headers() }); return r.fulfill({ status: 200, contentType: 'application/json', headers: cab, body: '{"ok":true}' });
     });
+    if (motorLento) await ctx.route('**/assets/3d/motor.js', async r => { await new Promise(ok => setTimeout(ok, motorLento)); return r.continue().catch(() => {}); });
     if (atraso || some) await ctx.route(/casa\/movimento\//, async r => { if (some) return r.abort(); await new Promise(ok => setTimeout(ok, atraso)); return r.continue().catch(() => {}); });
     await p.goto(BASE + '/index.html'); await p.waitForLoadState('load');
     const ate = id => p.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : sobra / 2), behavior: 'instant' }); }, id);
@@ -56,6 +57,15 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
   };
   const foto = async (t, nome) => { if (saida) await t.p.screenshot({ path: path.join(saida, `${motor}-${nome}.jpg`), type: 'jpeg', quality: 78 }); };
   const v = (t, camada) => t.p.evaluate(c => +document.querySelector(`[data-camada="${c}"]`).style.getPropertyValue('--v'), camada);
+
+  // ---------- 0. O 3D na rede lenta: ir e voltar antes de ele chegar não deixa dois aparelhos no mesmo lugar ----------
+  {
+    const t = await abrir(1440, { motorLento: 5000 }), canvas = () => t.p.locator('.peca__giro canvas').count();
+    for (const id of ['entrada', 'living', 'entrada']) { await t.p.evaluate(i => window.avxCasa.ir(i), id); await t.p.waitForTimeout(1900); }
+    await t.p.waitForFunction(() => document.querySelector('[data-parada="entrada"] .peca__giro').classList.contains('avx3d--pronto'), null, { timeout: 60000 }).catch(() => falha(`${motor}, rede lenta: o aparelho não virou 3D`));
+    await t.p.waitForTimeout(500); if (await canvas() !== 1) falha(`${motor}, rede lenta: ${await canvas()} aparelhos em 3D no mesmo lugar`);
+    await t.fim(`${motor}, o 3D na rede lenta`);
+  }
 
   // ---------- 1. A noite inteira, em cada largura ----------
   for (const l of [390, 820, 1180, 1440]) {

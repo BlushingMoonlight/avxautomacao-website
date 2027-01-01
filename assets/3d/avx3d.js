@@ -26,7 +26,7 @@ async function abrir(mini) {
   mini.setAttribute('aria-busy', 'true');
   try {
     const m = await carregarMotor();
-    if (aberta !== mini) return;
+    if (aberta !== mini || mini._v) return; // o segundo toque enquanto carregava: um visor só
     mini._v = m.visor(mini, mini.dataset.avx3d, { giroSozinho: true, aoSair: () => fechar(mini) });
     mini.setAttribute('aria-pressed', 'true');
     mini.setAttribute('aria-label', `${mini.dataset.nome} em 3D. Arraste para os lados ou use as setas para girar; toque de novo para voltar à imagem.`);
