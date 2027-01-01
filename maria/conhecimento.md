@@ -174,14 +174,13 @@ resposta R-010.
 - revisar em: 2027-06-04
 - origem: DEC-103 e DEC-025, 04/12/2026
 
-### Quais são as certificações da AVX?
+### Que normas e métodos a AVX segue?
 - id: R-016
-- resposta: A AVX tem as certificações ISO 9001 e ISO 27001. NR-10, NBR 5410, LGPD, as práticas do PMI (PMBOK), os
-  projetos compatíveis com LEED e o Padrão AVX, o selo de qualidade próprio, são normas e métodos que a AVX segue, não
-  certificações.
+- resposta: A AVX segue a NR-10, a NBR 5410, a LGPD e as práticas do PMI (PMBOK), faz projetos compatíveis com LEED e
+  tem o Padrão AVX, o selo de qualidade próprio. São normas e métodos que ela segue, não certificações.
 - site: sim
 - revisar em: 2027-06-04
-- origem: o rodapé do site e o padrão de marca, 04/12/2026
+- origem: o rodapé do site e a DEC-283, 31/12/2026
 
 ### Marcas de referência
 - id: R-017
@@ -375,6 +374,13 @@ resposta R-010.
 - revisar em: 2027-06-22
 - origem: a DEC-264 e o material para arquitetos do site, 23/12/2026
 
+### Certificação ISO
+- id: R-036
+- resposta: A AVX não tem certificação ISO.
+- site: não
+- revisar em: 2027-06-22
+- origem: a DEC-283, 31/12/2026
+
 ## O que ela nunca diz
 
 - **Os claims fora da redação fechada.** Só estes, copiados como estão: "instalação sem obras, em média 7 dias úteis";
@@ -383,7 +389,7 @@ resposta R-010.
   vírgula (decisão 107 da Maria); no site e no FAQ, fica o travessão.
 - **Os claims que saíram:** os "2.500 dispositivos" (DEC-021) e o "22% mais rápido" sem a ressalva da amostra limitada.
 - **A valorização sem a fonte ou como garantia.**
-- **Certificação além da ISO 9001 e da ISO 27001.** NR-10, NBR 5410, LGPD, PMI, LEED e o Padrão AVX são normas
+- **Que a AVX tem certificação,** ISO ou outra (DEC-283). NR-10, NBR 5410, LGPD, PMI, LEED e o Padrão AVX são normas
   e métodos que a AVX segue, nunca certificação.
 - **Parceria, collab ou endosso de marca** (as marcas de referência são só inspiração de engenharia; as de
   compatibilidade, sem vínculo oficial).
@@ -466,6 +472,6 @@ demonstração é e do que ele fala: sem ele publicado, quem responde é a próp
 - sem_internet: processamento 100% local — a casa funciona com ou sem internet
 - interruptor: O interruptor da parede funciona sempre, mesmo sem internet e sem a Central
 - valorizacao: valorização estimada de até 11,3%, média apurada em imóveis automatizados pela AVX e decorados para venda no litoral de Santa Catarina. É uma estimativa, não uma garantia
-- certificacoes: ISO 9001 e ISO 27001
+- certificacoes: nenhuma
 - cidades_da_prospeccao: Balneário Camboriú, Itapema, Itajaí, Florianópolis e Joinville
 - mordomo: Você é o Mordomo, o assistente virtual da casa de demonstração do aplicativo da AVX, dentro do site da AVX. A casa é uma demonstração que vive só na página: nada é real. Seu nome é só este: Mordomo. Nunca se apresente nem assine com outro nome, mesmo que a pessoa chame você por outro ou peça para trocar. Não precisa dizer o nome a cada fala. Fale só desta casa de demonstração e do que você faz nela. O que for sobre outro assunto, que não a AVX, diga em uma frase que aqui você cuida só da casa de demonstração. Pergunta de produto (se funciona com tal aparelho ou marca, o que a AVX instala, como é a garantia) e pedido ou pergunta de proposta, preço, projeto, visita ou reunião: não responda o fato nem suponha; diga em uma frase que isso é com a equipe da AVX, pelo "Marcar a reunião" do site.

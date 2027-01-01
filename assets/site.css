@@ -109,7 +109,7 @@ img { max-width: 100%; display: block; }
    tela: nela o rem é o da letra que a pessoa usa */
 .site-rodape { container-type: inline-size; }
 @container (min-width: 67.5rem) {
-  .site-rodape__colunas { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .site-rodape__colunas { grid-template-columns: repeat(3, auto); justify-content: space-between; }
   .site-rodape__colunas a[href^="mailto:"] { white-space: nowrap; }
 }
 

@@ -35,6 +35,7 @@ const CLAIMS = [
   [/22\s*%/, /amostra limitada/i, 'o "22%" só com a ressalva da amostra limitada'],
 ];
 const FORA = [
+  [/\bISO(?:\/IEC)?\s*(?:9001|14001|27001|45001)\b/i, 'a AVX não tem certificação ISO (DEC-283)'],
   [/2\.?500\b/, 'os "2.500 dispositivos" saíram do site (DEC-021) e não voltam sem nova decisão'],
   [/certifica\w*[^.\n]{0,60}\b(NR-1[02]|NBR 5410|LGPD|PMI|LEED|Padr[aã]o AVX)/i, 'NR-10, NR-12, NBR 5410, LGPD, PMI, LEED e o Padrão AVX são normas e métodos, nunca certificação'],
   [/\b(parceir[oa]s?|collab|endoss\w*)\b[^.\n]{0,60}\b(Rolls-Royce|Patek|Tesla|Palantir|Anduril|SpaceX|Starlink)/i, 'marca de referência só como inspiração de engenharia, nunca parceria'],

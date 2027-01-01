@@ -31,7 +31,6 @@
     "dados": [],
     "titulos": [
      "h1: Este endereço não existe.",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -40,7 +39,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 67.3
+   "pesoKB": 67.1
   },
   "catalogo.html": {
    "seo": {
@@ -356,7 +355,6 @@
      "h3: AVX-Smoke",
      "h3: AVX-Suporte Retrátil",
      "h2: Resumo do projeto",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -411,7 +409,7 @@
      "assets/3d/imagens/avx-suporte-retratil.webp 72x72 alt=\"\""
     ]
    },
-   "pesoKB": 296.3
+   "pesoKB": 296
   },
   "guias/assistentes-de-voz-na-casa/index.html": {
    "seo": {
@@ -541,7 +539,6 @@
      "h3: O comando de voz funciona sem internet?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -550,7 +547,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.9
+   "pesoKB": 95.6
   },
   "guias/automacao-no-projeto-de-arquitetura/index.html": {
    "seo": {
@@ -680,7 +677,6 @@
      "h3: Como integrar automação e projeto luminotécnico?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -689,7 +685,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.9
+   "pesoKB": 95.6
   },
   "guias/automacao-sem-obra/index.html": {
    "seo": {
@@ -819,7 +815,6 @@
      "h3: Como saber se o aparelho sem fio é regular no Brasil?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -828,7 +823,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.5
+   "pesoKB": 95.2
   },
   "guias/cameras-seguranca-e-privacidade/index.html": {
    "seo": {
@@ -959,7 +954,6 @@
      "h3: Dá para ter segurança sem câmera dentro de casa?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -968,7 +962,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 94.1
+   "pesoKB": 93.8
   },
   "guias/casa-de-praia-e-segunda-residencia/index.html": {
    "seo": {
@@ -1099,7 +1093,6 @@
      "h3: A concessionária paga aparelho queimado por queda de energia?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -1108,7 +1101,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.5
+   "pesoKB": 95.2
   },
   "guias/casa-que-funciona-sem-internet/index.html": {
    "seo": {
@@ -1238,7 +1231,6 @@
      "h3: Matter funciona sem internet?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -1247,7 +1239,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.6
+   "pesoKB": 95.3
   },
   "guias/climatizacao-e-energia/index.html": {
    "seo": {
@@ -1378,7 +1370,6 @@
      "h3: Vale a pena aderir à Tarifa Branca?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -1387,7 +1378,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.4
+   "pesoKB": 95.2
   },
   "guias/como-escolher-empresa-de-automacao/index.html": {
    "seo": {
@@ -1518,7 +1509,6 @@
      "h3: Que documentos recebo no fim da instalação?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -1527,7 +1517,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 96.3
+   "pesoKB": 96
   },
   "guias/cortinas-e-persianas-motorizadas/index.html": {
    "seo": {
@@ -1658,7 +1648,6 @@
      "h3: Cortina automática funciona sem internet?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -1667,7 +1656,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.1
+   "pesoKB": 94.8
   },
   "guias/iluminacao-cenas-dimerizacao/index.html": {
    "seo": {
@@ -1798,7 +1787,6 @@
      "h3: Quanto a lâmpada LED economiza?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -1807,7 +1795,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 94.3
+   "pesoKB": 94.1
   },
   "guias/index.html": {
    "seo": {
@@ -1869,7 +1857,6 @@
      "h2: Para a sua casa",
      "h2: Para arquitetos",
      "h2: Tecnologia",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -1878,7 +1865,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 87.6
+   "pesoKB": 87.3
   },
   "guias/infraestrutura-eletrica-e-rede/index.html": {
    "seo": {
@@ -2011,7 +1998,6 @@
      "h3: Roteador em 2,4 GHz ou 5 GHz para casa inteligente?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -2020,7 +2006,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 98.9
+   "pesoKB": 98.6
   },
   "guias/matter-thread-zigbee-wifi/index.html": {
    "seo": {
@@ -2150,7 +2136,6 @@
      "h3: Como saber se um aparelho é homologado pela Anatel?",
      "h2: Fontes",
      "h2: Leia também",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -2159,7 +2144,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 96.2
+   "pesoKB": 95.9
   },
   "guias/o-que-e-automacao-residencial/index.html": {
    "seo": {
@@ -2289,7 +2274,6 @@
      "h3: Casa inteligente funciona sem internet?",
      "h3: Automação residencial vale a pena?",
      "h2: Fontes",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -2298,7 +2282,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 93.5
+   "pesoKB": 93.2
   },
   "index.html": {
    "seo": {
@@ -2492,10 +2476,10 @@
          },
          {
           "@type": "Question",
-          "name": "Quais são as certificações da AVX?",
+          "name": "Que normas e métodos a AVX segue?",
           "acceptedAnswer": {
            "@type": "Answer",
-           "text": "A AVX tem as certificações ISO 9001 e ISO 27001. NR-10, NBR 5410, LGPD, as práticas do PMI (PMBOK), os projetos compatíveis com LEED e o Padrão AVX, o selo de qualidade próprio, são normas e métodos que a AVX segue, não certificações."
+           "text": "A AVX segue a NR-10, a NBR 5410, a LGPD e as práticas do PMI (PMBOK), faz projetos compatíveis com LEED e tem o Padrão AVX, o selo de qualidade próprio. São normas e métodos que ela segue, não certificações."
           }
          },
          {
@@ -2566,7 +2550,6 @@
      "h3: Do começo ao fim",
      "h2: Perguntas frequentes.",
      "h2: Marque a reunião.",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -2637,7 +2620,7 @@
      "assets/casa/casa-viva-varanda-1280.webp 2400x1500 alt=\"\""
     ]
    },
-   "pesoKB": 1992.9
+   "pesoKB": 1992.6
   },
   "material/arquiteto/index.html": {
    "seo": {
@@ -2709,7 +2692,7 @@
      "../../assets/material/arquiteto-cozinha.jpg 1700x1133 alt=\"Cozinha com ilha clara, pendentes pretos e marcenaria em madeira\""
     ]
    },
-   "pesoKB": 1154.6
+   "pesoKB": 1154.5
   },
   "material/cliente/index.html": {
    "seo": {
@@ -2792,7 +2775,7 @@
      "../../assets/material/cliente-casa.jpg 1700x1275 alt=\"Casa contemporânea com piscina, deck e fechamento em madeira\""
     ]
    },
-   "pesoKB": 1543.9
+   "pesoKB": 1543.8
   },
   "material/ficha/index.html": {
    "seo": {
@@ -2851,7 +2834,7 @@
      "../../assets/3d/imagens/grande/avx-siren.webp 560x560 alt=\"AVX-Siren, em desenho 3D\""
     ]
    },
-   "pesoKB": 458.1
+   "pesoKB": 457.7
   },
   "privacidade.html": {
    "seo": {
@@ -2931,7 +2914,6 @@
      "h2: 10. Seus direitos",
      "h2: 11. Crianças e adolescentes",
      "h2: 12. Alterações desta política",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -2940,7 +2922,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 180.4
+   "pesoKB": 180.2
   },
   "residencias/albamar/index.html": {
    "seo": {
@@ -2967,7 +2949,6 @@
      "h3: A casa sozinha",
      "h2: A cozinha acende por partes.",
      "h2: E na sua casa?",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -2982,7 +2963,7 @@
      "/assets/residencias/the-one-palace-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 453.5
+   "pesoKB": 453.2
   },
   "residencias/seas-palace/index.html": {
    "seo": {
@@ -3009,7 +2990,6 @@
      "h3: A casa dorme junto",
      "h2: Acordar sem despertador.",
      "h2: E na sua casa?",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -3024,7 +3004,7 @@
      "/assets/residencias/yachthouse-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 387.2
+   "pesoKB": 386.9
   },
   "residencias/sky-tower/index.html": {
    "seo": {
@@ -3051,7 +3031,6 @@
      "h3: Tudo conferido, lá de cima",
      "h2: O filme começa com um toque.",
      "h2: E na sua casa?",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -3066,7 +3045,7 @@
      "/assets/residencias/albamar-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 359.1
+   "pesoKB": 358.9
   },
   "residencias/the-one-palace/index.html": {
    "seo": {
@@ -3093,7 +3072,6 @@
      "h3: Ninguém volta para apagar",
      "h2: O banho que espera por você.",
      "h2: E na sua casa?",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -3108,7 +3086,7 @@
      "/assets/residencias/trevi-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 472.5
+   "pesoKB": 472.3
   },
   "residencias/trevi/index.html": {
    "seo": {
@@ -3135,7 +3113,6 @@
      "h3: O último toque",
      "h2: Um canto verde, mesmo com chuva.",
      "h2: E na sua casa?",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -3150,7 +3127,7 @@
      "/assets/residencias/seas-palace-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 426.1
+   "pesoKB": 425.8
   },
   "residencias/yachthouse/index.html": {
    "seo": {
@@ -3177,7 +3154,6 @@
      "h3: A última luz",
      "h2: A mesa posta, a luz no ponto.",
      "h2: E na sua casa?",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -3192,7 +3168,7 @@
      "/assets/residencias/sky-tower-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 372.5
+   "pesoKB": 372.2
   },
   "termos.html": {
    "seo": {
@@ -3268,7 +3244,6 @@
      "h2: 10. Privacidade",
      "h2: 11. Alterações",
      "h2: 12. Lei aplicável e foro",
-     "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
     "marcas": [],
@@ -3277,7 +3252,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 148.8
+   "pesoKB": 148.5
   }
  }
 }
