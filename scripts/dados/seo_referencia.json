@@ -442,7 +442,7 @@
         "headline": "Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam",
         "description": "O que os assistentes de voz da Amazon, do Google e da Apple guardam do que você fala, como apagar as gravações e o que muda sem internet.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-31",
         "inLanguage": "pt-BR",
         "image": "https://avxautomacao.com.br/assets/og-avx.png",
         "mainEntityOfPage": "https://avxautomacao.com.br/guias/assistentes-de-voz-na-casa/",
@@ -550,7 +550,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.8
+   "pesoKB": 95.9
   },
   "guias/automacao-no-projeto-de-arquitetura/index.html": {
    "seo": {
@@ -1139,7 +1139,7 @@
         "headline": "Casa inteligente funciona se a internet cair? O que muda com o processamento local",
         "description": "O que acontece com a automação quando a internet cai, o que é processamento local e como escolher um sistema que continua funcionando.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-31",
         "inLanguage": "pt-BR",
         "image": "https://avxautomacao.com.br/assets/og-avx.png",
         "mainEntityOfPage": "https://avxautomacao.com.br/guias/casa-que-funciona-sem-internet/",
@@ -1247,7 +1247,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.3
+   "pesoKB": 95.6
   },
   "guias/climatizacao-e-energia/index.html": {
    "seo": {
@@ -1278,7 +1278,7 @@
         "headline": "Climatização automatizada: o ar-condicionado, a conta de luz e as tarifas",
         "description": "Quanto o ar-condicionado pesa na conta de luz, o que dizem a etiqueta do Inmetro e o Selo Procel e como a automação usa as bandeiras e a Tarifa Branca.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-05",
+        "dateModified": "2026-12-31",
         "inLanguage": "pt-BR",
         "image": "https://avxautomacao.com.br/assets/og-avx.png",
         "mainEntityOfPage": "https://avxautomacao.com.br/guias/climatizacao-e-energia/",
@@ -1418,7 +1418,7 @@
         "headline": "Como escolher uma empresa de automação residencial: o que perguntar antes de contratar",
         "description": "O que perguntar antes de contratar: padrão aberto ou fechado, o que para sem internet, garantia por escrito, responsável técnico e dados da casa.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-31",
         "inLanguage": "pt-BR",
         "image": "https://avxautomacao.com.br/assets/og-avx.png",
         "mainEntityOfPage": "https://avxautomacao.com.br/guias/como-escolher-empresa-de-automacao/",
@@ -1909,7 +1909,7 @@
         "headline": "A infraestrutura elétrica e de rede que a automação residencial pede",
         "description": "O que a NBR 5410 pede de DR e DPS, quem pode mexer na instalação pela NR-10 e o cabeamento (Cat6 ou Cat6A) e o Wi-Fi que a automação pede.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-05",
+        "dateModified": "2026-12-31",
         "inLanguage": "pt-BR",
         "image": "https://avxautomacao.com.br/assets/og-avx.png",
         "mainEntityOfPage": "https://avxautomacao.com.br/guias/infraestrutura-eletrica-e-rede/",
@@ -2020,7 +2020,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 98.5
+   "pesoKB": 98.9
   },
   "guias/matter-thread-zigbee-wifi/index.html": {
    "seo": {
@@ -2940,7 +2940,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 180.5
+   "pesoKB": 180.4
   },
   "residencias/albamar/index.html": {
    "seo": {
@@ -3277,7 +3277,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 148.6
+   "pesoKB": 148.8
   }
  }
 }

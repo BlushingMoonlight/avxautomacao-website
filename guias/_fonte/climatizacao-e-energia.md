@@ -6,8 +6,8 @@ endereco: climatizacao-e-energia
 tema: casa
 pesquisa-alvo: automação do ar-condicionado e economia de energia
 publicado-em: 2026-12-05
-revisado-em: 2026-12-05
-atualizado-em: 2026-12-28
+revisado-em: 2026-12-31
+atualizado-em: 2026-12-31
 rascunho: não
 relacionados: cortinas-e-persianas-motorizadas, casa-de-praia-e-segunda-residencia, o-que-e-automacao-residencial
 perguntas:
@@ -28,7 +28,7 @@ O consumo do ar-condicionado nas casas brasileiras mais que triplicou em 12 anos
 
 ## O peso do ar-condicionado
 
-A Nota Técnica 030/2018 da Empresa de Pesquisa Energética (EPE) estima que o consumo de eletricidade dos aparelhos de ar-condicionado nas residências "mais que triplicou nos últimos 12 anos, atingindo 18,7 TWh em 2017" ([fonte: EPE, 2018](https://rise.esmap.org/data/files/library/brazil/Energy%20Efficiency/Brazil_Uso%20de%20Ar%20condicionado%20no%20Setor%20Residencial%20Brasileiro%20-%20contribui%C3%A7%C3%B5es%20para%20o%20avan%C3%A7o%20em%20efici%C3%AAncia%20energ%C3%A9tica.pdf)).
+A Nota Técnica 030/2018 da Empresa de Pesquisa Energética (EPE) estima que o consumo de eletricidade dos aparelhos de ar-condicionado nas residências "mais que triplicou nos últimos 12 anos" e chegou a 18,7 TWh em 2017 ([fonte: EPE, 2018](https://rise.esmap.org/data/files/library/brazil/Energy%20Efficiency/Brazil_Uso%20de%20Ar%20condicionado%20no%20Setor%20Residencial%20Brasileiro%20-%20contribui%C3%A7%C3%B5es%20para%20o%20avan%C3%A7o%20em%20efici%C3%AAncia%20energ%C3%A9tica.pdf)).
 
 ## A etiqueta e o selo
 
