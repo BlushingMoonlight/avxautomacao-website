@@ -6,8 +6,8 @@ endereco: assistentes-de-voz-na-casa
 tema: tecnologia
 pesquisa-alvo: assistente de voz na casa inteligente e privacidade
 publicado-em: 2026-12-05
-revisado-em: 2026-12-09
-atualizado-em: 2026-12-28
+revisado-em: 2026-12-31
+atualizado-em: 2026-12-31
 rascunho: não
 relacionados: casa-que-funciona-sem-internet, cameras-seguranca-e-privacidade, matter-thread-zigbee-wifi
 perguntas:
@@ -42,7 +42,7 @@ O Google diz que o assistente fica em espera até ouvir a ativação e que, em e
 
 Os três aceitam aparelhos Matter, cada um com a sua central:
 
-- **Apple Home:** pede uma central da casa para os acessórios Matter; para os Thread, uma central com Thread, como o Apple TV 4K ou o HomePod mini ([fonte: Apple, Matter](https://support.apple.com/102135)).
+- **Apple Home:** desde o iOS 18, os acessórios Matter funcionam sem uma central da casa, mas a Apple recomenda ter uma; os de Thread pedem uma central com Thread, como o Apple TV 4K ou o HomePod mini, ou um iPhone 15 Pro ou mais novo ([fonte: Apple, Matter](https://support.apple.com/102135)).
 - **Google Home:** pede uma central compatível com Matter na rede, que seja também roteador de borda Thread se houver aparelhos Thread ([fonte: Google, Matter](https://support.google.com/googlehome/answer/12391458)).
 - **Alexa:** o Echo é o administrador Matter que liga os aparelhos localmente, por Wi-Fi ou Thread ([fonte: Amazon Developer, Matter](https://developer.amazon.com/en-US/docs/alexa/smarthome/matter-support.html)).
 

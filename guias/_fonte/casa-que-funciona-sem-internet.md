@@ -6,8 +6,8 @@ endereco: casa-que-funciona-sem-internet
 tema: tecnologia
 pesquisa-alvo: casa inteligente funciona sem internet
 publicado-em: 2026-12-05
-revisado-em: 2026-12-17
-atualizado-em: 2026-12-28
+revisado-em: 2026-12-31
+atualizado-em: 2026-12-31
 rascunho: não
 relacionados: matter-thread-zigbee-wifi, assistentes-de-voz-na-casa, cameras-seguranca-e-privacidade, como-escolher-empresa-de-automacao
 perguntas:
@@ -32,7 +32,7 @@ Em 07/12/2021, uma falha na região US-EAST-1 da Amazon Web Services (AWS) come�
 
 Em outubro de 2025, uma condição de corrida no DNS do DynamoDB, na mesma região, derrubou de novo uma parte da internet ([fonte: AWS, 2025](https://aws.amazon.com/message/101925)). Às 13h15 (horário do leste dos EUA) do dia 20, ainda não dava para pedir à Alexa "to turn off lights in your home" ([fonte: Engadget, 2025](https://www.engadget.com/big-tech/aws-fell-on-its-face-knocking-many-apps-websites-and-games-offline-142935040.html)).
 
-Quando a empresa some, o problema é permanente. Em abril de 2022, a Insteon desligou os servidores sem avisar os clientes, e os aparelhos que dependiam da nuvem dela pararam ([fonte: The Register, 2022](https://www.theregister.com/2022/04/19/insteon_cloud_shutdown/)).
+Quando a empresa some, ninguém sabe se volta. Em abril de 2022, a Insteon desligou os servidores sem avisar os clientes: o aplicativo parou, com os horários e as automações, e só os botões dos aparelhos continuaram ([fonte: The Register, 2022](https://www.theregister.com/2022/04/19/insteon_cloud_shutdown/)). O serviço só começou a voltar em junho, depois que um grupo de clientes comprou a empresa ([fonte: Insteon, 2022](https://www.insteon.com/blogs/news/a-new-day-for-insteon)).
 
 ## Local e nuvem: como saber a diferença
 
@@ -81,6 +81,7 @@ As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficia
 - [AWS, post-event summary, 2025](https://aws.amazon.com/message/101925)
 - [Engadget, a queda da AWS, 2025](https://www.engadget.com/big-tech/aws-fell-on-its-face-knocking-many-apps-websites-and-games-offline-142935040.html)
 - [The Register, o desligamento da nuvem da Insteon, 2022](https://www.theregister.com/2022/04/19/insteon_cloud_shutdown/)
+- [Insteon, a volta do serviço, 2022](https://www.insteon.com/blogs/news/a-new-day-for-insteon)
 - [Connectivity Standards Alliance, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)
 - [Thread Group, Thread Benefits, 2026](https://www.threadgroup.org/What-is-Thread/Thread-Benefits)
 - [TechCrunch, Echo e as gravações de voz na nuvem, 2025](https://techcrunch.com/2025/03/15/amazons-echo-will-send-all-voice-recordings-to-the-cloud-starting-march-28)

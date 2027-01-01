@@ -6,8 +6,8 @@ endereco: como-escolher-empresa-de-automacao
 tema: casa
 pesquisa-alvo: como escolher empresa de automação residencial
 publicado-em: 2026-12-05
-revisado-em: 2026-12-07
-atualizado-em: 2026-12-28
+revisado-em: 2026-12-31
+atualizado-em: 2026-12-31
 rascunho: não
 relacionados: o-que-e-automacao-residencial, casa-que-funciona-sem-internet, automacao-no-projeto-de-arquitetura
 perguntas:
@@ -28,7 +28,7 @@ Antes de contratar automação, pergunte o que continua funcionando sem internet
 
 ## Padrão aberto ou sistema fechado
 
-O Matter funciona com vários ecossistemas e deixa o morador escolher quais plataformas acessam cada aparelho, pelo "multi-admin" ([fonte: CSA, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)). Quando o fornecedor some, o sistema fechado é o que mais sofre: em abril de 2022, a Insteon desligou os servidores sem avisar, e os aparelhos que dependiam da nuvem dela pararam ([fonte: The Register, 2022](https://www.theregister.com/2022/04/19/insteon_cloud_shutdown/)).
+O Matter funciona com vários ecossistemas e deixa o morador escolher quais plataformas acessam cada aparelho, pelo "multi-admin" ([fonte: CSA, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)). Quando o fornecedor some, o sistema fechado é o que mais sofre: em abril de 2022, a Insteon desligou os servidores sem avisar, e o aplicativo, os horários e as automações dos clientes pararam ([fonte: The Register, 2022](https://www.theregister.com/2022/04/19/insteon_cloud_shutdown/)).
 
 ## A garantia, pelo Código de Defesa do Consumidor
 

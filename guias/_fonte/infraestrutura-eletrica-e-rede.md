@@ -6,8 +6,8 @@ endereco: infraestrutura-eletrica-e-rede
 tema: arquitetos
 pesquisa-alvo: infraestrutura elétrica e de rede para automação residencial
 publicado-em: 2026-12-05
-revisado-em: 2026-12-05
-atualizado-em: 2026-12-28
+revisado-em: 2026-12-31
+atualizado-em: 2026-12-31
 rascunho: não
 relacionados: automacao-no-projeto-de-arquitetura, matter-thread-zigbee-wifi, casa-que-funciona-sem-internet
 perguntas:
@@ -28,7 +28,7 @@ A automação pede uma instalação elétrica dentro da NBR 5410 (com DR e DPS o
 
 ## A NBR 5410: a edição de 2004 vale até sair a nova
 
-A NBR 5410, de instalações elétricas de baixa tensão, está em revisão. A primeira consulta nacional foi de novembro de 2023 a fevereiro de 2024, uma segunda consulta foi considerada inevitável e, em setembro de 2025, a publicação estava prevista para o fim de 2026; está em discussão exigir o DR em todos os circuitos das casas ([fonte: O Setor Elétrico, 2025](https://www.osetoreletrico.com.br/?p=165324)). Até a nova sair, vale a edição de 2004.
+A NBR 5410, de instalações elétricas de baixa tensão, está em revisão. A primeira consulta nacional foi de novembro de 2023 a fevereiro de 2024, e está em discussão exigir o DR em todos os circuitos das casas ([fonte: O Setor Elétrico, 2025](https://www.osetoreletrico.com.br/?p=165324)). A segunda consulta nacional, do segundo projeto, foi até 15/10/2026 ([fonte: CBIC, boletim de normas técnicas, 2026](https://cbic.org.br/inovacao/wp-content/uploads/sites/23/2026/09/boletim-de-normas-tecnicas-setor-da-construcao-civil-ago-e-set26.pdf)). Até a nova sair, vale a edição de 2004.
 
 ### DR: proteção contra choque
 
@@ -92,6 +92,7 @@ A AVX segue a NBR 5410 e a NR-10, entre as normas e os métodos que ela segue, e
 ## Fontes
 
 - [O Setor Elétrico, revisão da NBR 5410, 2025](https://www.osetoreletrico.com.br/?p=165324)
+- [CBIC, boletim de normas técnicas de agosto e setembro de 2026](https://cbic.org.br/inovacao/wp-content/uploads/sites/23/2026/09/boletim-de-normas-tecnicas-setor-da-construcao-civil-ago-e-set26.pdf)
 - [UDESC, Choque elétrico (DR na NBR 5410), 2024](https://udesc.br/arquivos/udesc/id_cpmenu/9731/choque_eletrico_8_24_17230551344501_9731.pdf)
 - [UDESC, Proteção contra sobretensões (DPS na NBR 5410)](https://udesc.br/arquivos/udesc/id_cpmenu/9731/PROTE__O_CONTRA_SOBRETENS_ES_11_21_17218291520081_9731.pdf)
 - [Canal Solar, Anuário da Abracopel, 2026](https://canalsolar.com.br/acidentes-origem-eletrica-superam-2-mil-casos-brasil/)
