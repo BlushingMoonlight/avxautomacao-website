@@ -3,6 +3,7 @@
 // O que confere, em 390, 820 e 1280 px:
 //   - a linha do aparelho no celular: o nome numa linha só, a altura contida e nada saindo da tela;
 //   - trocar de ambiente pela barra do fim, sem subir a página, e o "Criar outro ambiente" que leva ao campo;
+//   - a pergunta da exclusão sai quando se troca de ambiente, e a troca pelo teclado não perde o foco;
 //   - as categorias num toque; as frases da exclusão e do recomeço no singular e no plural;
 //   - o pedido: o projeto pequeno vai inteiro; o grande vai compacto, abaixo do limite do formulário, com todos os
 //     ambientes e as quantidades; e, no pior caso, com os totais, que batem com o projeto.
@@ -57,7 +58,13 @@ for (const l of [390, 820, 1280]) {
   await page.click('#sim-excluir'); if (await page.locator('#sim-confirmar-texto').textContent() !== 'O aparelho deste ambiente sai do projeto.') falha(`${l}: a frase da exclusão no singular`);
   await page.click('#sim-confirmar-nao'); await page.click('#card-avx-dimmer [data-acao="somar"]'); await page.click('#sim-excluir');
   if (await page.locator('#sim-confirmar-texto').textContent() !== 'Os 2 aparelhos deste ambiente saem do projeto.') falha(`${l}: a frase da exclusão no plural`);
-  await page.click('#sim-confirmar-nao'); await page.click('#open-budget-btn'); await foto('resumo');
+  // Com a pergunta aberta, trocar de ambiente a tira da tela: o "Excluir" nunca leva outro ambiente no lugar do perguntado
+  await page.selectOption('#sim-trocar', { label: 'Quarto' });
+  if (await page.locator('#sim-confirmar').isVisible()) falha(`${l}: trocou de ambiente, e a pergunta "Excluir?" do outro continuou aberta`);
+  // No teclado, trocar pelo nome do ambiente não perde o lugar
+  await page.locator('#sim-ambientes button', { hasText: 'Sala' }).focus(); await page.keyboard.press('Enter');
+  if (await page.evaluate(() => document.activeElement.textContent) !== 'Sala') falha(`${l}: trocar de ambiente pelo teclado perdeu o foco`);
+  await page.click('#open-budget-btn'); await foto('resumo');
   if (await page.locator('#sim-grande').isVisible()) falha(`${l}: o aviso de projeto grande num projeto pequeno`);
   await Promise.all([page.waitForURL(/index\.html#contato$/), page.click('#proposal-btn')]);
   const msg = await page.inputValue('#cf-message');

@@ -3,6 +3,7 @@
 // O do Início (um aparelho por parada) é o scripts/testes/inicio_paradas_e_aplicativo.mjs. O que confere, em 390, 820 e 1024 px:
 //   - no simulador, nada de 3D até o toque; o toque vira 3D no mesmo lugar e do mesmo tamanho, outro toque volta;
 //     o AVX-Suporte Retrátil tem imagem, 3D e quantidade, como os outros (DEC-247);
+//   - dois toques enquanto o 3D carrega abrem um só, e o seguinte volta à imagem;
 //   - com uma regra de segurança (CSP) que só deixa o 'self' no script (sem eval, sem WebAssembly, sem Worker, sem
 //     blob), o 3D abre igual; e nada é pedido fora do site pelo 3D.
 // As capturas ficam na pasta de saída.
@@ -60,6 +61,16 @@ for (const [nomeMotor, tipo] of motores) {
       await mini.click();
       await page.waitForTimeout(100);
       if (await mini.getAttribute('aria-pressed') !== 'false' || await mini.locator('canvas').count()) falha(`${rot}: o segundo toque não voltou à imagem`);
+      // Na rede lenta, a pessoa toca de novo antes de o 3D chegar: entra um só, e o toque seguinte volta à imagem
+      if (w === 390 && !reduzido) {
+        await page.route('**/assets/3d/motor.js', async r => { await new Promise(ok => setTimeout(ok, 800)); await r.continue().catch(() => {}); });
+        await page.reload(); await page.waitForLoadState('load'); await mini.scrollIntoViewIfNeeded();
+        await mini.click(); await page.waitForTimeout(200); await mini.click();
+        await page.waitForFunction(() => document.querySelector('.avx3d-mini[data-avx3d="avx-touchpad-3"]').classList.contains('avx3d--pronto'), null, { timeout: 20000 }).catch(() => falha(`${rot}: com dois toques, o 3D não abriu`));
+        if (await mini.locator('canvas').count() !== 1) falha(`${rot}: dois toques enquanto carregava abriram dois 3D no mesmo lugar`);
+        await mini.click(); await page.waitForTimeout(500);
+        if (await mini.locator('canvas').count() || await mini.evaluate(x => x.classList.contains('avx3d--pronto'))) falha(`${rot}: depois de dois toques no carregamento, não voltou à imagem`);
+      }
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) falha(`${rot}: o simulador rola para o lado`);
       const fora = pedidos.filter(u => /assets\/3d/.test(u) && !u.startsWith(BASE));
       if (fora.length) falha(`${rot}: o 3D pediu algo fora do site: ${fora[0]}`);

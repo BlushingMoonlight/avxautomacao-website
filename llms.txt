@@ -10,7 +10,7 @@
 
 ## A linha AVX
 
-Sete categorias, um sistema (a lista completa está na página inicial):
+Sete categorias, um sistema (a lista completa está no [simulador](https://avxautomacao.com.br/catalogo.html)):
 
 - [Central de Controle](https://avxautomacao.com.br/#central): processamento 100% local — a casa funciona com ou sem internet.
 - [Iluminação](https://avxautomacao.com.br/#cozinha): keypads de vidro de cristal e cenas circadianas.

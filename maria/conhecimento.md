@@ -263,13 +263,13 @@ resposta R-010.
 ### O app da AVX
 - id: R-025
 - resposta: O app da AVX aparece no site só como demonstração, no Início: uma casa simulada
-  que a pessoa comanda pelo app e por mensagens à própria Maria, para ver como a casa responde. Não
-  é um produto à parte nem tem assinatura: na casa do cliente, o app é configurado no projeto, e a AVX não cobra
+  que a pessoa comanda pelo app e por mensagens ao assistente virtual dela, que não é a Maria, para ver como a casa
+  responde. Não é um produto à parte nem tem assinatura: na casa do cliente, o app é configurado no projeto, e a AVX não cobra
   mensalidade (R-011). É o app da AVX, configurado para cada casa.
 - site: não
 - revisar em: 2027-06-19
 - origem: DEC-239 (o app volta só como a demonstração do Início, sem mensalidade e sem citar a plataforma por trás
-  dele) e DEC-221, 19/12/2026
+  dele), DEC-221 e DEC-274 (na casa de demonstração, quem responde é o assistente dela), 31/12/2026
 
 ### A linha da AVX, por família
 - id: R-026
@@ -341,10 +341,11 @@ resposta R-010.
 - id: R-032
 - resposta: No avxautomacao.com.br há o simulador, em que a pessoa monta o projeto ambiente por ambiente, sem preço, e
   baixa o resumo em PDF ou manda à equipe pelo formulário; os guias, que explicam automação residencial antes de
-  começar o projeto; e uma seleção de residências entregues, em Itapema, Balneário Camboriú e Curitiba.
+  começar o projeto; e uma seleção de residências entregues, em Itapema, Balneário Camboriú e Curitiba, com
+  imagens ilustrativas, que não são fotos delas.
 - site: não
 - revisar em: 2027-06-22
-- origem: o Início, o simulador e os guias do site, 23/12/2026
+- origem: o Início, o simulador, os guias e as residências do site (DEC-275), 31/12/2026
 
 ### Economia de energia
 - id: R-033
