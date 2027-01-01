@@ -300,6 +300,8 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (demo) { const m = demo[0].match(NA_DEMO); if (m) erro(`${f}: a demonstração do app cita "${m[0]}" (DEC-221, DEC-239)`); s = s.replace(demo[0], ' '); }
     // O texto do assistente da casa, que a AVX publica na Maria (DEC-282): só nessa linha, em "Os fatos".
     if (f === path.join('maria', 'conhecimento.md')) s = s.replace(/^- mordomo: .*$/m, ' ');
+    // A Política diz quem responde na demonstração: só nesta frase, palavra por palavra.
+    if (f === 'privacidade.html') s = s.replace('é o Mordomo, o assistente virtual da casa de exemplo.', ' ');
     const m = s.match(SAIU); if (m) erro(`${f}: cita "${m[0]}" fora da demonstração do Início (DEC-221, DEC-239, DEC-265)`);
     // O site nunca cita a plataforma de automação por trás do app (regra do Jean): nem nos guias (e nas fontes deles),
     // nem no material, nem no conhecimento da Maria.
