@@ -7,6 +7,14 @@
 <!-- Passos que o Jean faz depois do Merge (abrir a página, testar o formulário). -->
 1.
 
+## O que o Jean faz à mão
+
+<!-- Só o obrigatório, passo a passo, ou "Nada". -->
+
+## Pendências
+
+<!-- Só defeito de verdade, cliente, dinheiro, segurança, dado de terceiro, lei ou decisão do Jean. Sem nada, "Nenhuma". -->
+
 ## Antes do Merge
 
 - [ ] Rodei `node scripts/conferir/verificar_site.mjs` (✓ verde no PR).
