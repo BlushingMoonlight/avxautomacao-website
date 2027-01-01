@@ -9,6 +9,10 @@
   border: var(--espessura-linha) solid var(--linha-suave); border-radius: var(--raio-2); background: var(--superficie);
   cursor: zoom-in; touch-action: pan-y; color: inherit; font: inherit; }
 .avx3d-mini img { width: 100%; height: 100%; display: block; object-fit: contain; }
+/* Entre o toque e o 3D chegar: a borda acende e a imagem recua, para se ver que o toque valeu */
+.avx3d-mini img { transition: opacity var(--tempo-medio) var(--easing); }
+.avx3d-mini[aria-busy="true"] { cursor: progress; border-color: var(--texto); }
+.avx3d-mini[aria-busy="true"] img { opacity: .5; }
 .avx3d-mini[aria-pressed="true"] { cursor: grab; border-color: var(--texto); }
 .avx3d-mini:focus-visible { outline: var(--espessura-foco) solid var(--foco); outline-offset: 2px; }
 

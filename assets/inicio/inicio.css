@@ -278,7 +278,8 @@ html:not(.vivo) .conversa { min-height: 14rem; }
 .marcas { margin-top: var(--espaco-6); border-top: 1px solid var(--linha); }
 .marcas summary, .faq-item summary { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); padding-block: var(--espaco-2); cursor: pointer; font-size: var(--letra-fala); font-weight: var(--peso-normal); list-style: none; text-wrap: balance; }
 .marcas summary::-webkit-details-marker, .faq-item summary::-webkit-details-marker { display: none; }
-.marcas summary::after, .faq-item summary::after { content: "+"; flex: none; font-weight: var(--peso-leve); font-size: var(--letra-titulo); }
+/* O sinal encosta na ponta da linha e fica no meio da altura das letras da pergunta */
+.marcas summary::after, .faq-item summary::after { content: "+"; flex: none; margin-right: -.1em; font-weight: var(--peso-leve); font-size: var(--letra-titulo); transform: translateY(-.08em); }
 .marcas[open] summary::after, .faq-item[open] summary::after { content: "−"; }
 .marcas ul { display: flex; flex-wrap: wrap; gap: var(--espaco-1) var(--espaco-5); }
 .inicio-novo main .marcas p { margin: var(--espaco-4) 0 var(--espaco-5); font-size: var(--letra-pequena); color: var(--texto-3); }
@@ -412,7 +413,8 @@ html:not(.com-js) .so-com-js { display: none; }
   .app__alca > * { pointer-events: none; }
   .app__alca [data-abrir] { flex: none; color: var(--texto-2); font-size: var(--letra-pequena); white-space: nowrap; }
   .app__alca:focus-visible { outline-offset: -4px; }
-  .vivo .app > .app__ia { position: absolute; top: calc(var(--respiro) + var(--letra-fala) * 1.25); left: var(--shell-cena); pointer-events: none; }
+  /* Com a letra ampliada, a linha cresce só até a margem da folha, sem sair da tela */
+  .vivo .app > .app__ia { position: absolute; font-size: var(--letra-rotulo-folha); top: calc(var(--respiro) + var(--letra-fala) * 1.25); left: var(--shell-cena); pointer-events: none; }
   .vivo .app > .app__ia a { pointer-events: auto; }
   .vivo .app__corpo { padding: 0 var(--shell-cena) var(--espaco-3); overscroll-behavior: contain; }
   .vivo .app:not([data-aberta="1"]) .app__corpo { overflow: hidden; }

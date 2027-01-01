@@ -14,7 +14,7 @@ a { color: inherit; }
 .guia { max-width: var(--max); margin: 0 auto; padding: var(--espaco-5) var(--shell) var(--espaco-8); }
 .caminho ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--espaco-2); font-size: var(--letra-pequena); color: var(--texto-3); }
 .caminho li + li::before { content: "/"; margin-right: var(--espaco-2); color: var(--texto-3); }
-.caminho a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); }
+.caminho a { display: inline-flex; align-items: center; min-height: var(--alvo); min-width: var(--alvo); color: var(--texto-2); }
 .caminho li { display: flex; align-items: center; }
 /* No celular, o caminho é só "‹ Guias" (DEC-238): o título do guia já vem logo abaixo, e a barra não sobra solta no
    começo da linha. Os dados estruturados (BreadcrumbList) não mudam. */
