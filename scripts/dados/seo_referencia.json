@@ -74,512 +74,240 @@
        {
         "@type": "ListItem",
         "position": 1,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Pro-Server",
-         "description": "O maestro do ecossistema. Processamento dedicado, IA e segurança de dados.",
-         "category": "Central de Controle",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-pro-server"
-        }
+        "name": "AVX-Pro-Server",
+        "description": "O maestro do ecossistema. Processamento dedicado, IA e segurança de dados.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-pro-server"
        },
        {
         "@type": "ListItem",
         "position": 2,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-RGBW",
-         "description": "Crie atmosferas imersivas, de cenas vibrantes ao relaxamento profundo.",
-         "category": "Iluminação",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-rgbw"
-        }
+        "name": "AVX-RGBW",
+        "description": "Crie atmosferas imersivas, de cenas vibrantes ao relaxamento profundo.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-rgbw"
        },
        {
         "@type": "ListItem",
         "position": 3,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Touchpad 1",
-         "description": "Design em vidro de cristal. Acabamento premium, 1 zona tátil.",
-         "category": "Iluminação",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-1"
-        }
+        "name": "AVX-Touchpad 1",
+        "description": "Design em vidro de cristal. Acabamento premium, 1 zona tátil.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-1"
        },
        {
         "@type": "ListItem",
         "position": 4,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Touchpad 2",
-         "description": "Design em vidro de cristal. Acabamento premium, 2 zonas táteis.",
-         "category": "Iluminação",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-2"
-        }
+        "name": "AVX-Touchpad 2",
+        "description": "Design em vidro de cristal. Acabamento premium, 2 zonas táteis.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-2"
        },
        {
         "@type": "ListItem",
         "position": 5,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Touchpad 3",
-         "description": "Design em vidro de cristal. Acabamento premium, 3 zonas táteis.",
-         "category": "Iluminação",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-3"
-        }
+        "name": "AVX-Touchpad 3",
+        "description": "Design em vidro de cristal. Acabamento premium, 3 zonas táteis.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-3"
        },
        {
         "@type": "ListItem",
         "position": 6,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Touchpad 4",
-         "description": "Design em vidro de cristal. Acabamento premium, 4 zonas táteis.",
-         "category": "Iluminação",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-4"
-        }
+        "name": "AVX-Touchpad 4",
+        "description": "Design em vidro de cristal. Acabamento premium, 4 zonas táteis.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-4"
        },
        {
         "@type": "ListItem",
         "position": 7,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Dimmer",
-         "description": "Conforto visual. Ajuste preciso de intensidade para cenas perfeitas.",
-         "category": "Iluminação",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-dimmer"
-        }
+        "name": "AVX-Dimmer",
+        "description": "Conforto visual. Ajuste preciso de intensidade para cenas perfeitas.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-dimmer"
        },
        {
         "@type": "ListItem",
         "position": 8,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Plus-1",
-         "description": "Automação invisível. Módulo micro de 1 canal para retrofit.",
-         "category": "Iluminação",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-plus-1"
-        }
+        "name": "AVX-Plus-1",
+        "description": "Automação invisível. Módulo micro de 1 canal para retrofit.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-plus-1"
        },
        {
         "@type": "ListItem",
         "position": 9,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Plus-2",
-         "description": "Automação invisível. Módulo micro de 2 canais para retrofit.",
-         "category": "Iluminação",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-plus-2"
-        }
+        "name": "AVX-Plus-2",
+        "description": "Automação invisível. Módulo micro de 2 canais para retrofit.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-plus-2"
        },
        {
         "@type": "ListItem",
         "position": 10,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Pro-4",
-         "description": "Solução profissional. Módulo robusto de 4 canais para trilho DIN.",
-         "category": "Iluminação",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-pro-4"
-        }
+        "name": "AVX-Pro-4",
+        "description": "Solução profissional. Módulo robusto de 4 canais para trilho DIN.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-pro-4"
        },
        {
         "@type": "ListItem",
         "position": 11,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Socket & Touch 1",
-         "description": "Design unificado. Tomada inteligente + 1 tecla touch.",
-         "category": "Elétrica & Acabamentos",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-touchpad-1"
-        }
+        "name": "AVX-Socket & Touch 1",
+        "description": "Design unificado. Tomada inteligente + 1 tecla touch.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-touchpad-1"
        },
        {
         "@type": "ListItem",
         "position": 12,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Socket & Touch 2",
-         "description": "Design unificado. Tomada inteligente + 2 teclas touch.",
-         "category": "Elétrica & Acabamentos",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-touchpad-2"
-        }
+        "name": "AVX-Socket & Touch 2",
+        "description": "Design unificado. Tomada inteligente + 2 teclas touch.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-touchpad-2"
        },
        {
         "@type": "ListItem",
         "position": 13,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Socket 1",
-         "description": "Gestão de energia. Tomada inteligente 10A/20A com monitoramento.",
-         "category": "Elétrica & Acabamentos",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-1"
-        }
+        "name": "AVX-Socket 1",
+        "description": "Gestão de energia. Tomada inteligente 10A/20A com monitoramento.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-1"
        },
        {
         "@type": "ListItem",
         "position": 14,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Socket 2",
-         "description": "Acabamento em cristal. Duas tomadas inteligentes 10A/20A.",
-         "category": "Elétrica & Acabamentos",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-2"
-        }
+        "name": "AVX-Socket 2",
+        "description": "Acabamento em cristal. Duas tomadas inteligentes 10A/20A.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-2"
        },
        {
         "@type": "ListItem",
         "position": 15,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Socket 3",
-         "description": "Acabamento em cristal. Três tomadas inteligentes 10A/20A.",
-         "category": "Elétrica & Acabamentos",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-3"
-        }
+        "name": "AVX-Socket 3",
+        "description": "Acabamento em cristal. Três tomadas inteligentes 10A/20A.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-3"
        },
        {
         "@type": "ListItem",
         "position": 16,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Dual USB-A",
-         "description": "Carregamento rápido. Duas portas USB-A de alta potência.",
-         "category": "Elétrica & Acabamentos",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-dual-usb-a"
-        }
+        "name": "AVX-Dual USB-A",
+        "description": "Carregamento rápido. Duas portas USB-A de alta potência.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-dual-usb-a"
        },
        {
         "@type": "ListItem",
         "position": 17,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-USB-A/C",
-         "description": "Carregamento híbrido. Portas USB-A e USB-C integradas.",
-         "category": "Elétrica & Acabamentos",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-usb-a-c"
-        }
+        "name": "AVX-USB-A/C",
+        "description": "Carregamento híbrido. Portas USB-A e USB-C integradas.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-usb-a-c"
        },
        {
         "@type": "ListItem",
         "position": 18,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Ethernet",
-         "description": "Conectividade estável. Ponto de rede RJ45 gigabit.",
-         "category": "Elétrica & Acabamentos",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-ethernet"
-        }
+        "name": "AVX-Ethernet",
+        "description": "Conectividade estável. Ponto de rede RJ45 gigabit.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-ethernet"
        },
        {
         "@type": "ListItem",
         "position": 19,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-TV Cabo",
-         "description": "Mídia. Módulo coaxial de alta fidelidade para antena/TV.",
-         "category": "Elétrica & Acabamentos",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-tv-cabo"
-        }
+        "name": "AVX-TV Cabo",
+        "description": "Mídia. Módulo coaxial de alta fidelidade para antena/TV.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-tv-cabo"
        },
        {
         "@type": "ListItem",
         "position": 20,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Painel de Vidro",
-         "description": "Acabamento premium. Espelho de vidro temperado, sem funções smart.",
-         "category": "Elétrica & Acabamentos",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-painel-vidro"
-        }
+        "name": "AVX-Painel de Vidro",
+        "description": "Acabamento premium. Espelho de vidro temperado, sem funções smart.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-painel-vidro"
        },
        {
         "@type": "ListItem",
         "position": 21,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Empty Cover",
-         "description": "Estética limpa. Módulo cego para pontos de reserva.",
-         "category": "Elétrica & Acabamentos",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-empty-cover"
-        }
+        "name": "AVX-Empty Cover",
+        "description": "Estética limpa. Módulo cego para pontos de reserva.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-empty-cover"
        },
        {
         "@type": "ListItem",
         "position": 22,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-H&T",
-         "description": "Monitoramento preciso de temperatura e umidade para conforto térmico.",
-         "category": "Climatização",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-ht"
-        }
+        "name": "AVX-H&T",
+        "description": "Monitoramento preciso de temperatura e umidade para conforto térmico.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-ht"
        },
        {
         "@type": "ListItem",
         "position": 23,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-RM",
-         "description": "Controle universal. Integração de ar-condicionado e TV via infravermelho.",
-         "category": "Climatização",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-rm"
-        }
+        "name": "AVX-RM",
+        "description": "Controle universal. Integração de ar-condicionado e TV via infravermelho.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-rm"
        },
        {
         "@type": "ListItem",
         "position": 24,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-2PM",
-         "description": "Gestão de sombra. Controle de motores de persiana existentes.",
-         "category": "Cortinas & Persianas",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-2pm"
-        }
+        "name": "AVX-2PM",
+        "description": "Gestão de sombra. Controle de motores de persiana existentes.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-2pm"
        },
        {
         "@type": "ListItem",
         "position": 25,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Curtain",
-         "description": "Gestão de luz natural. Integração silenciosa para trilhos motorizados.",
-         "category": "Cortinas & Persianas",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-curtain"
-        }
+        "name": "AVX-Curtain",
+        "description": "Gestão de luz natural. Integração silenciosa para trilhos motorizados.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-curtain"
        },
        {
         "@type": "ListItem",
         "position": 26,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-IP",
-         "description": "Entretenimento imersivo. Módulo de integração para som e Home Theater.",
-         "category": "Multimídia",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-ip"
-        }
+        "name": "AVX-IP",
+        "description": "Entretenimento imersivo. Módulo de integração para som e Home Theater.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-ip"
        },
        {
         "@type": "ListItem",
         "position": 27,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Door Window",
-         "description": "Perímetro seguro. Sensor instantâneo de abertura de portas e janelas.",
-         "category": "AI Security",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-door"
-        }
+        "name": "AVX-Door Window",
+        "description": "Perímetro seguro. Sensor instantâneo de abertura de portas e janelas.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-door"
        },
        {
         "@type": "ListItem",
         "position": 28,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Flood",
-         "description": "Proteção ativa. Sensor de detecção de vazamentos e inundações.",
-         "category": "AI Security",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-flood"
-        }
+        "name": "AVX-Flood",
+        "description": "Proteção ativa. Sensor de detecção de vazamentos e inundações.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-flood"
        },
        {
         "@type": "ListItem",
         "position": 29,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-GasGLP",
-         "description": "Proteção crítica. Detecção avançada de vazamento de gás.",
-         "category": "AI Security",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-gas"
-        }
+        "name": "AVX-GasGLP",
+        "description": "Proteção crítica. Detecção avançada de vazamento de gás.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-gas"
        },
        {
         "@type": "ListItem",
         "position": 30,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-MMWave",
-         "description": "AI Security. Radar de presença humana de alta precisão (ignora pets).",
-         "category": "AI Security",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-mmwave"
-        }
+        "name": "AVX-MMWave",
+        "description": "AI Security. Radar de presença humana de alta precisão (ignora pets).",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-mmwave"
        },
        {
         "@type": "ListItem",
         "position": 31,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Motion",
-         "description": "Segurança essencial. Sensor de movimento infravermelho.",
-         "category": "AI Security",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-motion"
-        }
+        "name": "AVX-Motion",
+        "description": "Segurança essencial. Sensor de movimento infravermelho.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-motion"
        },
        {
         "@type": "ListItem",
         "position": 32,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Siren",
-         "description": "Alerta sonoro. Sirene inteligente integrada ao sistema de alarme.",
-         "category": "AI Security",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-siren"
-        }
+        "name": "AVX-Siren",
+        "description": "Alerta sonoro. Sirene inteligente integrada ao sistema de alarme.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-siren"
        },
        {
         "@type": "ListItem",
         "position": 33,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Smoke",
-         "description": "Prevenção. Detector de fumaça inteligente de alta sensibilidade.",
-         "category": "AI Security",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-smoke"
-        }
+        "name": "AVX-Smoke",
+        "description": "Prevenção. Detector de fumaça inteligente de alta sensibilidade.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-smoke"
        },
        {
         "@type": "ListItem",
         "position": 34,
-        "item": {
-         "@type": "Product",
-         "name": "AVX-Suporte Retrátil",
-         "description": "Segurança discreta. Suporte de teto que esconde a câmera no forro e a baixa quando o alarme arma; vem sem câmera.",
-         "category": "AI Security",
-         "brand": {
-          "@type": "Brand",
-          "name": "AVX"
-         },
-         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-suporte-retratil"
-        }
+        "name": "AVX-Suporte Retrátil",
+        "description": "Segurança discreta. Suporte de teto que esconde a câmera no forro e a baixa quando o alarme arma; vem sem câmera.",
+        "url": "https://avxautomacao.com.br/catalogo.html#card-avx-suporte-retratil"
        }
       ]
      }
@@ -683,7 +411,7 @@
      "assets/3d/imagens/avx-suporte-retratil.webp 72x72 alt=\"\""
     ]
    },
-   "pesoKB": 300.6
+   "pesoKB": 296.3
   },
   "guias/assistentes-de-voz-na-casa/index.html": {
    "seo": {
