@@ -1,7 +1,7 @@
 // Monta as páginas de quem projeta e de quem constrói: /arquitetos/ e /incorporadoras/ (DEC-284; o fluxo em
 // docs/fluxo/profissionais.md). O texto mora aqui; o estilo, no assets/profissionais/profissionais.css.
 // - Só o que já está no material de vendas, nos guias ou no conhecimento da Maria. Sem preço, sem prazo de obra, sem número
-//   de unidades e sem tamanho de empreendimento: isso é da reunião.
+//   de unidades (a AVX atende quantas forem, DEC-286) e sem tamanho de empreendimento: isso é da reunião.
 // - O topo e o rodapé vêm do molde dos guias (guias/_fonte/molde.html): um lugar só. Nenhum JavaScript.
 // - Os PDFs abrem sem cadastro. Eles não estão no repositório: a Action "Material de vendas" gera e publica os dois.
 // Uso: node scripts/montar/profissionais_montar.mjs (grava) · --conferir (só confere; o verificar_site.mjs chama o mesmo).
@@ -36,7 +36,7 @@ export const PAGINAS = [
         ['A proposta em PDF', 'Ambiente por ambiente, com validade de 15 dias, para avaliar junto com o cliente.'],
         ['A conferência na obra', 'Antes de fechar o forro, a equipe confere os pontos, as caixas e os caminhos, com tudo aberto.'],
         ['Um ponto único de contato', 'Uma pessoa só da equipe acompanha o projeto, e toda mudança de ponto ou de escopo é por escrito.'],
-        ['O responsável técnico', 'A ART ou o TRT, quando o arquiteto ou o projeto pede.'],
+        ['O responsável técnico', 'Geralmente, o eletricista responsável ou, no projeto assinado, o engenheiro. A ART ou o TRT vem quando o arquiteto ou o projeto pede.'],
         ['O suporte fora do escritório', 'Depois da entrega, o cliente fala direto com a AVX.'],
       ], 3)),
       secao('fases', 'Em cada fase do projeto.', fases([
@@ -45,7 +45,7 @@ export const PAGINAS = [
         ['Projeto executivo', 'O melhor momento para a AVX entrar: pontos, circuitos e caminhos de cabo ainda mudam sem retrabalho.'],
         ['Infraestrutura', 'A obra executa os eletrodutos, as caixas e a fiação pela lista de pontos.'],
         ['Acabamento', 'As teclas, as tomadas, os motores e a Central entram por parceiros credenciados pela AVX.'],
-        ['Entrega', 'As cenas ficam configuradas, e o cliente recebe o acesso: é o dono do sistema.'],
+        ['Entrega', 'As cenas ficam configuradas, e o cliente recebe o acesso e um manual com todas as informações: é o dono do sistema.'],
       ])),
       secao('responde', 'Quem responde por cada parte.', blocos([
         ['O escritório', 'Define as cenas com o cliente e leva os pontos ao elétrico, ao forro e à marcenaria.'],
@@ -70,7 +70,7 @@ export const PAGINAS = [
     titulo: 'Automação residencial para incorporadoras | AVX',
     descricao: 'O que deixar pronto em cada unidade na obra, o que o morador escolhe depois e quem cuida do suporte. Uma proposta por empreendimento.',
     h1: 'Prepare as unidades na obra. O morador escolhe depois.',
-    lead: 'A AVX faz uma proposta por empreendimento, e cada unidade é tratada como uma casa, entregue ao morador final.',
+    lead: 'A AVX faz uma proposta por empreendimento, quantas forem as unidades, e cada uma é tratada como uma casa, entregue ao morador final.',
     segundo: ['#preparar', 'Ver o que deixar pronto'],
     foto: ['quarto-na-cidade', 900, 'Quarto de apartamento com cortinas abertas e vista para prédios'],
     corpo: () => [
@@ -92,7 +92,7 @@ export const PAGINAS = [
         ['O estudo da planta', 'A AVX devolve, por ambiente, os pontos de comando, o neutro, a rede e o lugar da Central.'],
         ['A proposta', 'Uma por empreendimento, em PDF, com validade de 15 dias.'],
         ['A conferência', 'Antes de fechar o forro, a equipe confere na obra os pontos, as caixas e os caminhos.'],
-        ['A entrega', 'O acesso ao sistema fica com quem vai morar, que é o dono dele.'],
+        ['A entrega', 'O acesso ao sistema e o manual ficam com quem vai morar, que é o dono dele.'],
       ])),
       secao('suporte', 'Depois das chaves.', blocos([
         ['Quem atende o morador', 'O suporte da automação é da própria AVX.'],

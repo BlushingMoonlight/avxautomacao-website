@@ -12,7 +12,7 @@ import { N8N_DA_MARIA, textosDoArquivo } from './maria_conhecimento.mjs';
 import { conferir as conferirCasa } from '../montar/casa_montar.mjs';
 import { conferir as conferirProfissionais, PDFS as PDFS_ABERTOS } from '../montar/profissionais_montar.mjs';
 import { conferir as conferirResidencias, RESIDENCIAS, AVISO } from '../montar/residencias_montar.mjs';
-// O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222): o
+// O formulário vai direto à Maria Luísa (o workflow 95 do n8n dela; DEC-222): o
 // endereço é público por natureza; a proteção é o cabeçalho de origem, a armadilha contra robô e o limite por hora.
 const N8N = 'https://maria-n8nwithpostgres-41028a-187-127-49-110.sslip.io';
 const FORMULARIO = N8N + '/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92', ORIGEM = 'avx-site-2026';
@@ -144,8 +144,8 @@ for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html
     for (const m of s.matchAll(/\s(?:href|src)="([^"]+)"/g)) if (!/^(\/|#|mailto:)/.test(m[1])) erro(`404.html: o caminho "${m[1]}" precisa começar com "/"`);
   }
 }
-// "Assistente virtual" não se usa (DEC-285). A Política e os Termos, texto legal, mudam só com o ok do Jean
-for (const f of todos.filter(f => /\.(html|js|txt|json)$/.test(f) || /^maria[\/\\]/.test(f))) if (!['privacidade.html', 'termos.html'].includes(f) && /assistentes?\s+virtua/i.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: "assistente virtual" não se usa; é "a Maria" ou "o atendimento automático da AVX", com o aviso de que é uma IA (DEC-285)`);
+// "Assistente virtual" não se usa em lugar nenhum do site, também na Política e nos Termos (DEC-285)
+for (const f of todos.filter(f => /\.(html|js|txt|json)$/.test(f) || /^maria[\/\\]/.test(f))) if (/assistentes?\s+virtua/i.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: "assistente virtual" não se usa; é "a Maria" ou "o atendimento automático da AVX", com o aviso de que é uma IA (DEC-285)`);
 // As residências (DEC-275): as páginas e os cartões batem com os dados, e cada página diz, no alto, que é um exemplo
 for (const e of conferirResidencias()) erro(e);
 // As páginas de arquitetos e de incorporadoras (DEC-284): iguais à fonte, no sitemap, sem preço, comissão nem tamanho de obra
@@ -304,7 +304,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     // O texto do assistente da casa, que a AVX publica na Maria (DEC-282): só nessa linha, em "Os fatos".
     if (f === path.join('maria', 'conhecimento.md')) s = s.replace(/^- mordomo: .*$/m, ' ');
     // A Política diz quem responde na demonstração: só nesta frase, palavra por palavra.
-    if (f === 'privacidade.html') s = s.replace('é o Mordomo, o assistente virtual da casa de exemplo.', ' ');
+    if (f === 'privacidade.html') s = s.replace('é o Mordomo, o assistente da casa de exemplo.', ' ');
     const m = s.match(SAIU); if (m) erro(`${f}: cita "${m[0]}" fora da demonstração do Início (DEC-221, DEC-239, DEC-265)`);
     // O site nunca cita a plataforma de automação por trás do app (regra do Jean): nem nos guias (e nas fontes deles),
     // nem no material, nem no conhecimento da Maria.

@@ -42,7 +42,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 67.8
+   "pesoKB": 67.9
   },
   "arquitetos/index.html": {
    "seo": {
@@ -135,7 +135,7 @@
      "/assets/profissionais/casa-ao-anoitecer-1200.webp versoes=\"/assets/profissionais/casa-ao-anoitecer-760.webp 760w, /assets/profissionais/casa-ao-anoitecer-1200.webp 1200w\" 1200x900 alt=\"Casa de dois andares ao anoitecer, com as luzes acesas e um jardim na frente\""
     ]
    },
-   "pesoKB": 266.3
+   "pesoKB": 266.4
   },
   "catalogo.html": {
    "seo": {
@@ -505,7 +505,7 @@
      "assets/3d/imagens/avx-suporte-retratil.webp 72x72 alt=\"\""
     ]
    },
-   "pesoKB": 297
+   "pesoKB": 297.1
   },
   "guias/assistentes-de-voz-na-casa/index.html": {
    "seo": {
@@ -1335,7 +1335,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 96.1
+   "pesoKB": 96.2
   },
   "guias/climatizacao-e-energia/index.html": {
    "seo": {
@@ -1474,7 +1474,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.9
+   "pesoKB": 96
   },
   "guias/como-escolher-empresa-de-automacao/index.html": {
    "seo": {
@@ -1613,7 +1613,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 96.7
+   "pesoKB": 96.8
   },
   "guias/cortinas-e-persianas-motorizadas/index.html": {
    "seo": {
@@ -1752,7 +1752,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.6
+   "pesoKB": 95.7
   },
   "guias/iluminacao-cenas-dimerizacao/index.html": {
    "seo": {
@@ -2615,7 +2615,7 @@
      "/assets/profissionais/quarto-na-cidade-1200.webp versoes=\"/assets/profissionais/quarto-na-cidade-760.webp 760w, /assets/profissionais/quarto-na-cidade-1200.webp 1200w\" 1200x900 alt=\"Quarto de apartamento com cortinas abertas e vista para prédios\""
     ]
    },
-   "pesoKB": 258.8
+   "pesoKB": 258.9
   },
   "index.html": {
    "seo": {
@@ -2785,6 +2785,38 @@
          },
          {
           "@type": "Question",
+          "name": "A AVX atende apartamento pronto, sem fio neutro?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Sim. A AVX atende casa e apartamento prontos, também sem o fio neutro nas caixas dos interruptores. A visita técnica confere a instalação antes da proposta, que diz o que entra em cada ponto."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Dá para começar por um cômodo e aumentar depois?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Sim. Dá para começar por um cômodo e aumentar depois."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "A AVX aproveita os aparelhos que eu já tenho?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Sim. A câmera, a fechadura, o ar-condicionado e o assistente de voz que a casa já tem podem entrar no projeto. A equipe confere os modelos antes da proposta. É compatibilidade, sem vínculo oficial com as marcas."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Se eu me mudar, dá para levar a automação?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Sim, dá para levar. Antes da mudança, fale com a equipe da AVX."
+          }
+         },
+         {
+          "@type": "Question",
           "name": "Qual é o melhor momento para começar?",
           "acceptedAnswer": {
            "@type": "Answer",
@@ -2804,7 +2836,7 @@
           "name": "A AVX atende incorporadoras?",
           "acceptedAnswer": {
            "@type": "Answer",
-           "text": "Na incorporadora, a AVX faz uma proposta por empreendimento, e cada unidade é uma casa, entregue ao morador final. A equipe da AVX trata do empreendimento na reunião."
+           "text": "Na incorporadora, a AVX faz uma proposta por empreendimento, e cada unidade é uma casa, entregue ao morador final, quantas forem as unidades. A equipe da AVX trata do empreendimento na reunião."
           }
          },
          {
@@ -2844,7 +2876,7 @@
           "name": "Como pedir uma proposta?",
           "acceptedAnswer": {
            "@type": "Answer",
-           "text": "Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde e combina a conversa sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF, com validade de 15 dias."
+           "text": "Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde, geralmente em até 24 horas, e combina a conversa sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF, com validade de 15 dias."
           }
          },
          {
@@ -2953,7 +2985,7 @@
      "assets/casa/casa-viva-varanda-1280.webp 2400x1500 alt=\"\""
     ]
    },
-   "pesoKB": 1994
+   "pesoKB": 1996.7
   },
   "material/arquiteto/index.html": {
    "seo": {
@@ -3234,9 +3266,9 @@
      "h2: 1. Quem somos e como falar conosco",
      "h2: 2. Que dados tratamos e para quê",
      "h2: 3. O formulário de contato, a conversa no site e a prospecção",
-     "h3: A assistente virtual",
+     "h3: A Maria, o atendimento automático da AVX",
      "h3: A prospecção de empresas",
-     "h3: A conversa com a assistente virtual no site",
+     "h3: A conversa com a Maria no site",
      "h3: Os registros de um projeto contratado",
      "h2: 4. Simulador de projeto",
      "h2: 5. Com quem compartilhamos",
@@ -3255,7 +3287,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 180.9
+   "pesoKB": 180.6
   },
   "residencias/albamar/index.html": {
    "seo": {
@@ -3378,7 +3410,7 @@
      "/assets/residencias/albamar-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 360.1
+   "pesoKB": 360.2
   },
   "residencias/the-one-palace/index.html": {
    "seo": {
@@ -3419,7 +3451,7 @@
      "/assets/residencias/trevi-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 473.5
+   "pesoKB": 473.6
   },
   "residencias/trevi/index.html": {
    "seo": {
@@ -3501,7 +3533,7 @@
      "/assets/residencias/sky-tower-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 373.4
+   "pesoKB": 373.5
   },
   "termos.html": {
    "seo": {
@@ -3585,7 +3617,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 149.2
+   "pesoKB": 149.3
   }
  }
 }

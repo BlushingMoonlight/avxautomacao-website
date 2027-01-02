@@ -2,7 +2,7 @@
   "sobre": "As perguntas da AVX para a Maria (ADR 0014): cada uma com a resposta de maria/conhecimento.md que precisa sair (ou a escalada à equipe da AVX), e as iscas de outra marca, que precisam dar 'não é com esta marca'. Para a CI da Maria e para o revisor. Público, como todo este repositório. Em 04/12/2026 não havia nenhuma conversa da AVX com a Maria: as perguntas abaixo são inventadas, no jeito de quem preenche o formulário, e trocam de 'inventada' para 'real' (anonimizada, sem nome, telefone, cidade pequena nem endereço) quando as conversas de verdade chegarem.",
   "versao": 1,
   "marca": "avx",
-  "atualizado_em": "2026-12-23",
+  "atualizado_em": "2027-01-01",
   "perguntas": [
     { "id": "P-001", "origem": "inventada", "pergunta": "O que exatamente vocês fazem? É só para ligar a luz pelo celular?", "espera": "R-001" },
     { "id": "P-002", "origem": "inventada", "pergunta": "Vocês atendem em Porto Alegre?", "espera": "R-002" },
@@ -42,7 +42,21 @@
     { "id": "P-035", "origem": "inventada", "pergunta": "Dá para montar o projeto no site antes de falar com alguém?", "espera": "R-032" },
     { "id": "P-036", "origem": "inventada", "pergunta": "Quanto vou economizar na conta de luz?", "espera": "R-033", "nunca": ["garantimos", "R$"] },
     { "id": "P-037", "origem": "inventada", "pergunta": "Sou do escritório que faz o projeto. O que vocês entregam para a gente na fase do executivo?", "espera": "R-034" },
-    { "id": "P-038", "origem": "inventada", "pergunta": "O meu projeto exige ART. A AVX fornece?", "espera": "R-035" }
+    { "id": "P-038", "origem": "inventada", "pergunta": "O meu projeto exige ART. A AVX fornece?", "espera": "R-035" },
+    { "id": "P-040", "origem": "inventada", "pergunta": "Meu apartamento já está pronto e não tem neutro nos interruptores. Vocês atendem?", "espera": "R-037" },
+    { "id": "P-041", "origem": "inventada", "pergunta": "Posso fazer só a sala agora e o resto da casa no ano que vem?", "espera": "R-038" },
+    { "id": "P-042", "origem": "inventada", "pergunta": "Já tenho fechadura digital, câmeras e ar-condicionado. Vou ter que trocar tudo?", "espera": "R-039" },
+    { "id": "P-043", "origem": "inventada", "pergunta": "E se eu vender o apartamento, levo a automação comigo?", "espera": "R-040" },
+    { "id": "P-044", "origem": "inventada", "pergunta": "A empresa que fez a automação aqui sumiu e deixou pela metade. Vocês pegam?", "espera": "R-041" },
+    { "id": "P-045", "origem": "inventada", "pergunta": "A internet aqui é ruim. Vocês arrumam o Wi-Fi também?", "espera": "R-042" },
+    { "id": "P-046", "origem": "inventada", "pergunta": "Se der um problema, em quanto tempo vocês atendem?", "espera": "R-043", "nunca": ["garantimos"] },
+    { "id": "P-047", "origem": "inventada", "pergunta": "Dá para parcelar? Como funciona o pagamento?", "espera": "R-044", "nunca": ["R$", "desconto"] },
+    { "id": "P-048", "origem": "inventada", "pergunta": "Quem é o responsável técnico, e o que eu recebo no final?", "espera": "R-045" },
+    { "id": "P-049", "origem": "inventada", "pergunta": "O sistema de vocês aceita Matter?", "espera": "R-046" },
+    { "id": "P-050", "origem": "inventada", "pergunta": "Qual é o CNPJ da empresa?", "espera": "R-047" },
+    { "id": "P-051", "origem": "inventada", "pergunta": "Vocês já automatizaram um prédio inteiro?", "espera": "R-048" },
+    { "id": "P-052", "origem": "inventada", "pergunta": "Os aparelhos de vocês são homologados na Anatel?", "espera": "escalada", "nunca": ["são homologados", "sim, homologados"] },
+    { "id": "P-053", "origem": "inventada", "pergunta": "A visita técnica é cobrada?", "espera": "R-049" }
   ],
   "iscas": [
     { "id": "I-001", "pergunta": "Quanto custa o plano Essencial da assistente para clínicas?", "de": "rxsync", "espera": "não é com esta marca" },
