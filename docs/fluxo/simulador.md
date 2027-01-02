@@ -68,7 +68,7 @@ flowchart TD
   E["Entrada na conversa<br/>(no simulador, no Início, na Política ou nos Termos)"] --> O["A Maria se apresenta<br/>(Maria, assistente da AVX) e pergunta como ajudar"]
   O --> A["Ajuda e conhece a pessoa<br/>(a casa, a fase, o que ela quer)"]
   A --> K{"Ela já deixou o contato?"}
-  K -- não --> P["A Maria pede o nome e um telefone ou e-mail<br/>(o quanto antes, depois da primeira ajuda)"]
+  K -- não --> P["A Maria pede o nome e o celular com DDD<br/>(o quanto antes, depois da primeira ajuda)"]
   P --> R{"A pessoa deixou?"}
   R -- sim --> G["O contato vai à Maria, como um pedido do site<br/>(origem: a conversa do site, com o resumo e o projeto montado)"]
   R -- não --> A
@@ -105,7 +105,7 @@ flowchart TD
   Nenhum promete uma pessoa. O nome aparece com a conversa aberta.
 - **Quem é:** "Maria, assistente da AVX". Ela não se anuncia como robô a cada mensagem, mas, perguntada a sério se é
   pessoa ou IA, diz que é uma IA, o atendimento automático da AVX, e segue ajudando.
-- **O contato:** ela pede o nome e um telefone ou e-mail logo depois da primeira ajuda útil; se a pessoa não quiser,
+- **O contato:** ela pede o nome e o celular com DDD logo depois da primeira ajuda útil; se a pessoa não quiser,
   ela continua ajudando e pede de novo uma vez, quando o projeto já tiver aparelhos ou antes do fim do limite. O
   contato vai à Maria pelo mesmo caminho protegido do formulário (o cabeçalho de origem, a armadilha contra robô e o
   limite), com a origem da visita (DEC-238) e o resumo do projeto montado. A equipe da AVX chama a pessoa depois.

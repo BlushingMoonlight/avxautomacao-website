@@ -141,7 +141,7 @@ async function enviar(page) {
   }));
   await page.evaluate(() => { const c = document.getElementById('cookie-banner'); if (c) c.remove(); });
   await page.fill('#cf-name', 'Pessoa de Teste');
-  await page.fill('#cf-email', 'teste@exemplo.com');
+  await page.fill('#cf-phone', '(00) 90000-0000');
   await page.evaluate(() => { document.getElementById('mais-mensagem').open = true; });   // a mensagem é opcional e fica recolhida
   await page.fill('#cf-message', 'Mensagem de teste.');
   await page.click('#form-submit');

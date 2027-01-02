@@ -43,7 +43,7 @@ mudar endereço nenhum. Uma página que o site não tem passa por um fluxo aqui 
 O acabamento não muda o fluxo: as mesmas páginas, as mesmas seções na mesma ordem, os mesmos textos e os mesmos toques.
 O que o método contou, a 390 e a 1024 px, e que continua valendo: uma ação principal em cada página; a chamada do Início
 antes da primeira rolagem; a ordem de página de venda (promessa, prova, como funciona, perguntas e chamada final, sem
-preço); o formulário com dois toques e quatro campos, só o nome e o e-mail obrigatórios; 4 toques do Início, de um guia ou de um
+preço); o formulário com dois toques e quatro campos, só o nome e o celular obrigatórios (DEC-287); 4 toques do Início, de um guia ou de um
 PDF até o pedido enviado (o simulador é opcional). O fluxo do Início mudou com a DEC-265 ([`inicio.md`](inicio.md)).
 
 As três etapas estão concluídas. A 0 não mexe no que a pessoa faz: o conferidor de SEO e velocidade guarda o que o
