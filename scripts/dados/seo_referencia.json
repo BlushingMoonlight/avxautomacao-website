@@ -2953,7 +2953,7 @@
      "assets/casa/casa-viva-varanda-1280.webp 2400x1500 alt=\"\""
     ]
    },
-   "pesoKB": 1994
+   "pesoKB": 1994.1
   },
   "material/arquiteto/index.html": {
    "seo": {
@@ -3234,9 +3234,9 @@
      "h2: 1. Quem somos e como falar conosco",
      "h2: 2. Que dados tratamos e para quê",
      "h2: 3. O formulário de contato, a conversa no site e a prospecção",
-     "h3: A assistente virtual",
+     "h3: A Maria, o atendimento automático da AVX",
      "h3: A prospecção de empresas",
-     "h3: A conversa com a assistente virtual no site",
+     "h3: A conversa com a Maria no site",
      "h3: Os registros de um projeto contratado",
      "h2: 4. Simulador de projeto",
      "h2: 5. Com quem compartilhamos",
@@ -3255,7 +3255,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 180.9
+   "pesoKB": 180.6
   },
   "residencias/albamar/index.html": {
    "seo": {
