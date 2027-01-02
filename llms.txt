@@ -6,6 +6,8 @@
 
 - [Página inicial](https://avxautomacao.com.br/): o que é a AVX, a linha de produtos, o portfólio, como funciona e as perguntas frequentes.
 - [Simulador](https://avxautomacao.com.br/catalogo.html): defina os ambientes, escolha os aparelhos e gere um resumo do seu projeto em PDF ou envie para a equipe da AVX.
+- [Para arquitetos](https://avxautomacao.com.br/arquitetos/): o que o escritório recebe, as fases do projeto, quem responde por cada parte e dois documentos em PDF.
+- [Para incorporadoras](https://avxautomacao.com.br/incorporadoras/): o que deixar pronto em cada unidade, o que o morador escolhe depois e o suporte.
 - [Guias](https://avxautomacao.com.br/guias/): textos para entender a automação residencial antes de começar o projeto.
 
 ## A linha AVX

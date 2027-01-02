@@ -3,6 +3,8 @@
  "sitemap": [
   "https://avxautomacao.com.br/",
   "https://avxautomacao.com.br/catalogo.html",
+  "https://avxautomacao.com.br/arquitetos/",
+  "https://avxautomacao.com.br/incorporadoras/",
   "https://avxautomacao.com.br/privacidade.html",
   "https://avxautomacao.com.br/termos.html",
   "https://avxautomacao.com.br/guias/",
@@ -18,7 +20,8 @@
   "https://avxautomacao.com.br/guias/iluminacao-cenas-dimerizacao/",
   "https://avxautomacao.com.br/guias/infraestrutura-eletrica-e-rede/",
   "https://avxautomacao.com.br/guias/matter-thread-zigbee-wifi/",
-  "https://avxautomacao.com.br/guias/o-que-e-automacao-residencial/"
+  "https://avxautomacao.com.br/guias/o-que-e-automacao-residencial/",
+  "https://avxautomacao.com.br/guias/o-que-muda-o-preco-da-automacao/"
  ],
  "paginas": {
   "404.html": {
@@ -39,7 +42,100 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 67.1
+   "pesoKB": 67.8
+  },
+  "arquitetos/index.html": {
+   "seo": {
+    "titulo": "Automação residencial para arquitetos | AVX",
+    "descricao": "O que a AVX entrega ao escritório em cada fase do projeto, quem responde por cada parte da obra e dois documentos em PDF, sem cadastro.",
+    "canonical": "https://avxautomacao.com.br/arquitetos/",
+    "robots": "index, follow, max-image-preview:large",
+    "og": {
+     "og:type": "website",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/arquitetos/",
+     "og:title": "Automação residencial para arquitetos | AVX",
+     "og:description": "O que a AVX entrega ao escritório em cada fase do projeto, quem responde por cada parte da obra e dois documentos em PDF, sem cadastro.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Automação residencial para arquitetos | AVX",
+     "twitter:description": "O que a AVX entrega ao escritório em cada fase do projeto, quem responde por cada parte da obra e dois documentos em PDF, sem cadastro.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "WebPage",
+        "@id": "https://avxautomacao.com.br/arquitetos/",
+        "url": "https://avxautomacao.com.br/arquitetos/",
+        "name": "Automação residencial para arquitetos",
+        "description": "O que a AVX entrega ao escritório em cada fase do projeto, quem responde por cada parte da obra e dois documentos em PDF, sem cadastro.",
+        "inLanguage": "pt-BR",
+        "publisher": {
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AVX",
+          "item": "https://avxautomacao.com.br/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Para arquitetos",
+          "item": "https://avxautomacao.com.br/arquitetos/"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: A automação entra no projeto, antes de fechar o forro.",
+     "h2: O que o escritório recebe.",
+     "h3: Os pontos, por ambiente",
+     "h3: A proposta em PDF",
+     "h3: A conferência na obra",
+     "h3: Um ponto único de contato",
+     "h3: O responsável técnico",
+     "h3: O suporte fora do escritório",
+     "h2: Em cada fase do projeto.",
+     "h3: Estudo preliminar",
+     "h3: Anteprojeto",
+     "h3: Projeto executivo",
+     "h3: Infraestrutura",
+     "h3: Acabamento",
+     "h3: Entrega",
+     "h2: Quem responde por cada parte.",
+     "h3: O escritório",
+     "h3: A AVX",
+     "h3: A obra",
+     "h3: O cliente",
+     "h2: Os documentos para o projeto.",
+     "h2: Para ler antes do projeto.",
+     "h2: Leve a planta, mesmo em estudo.",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": [
+     "/assets/profissionais/casa-ao-anoitecer-1200.webp versoes=\"/assets/profissionais/casa-ao-anoitecer-760.webp 760w, /assets/profissionais/casa-ao-anoitecer-1200.webp 1200w\" 1200x900 alt=\"Casa de dois andares ao anoitecer, com as luzes acesas e um jardim na frente\""
+    ]
+   },
+   "pesoKB": 266.3
   },
   "catalogo.html": {
    "seo": {
@@ -409,7 +505,7 @@
      "assets/3d/imagens/avx-suporte-retratil.webp 72x72 alt=\"\""
     ]
    },
-   "pesoKB": 296
+   "pesoKB": 297
   },
   "guias/assistentes-de-voz-na-casa/index.html": {
    "seo": {
@@ -547,7 +643,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.6
+   "pesoKB": 96.4
   },
   "guias/automacao-no-projeto-de-arquitetura/index.html": {
    "seo": {
@@ -685,7 +781,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.6
+   "pesoKB": 96.4
   },
   "guias/automacao-sem-obra/index.html": {
    "seo": {
@@ -823,7 +919,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.2
+   "pesoKB": 96
   },
   "guias/cameras-seguranca-e-privacidade/index.html": {
    "seo": {
@@ -962,7 +1058,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 93.8
+   "pesoKB": 94.6
   },
   "guias/casa-de-praia-e-segunda-residencia/index.html": {
    "seo": {
@@ -1101,7 +1197,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.2
+   "pesoKB": 96
   },
   "guias/casa-que-funciona-sem-internet/index.html": {
    "seo": {
@@ -1239,7 +1335,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.3
+   "pesoKB": 96.1
   },
   "guias/climatizacao-e-energia/index.html": {
    "seo": {
@@ -1378,7 +1474,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.2
+   "pesoKB": 95.9
   },
   "guias/como-escolher-empresa-de-automacao/index.html": {
    "seo": {
@@ -1517,7 +1613,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 96
+   "pesoKB": 96.7
   },
   "guias/cortinas-e-persianas-motorizadas/index.html": {
    "seo": {
@@ -1656,7 +1752,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 94.8
+   "pesoKB": 95.6
   },
   "guias/iluminacao-cenas-dimerizacao/index.html": {
    "seo": {
@@ -1795,7 +1891,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 94.1
+   "pesoKB": 94.9
   },
   "guias/index.html": {
    "seo": {
@@ -1865,7 +1961,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 87.3
+   "pesoKB": 88.5
   },
   "guias/infraestrutura-eletrica-e-rede/index.html": {
    "seo": {
@@ -2006,7 +2102,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 98.6
+   "pesoKB": 99.4
   },
   "guias/matter-thread-zigbee-wifi/index.html": {
    "seo": {
@@ -2144,7 +2240,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 95.9
+   "pesoKB": 96.7
   },
   "guias/o-que-e-automacao-residencial/index.html": {
    "seo": {
@@ -2282,7 +2378,244 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 93.2
+   "pesoKB": 94
+  },
+  "guias/o-que-muda-o-preco-da-automacao/index.html": {
+   "seo": {
+    "titulo": "Quanto custa automação residencial: o que muda | AVX",
+    "descricao": "O que faz o preço da automação residencial subir ou descer: os pontos, as cortinas, o som, a rede, o neutro e a fase da obra. E como comparar propostas.",
+    "canonical": "https://avxautomacao.com.br/guias/o-que-muda-o-preco-da-automacao/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/o-que-muda-o-preco-da-automacao/",
+     "og:title": "Quanto custa automação residencial: o que faz o preço mudar",
+     "og:description": "O que faz o preço da automação residencial subir ou descer: os pontos, as cortinas, o som, a rede, o neutro e a fase da obra. E como comparar propostas.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Quanto custa automação residencial: o que faz o preço mudar",
+     "twitter:description": "O que faz o preço da automação residencial subir ou descer: os pontos, as cortinas, o som, a rede, o neutro e a fase da obra. E como comparar propostas.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Quanto custa automação residencial: o que faz o preço mudar",
+        "description": "O que faz o preço da automação residencial subir ou descer: os pontos, as cortinas, o som, a rede, o neutro e a fase da obra. E como comparar propostas.",
+        "datePublished": "2027-01-02",
+        "dateModified": "2027-01-02",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/o-que-muda-o-preco-da-automacao/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Quanto custa automação residencial: o que faz o preço mudar",
+          "item": "https://avxautomacao.com.br/guias/o-que-muda-o-preco-da-automacao/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "Quanto custa automatizar uma casa?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Depende de quantos pontos entram, de quais sistemas (luz, cortina, som, clima, segurança) e do que a casa já tem de fiação e rede. Duas casas do mesmo tamanho podem ter valores bem diferentes. O número certo sai da planta ou da visita técnica."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "É mais barato automatizar na obra ou com a casa pronta?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Prever na obra costuma sair melhor, porque o neutro, os pontos das janelas e os caminhos de rede entram com a parede aberta. Com a casa pronta, o projeto parte do que já existe e usa módulos nas caixas e comunicação sem fio."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Dá para automatizar por partes?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Sim. Deixar a infraestrutura pronta e começar por alguns ambientes é um caminho comum. O que não convém adiar é o que fica dentro da parede e do forro."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O que uma proposta de automação precisa trazer?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "O Código de Defesa do Consumidor pede que o orçamento separe a mão de obra, os materiais e os equipamentos, e diga as condições de pagamento e as datas de início e de término. Peça também a lista por ambiente e o que fica de fora."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Automação residencial tem mensalidade?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Depende da empresa e dos serviços escolhidos. Pergunte o que é pago uma vez, o que é pago todo mês e o que para de funcionar se a mensalidade parar."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Quanto custa automação residencial: o que faz o preço mudar",
+     "h2: O que mais pesa na conta",
+     "h2: Os pontos, e não os metros",
+     "h2: O que a casa já tem",
+     "h2: A fase da obra",
+     "h2: Como comparar duas propostas",
+     "h2: Onde vale economizar, e onde não vale",
+     "h2: Perguntas frequentes",
+     "h3: Quanto custa automatizar uma casa?",
+     "h3: É mais barato automatizar na obra ou com a casa pronta?",
+     "h3: Dá para automatizar por partes?",
+     "h3: O que uma proposta de automação precisa trazer?",
+     "h3: Automação residencial tem mensalidade?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 97.9
+  },
+  "incorporadoras/index.html": {
+   "seo": {
+    "titulo": "Automação residencial para incorporadoras | AVX",
+    "descricao": "O que deixar pronto em cada unidade na obra, o que o morador escolhe depois e quem cuida do suporte. Uma proposta por empreendimento.",
+    "canonical": "https://avxautomacao.com.br/incorporadoras/",
+    "robots": "index, follow, max-image-preview:large",
+    "og": {
+     "og:type": "website",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/incorporadoras/",
+     "og:title": "Automação residencial para incorporadoras | AVX",
+     "og:description": "O que deixar pronto em cada unidade na obra, o que o morador escolhe depois e quem cuida do suporte. Uma proposta por empreendimento.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Automação residencial para incorporadoras | AVX",
+     "twitter:description": "O que deixar pronto em cada unidade na obra, o que o morador escolhe depois e quem cuida do suporte. Uma proposta por empreendimento.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "WebPage",
+        "@id": "https://avxautomacao.com.br/incorporadoras/",
+        "url": "https://avxautomacao.com.br/incorporadoras/",
+        "name": "Automação residencial para incorporadoras",
+        "description": "O que deixar pronto em cada unidade na obra, o que o morador escolhe depois e quem cuida do suporte. Uma proposta por empreendimento.",
+        "inLanguage": "pt-BR",
+        "publisher": {
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AVX",
+          "item": "https://avxautomacao.com.br/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Para incorporadoras",
+          "item": "https://avxautomacao.com.br/incorporadoras/"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Prepare as unidades na obra. O morador escolhe depois.",
+     "h2: O que deixar pronto em cada unidade.",
+     "h3: Neutro nas caixas",
+     "h3: Ponto nas janelas",
+     "h3: Luz em grupos",
+     "h3: Rede até o rack",
+     "h3: O lugar da Central",
+     "h3: Folga no quadro",
+     "h2: O que fica para o morador escolher.",
+     "h3: O que automatizar",
+     "h3: As cenas",
+     "h3: Como comandar",
+     "h2: Do empreendimento à unidade entregue.",
+     "h3: A reunião",
+     "h3: O estudo da planta",
+     "h3: A proposta",
+     "h3: A conferência",
+     "h3: A entrega",
+     "h2: Depois das chaves.",
+     "h3: Quem atende o morador",
+     "h3: A garantia",
+     "h3: Sem internet",
+     "h3: Sem cobrança mensal da AVX",
+     "h2: O que se combina na reunião.",
+     "h2: Para a equipe de projeto.",
+     "h2: Traga a planta do empreendimento.",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": [
+     "/assets/profissionais/quarto-na-cidade-1200.webp versoes=\"/assets/profissionais/quarto-na-cidade-760.webp 760w, /assets/profissionais/quarto-na-cidade-1200.webp 1200w\" 1200x900 alt=\"Quarto de apartamento com cortinas abertas e vista para prédios\""
+    ]
+   },
+   "pesoKB": 258.8
   },
   "index.html": {
    "seo": {
@@ -2620,7 +2953,7 @@
      "assets/casa/casa-viva-varanda-1280.webp 2400x1500 alt=\"\""
     ]
    },
-   "pesoKB": 1992.6
+   "pesoKB": 1994
   },
   "material/arquiteto/index.html": {
    "seo": {
@@ -2692,7 +3025,7 @@
      "../../assets/material/arquiteto-cozinha.jpg 1700x1133 alt=\"Cozinha com ilha clara, pendentes pretos e marcenaria em madeira\""
     ]
    },
-   "pesoKB": 1154.5
+   "pesoKB": 1154.6
   },
   "material/cliente/index.html": {
    "seo": {
@@ -2775,7 +3108,7 @@
      "../../assets/material/cliente-casa.jpg 1700x1275 alt=\"Casa contemporânea com piscina, deck e fechamento em madeira\""
     ]
    },
-   "pesoKB": 1543.8
+   "pesoKB": 1543.9
   },
   "material/ficha/index.html": {
    "seo": {
@@ -2834,7 +3167,7 @@
      "../../assets/3d/imagens/grande/avx-siren.webp 560x560 alt=\"AVX-Siren, em desenho 3D\""
     ]
    },
-   "pesoKB": 457.7
+   "pesoKB": 457.8
   },
   "privacidade.html": {
    "seo": {
@@ -2922,7 +3255,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 180.2
+   "pesoKB": 180.9
   },
   "residencias/albamar/index.html": {
    "seo": {
@@ -2963,7 +3296,7 @@
      "/assets/residencias/the-one-palace-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 453.2
+   "pesoKB": 454.5
   },
   "residencias/seas-palace/index.html": {
    "seo": {
@@ -3004,7 +3337,7 @@
      "/assets/residencias/yachthouse-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 386.9
+   "pesoKB": 388.2
   },
   "residencias/sky-tower/index.html": {
    "seo": {
@@ -3045,7 +3378,7 @@
      "/assets/residencias/albamar-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 358.9
+   "pesoKB": 360.1
   },
   "residencias/the-one-palace/index.html": {
    "seo": {
@@ -3086,7 +3419,7 @@
      "/assets/residencias/trevi-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 472.3
+   "pesoKB": 473.5
   },
   "residencias/trevi/index.html": {
    "seo": {
@@ -3127,7 +3460,7 @@
      "/assets/residencias/seas-palace-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 425.8
+   "pesoKB": 427.1
   },
   "residencias/yachthouse/index.html": {
    "seo": {
@@ -3168,7 +3501,7 @@
      "/assets/residencias/sky-tower-cartao.webp 960x600 alt=\"\""
     ]
    },
-   "pesoKB": 372.2
+   "pesoKB": 373.4
   },
   "termos.html": {
    "seo": {
@@ -3252,7 +3585,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 148.5
+   "pesoKB": 149.2
   }
  }
 }

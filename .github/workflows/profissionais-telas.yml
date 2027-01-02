@@ -1,0 +1,77 @@
+name: Telas de arquitetos e incorporadoras
+
+# O teste de tela de /arquitetos/ e /incorporadoras/ (scripts/testes/profissionais_paginas.mjs, DEC-284), no Chromium e no WebKit
+# (o motor do Safari), de 320 a 1920 px, com o caminho até o formulário. Nada sai para a internet. Roda só quando o PR mexe nelas
+# (ADR 0016, item 2), e só depois de a conferência leve passar (item 3). As capturas ficam no artefato, por 7 dias.
+on:
+  pull_request:
+    paths:
+      - 'arquitetos/**'
+      - 'incorporadoras/**'
+      - 'index.html'
+      - 'assets/profissionais/**'
+      - 'assets/inicio/inicio.js'
+      - 'assets/design/**'
+      - 'assets/site.css'
+      - 'guias/_fonte/molde.html'
+      - 'scripts/montar/profissionais_montar.mjs'
+      - 'scripts/testes/profissionais_paginas.mjs'
+      - 'scripts/testes/apoio/**'
+      - '.github/workflows/profissionais-telas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um push novo no mesmo PR cancela o teste velho (ADR 0016, item 1).
+concurrency:
+  group: profissionais-telas-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/conferir/verificar_site.mjs
+      - run: node scripts/conferir/verificar_design.mjs
+
+  telas:
+    needs: leve
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: [chromium, webkit]
+    env:
+      PLAYWRIGHT: '1.63.0'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # A chave tem o "3d" porque aqui entram o Chromium e o WebKit (a dos guias e a do material guardam só o Chromium).
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-3d-${{ runner.os }}-${{ env.PLAYWRIGHT }}
+      - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/testes/profissionais_paginas.mjs --motor=${{ matrix.motor }} --saida=telas-profissionais
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: telas-profissionais-${{ matrix.motor }}
+          path: telas-profissionais/
+          retention-days: 7

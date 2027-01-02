@@ -1,0 +1,52 @@
+/* As páginas de quem projeta e de quem constrói (/arquitetos/ e /incorporadoras/; DEC-284, o fluxo em
+   docs/fluxo/profissionais.md). Só tokens. O topo e o rodapé são os de todas as páginas (assets/site.css). */
+.prof main :is(h1, h2, h3, p, ol, ul, figure) { margin: 0; padding: 0; }
+.prof main :is(ol, ul) { list-style: none; }
+.prof main :is(h1, h2) { font-size: var(--letra-cena); font-weight: var(--peso-normal); line-height: var(--altura-linha-cena); letter-spacing: var(--ls-display); text-wrap: balance; }
+.prof main h3 { font-size: var(--letra-sub); font-weight: var(--peso-normal); line-height: 1.3; letter-spacing: var(--ls-display); text-wrap: balance; }
+.prof main h3 + p { margin-top: var(--espaco-2); color: var(--texto-2); font-weight: var(--peso-leitura); }
+
+/* O alto: o que é, a ação e a foto */
+.prof-alto { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-6); padding-top: var(--espaco-7); }
+.prof-alto__texto { display: grid; align-content: center; justify-items: start; }
+.prof main .prof-lead { margin-top: var(--espaco-5); max-width: 46ch; color: var(--texto-2); font-size: var(--letra-fala); }
+.prof-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3) var(--espaco-5); margin-top: var(--espaco-6); }
+.prof-elo { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto); text-underline-offset: .3em; }
+.prof-alto img { width: 100%; height: auto; }
+.prof-alto figcaption { margin-top: var(--espaco-2); color: var(--texto-2); font-size: var(--letra-rotulo); }
+
+/* As seções */
+.prof-secao { padding-top: clamp(4rem, 8vw, 7rem); }
+.prof main .prof-intro { margin-top: var(--espaco-4); max-width: 56ch; color: var(--texto-2); font-size: var(--letra-fala); }
+.prof-blocos, .prof-fases, .prof-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-6); }
+.prof main :is(.prof-blocos, .prof-fases, .prof-links, .prof-lista) { margin-top: var(--espaco-6); }
+.prof-blocos p { max-width: 46ch; }
+.prof main .prof-fases { gap: 0; }
+.prof-fases li { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--espaco-4) 0; border-top: var(--espessura-linha) solid var(--linha); }
+.prof-fases li:last-child { border-bottom: var(--espessura-linha) solid var(--linha); }
+.prof main .prof-links { gap: 0; }
+.prof-links a { display: grid; gap: var(--espaco-1); padding: var(--espaco-4) 0; border-top: var(--espessura-linha) solid var(--linha); color: var(--texto); text-decoration: none; }
+.prof-links li:last-child a { border-bottom: var(--espessura-linha) solid var(--linha); }
+.prof-links b { font-size: var(--letra-sub); font-weight: var(--peso-normal); line-height: 1.3; letter-spacing: var(--ls-display); text-decoration: underline; text-decoration-thickness: var(--espessura-linha); text-underline-offset: .25em; }
+.prof-links span { max-width: 62ch; color: var(--texto-2); }
+.prof-lista { display: grid; gap: var(--espaco-3); max-width: 62ch; }
+.prof-lista li { padding-left: var(--espaco-5); color: var(--texto-2); font-weight: var(--peso-leitura); position: relative; }
+.prof-lista li::before { content: ""; position: absolute; left: 0; top: .75em; width: var(--espaco-3); height: var(--espessura-linha); background: var(--texto-2); }
+.prof-chamada { padding-bottom: clamp(4rem, 8vw, 7rem); }
+.prof-chamada .botao { margin-top: var(--espaco-6); }
+@media (hover: hover) { .prof-links a:hover b { text-decoration-thickness: var(--regua-altura); } }
+
+@media (min-width: 44rem) {
+  .prof-blocos { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-7); }
+  .prof-fases li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--espaco-7); align-items: baseline; }
+  .prof main .prof-fases h3 + p { margin-top: 0; }
+}
+@media (min-width: 64rem) {
+  .prof-alto { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--espaco-7); padding-top: var(--espaco-8); }
+  .prof-blocos--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .prof-blocos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--espaco-6); }
+}
+@media (max-width: 43.99rem) {
+  .prof main :is(h1, h2) { font-size: var(--letra-cena-celular); }
+  .prof-alto { padding-top: var(--espaco-6); }
+}

@@ -115,12 +115,15 @@ function avxOrigemAgora(){
 })();
 
 /* ---------- quem é a pessoa: pelo link de cada PDF (DEC-238; o material dos arquitetos chega marcado, pela campanha do
-   link) e pelo "Falar de um projeto do escritório" (DEC-265). A pessoa pode trocar, e o resumo do simulador passa por cima. ---------- */
+   link), pela página de onde ela acabou de vir, a dos arquitetos ou a das incorporadoras (DEC-284), e pelo "Falar de um projeto
+   do escritório" (DEC-265). A pessoa pode trocar, e o resumo do simulador passa por cima. ---------- */
 function avxQuemE(valor){ const r=[...document.querySelectorAll('#contact-form input[name="subject"]')].find(x=>x.value===valor); if(r) r.checked=true; }
 (function(){
   const TIPO={'material-arquiteto':'parceria-arquiteto'};
   let o=null; try{ o=JSON.parse(sessionStorage.getItem('avxOrigem')||'null'); }catch(e){}
   const tipo=TIPO[(o||avxOrigemAgora()).utm_campaign]; if(tipo) avxQuemE(tipo);
+  const PAGINA={'/arquitetos/':'parceria-arquiteto','/incorporadoras/':'incorporadora'};
+  try{ const de=new URL(document.referrer); if(de.origin===location.origin&&PAGINA[de.pathname]) avxQuemE(PAGINA[de.pathname]); }catch(e){}
   document.querySelectorAll('[data-perfil]').forEach(a=>a.addEventListener('click',()=>avxQuemE(a.dataset.perfil)));
 })();
 

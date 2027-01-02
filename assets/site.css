@@ -14,7 +14,7 @@ p { text-wrap: pretty; }
 img { max-width: 100%; display: block; }
 .miolo { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: var(--shell); padding-right: var(--shell); }
 
-/* O topo, o mesmo em todas as páginas (DEC-265): o logo, três destinos e a ação, "Marcar a reunião", sempre com o mesmo nome
+/* O topo, o mesmo em todas as páginas (DEC-265): o logo, quatro destinos e a ação, "Marcar a reunião", sempre com o mesmo nome
    e só com a borda (a cheia, em vermelho, é a da página). No Início, ele some no céu da casa e ganha fundo depois:
    o data-fundo vem do assets/app/casa.js. */
 .site-topo {
@@ -62,6 +62,8 @@ img { max-width: 100%; display: block; }
    tela: nela o rem é o da letra que a pessoa usa, e o que sai não recebe o foco do teclado */
 .site-topo { container-type: inline-size; }
 @container (max-width: 21.99rem) { .site-topo__acao { display: none; } }
+/* Na tela larga com a letra ampliada, os quatro destinos não cabem na linha: ficam no menu, como no celular */
+@media (min-width: 64rem) { @container (max-width: 52rem) { .site-menu { display: none; } .site-menu-m { display: block; } } }
 
 /* O corpo do simulador: os blocos, um embaixo do outro */
 .site-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-8); padding-top: var(--espaco-7); padding-bottom: var(--espaco-8); }
