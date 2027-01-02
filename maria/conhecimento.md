@@ -109,6 +109,36 @@ resposta R-010.
 - revisar em: 2027-06-04
 - origem: o site (o slide de voz e a linha das marcas) e a DEC-007, 04/12/2026
 
+### A AVX atende apartamento pronto, sem fio neutro?
+- id: R-037
+- resposta: Sim. A AVX atende casa e apartamento prontos, também sem o fio neutro nas caixas dos
+  interruptores. A visita técnica confere a instalação antes da proposta, que diz o que entra em cada ponto.
+- site: sim
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
+### Dá para começar por um cômodo e aumentar depois?
+- id: R-038
+- resposta: Sim. Dá para começar por um cômodo e aumentar depois.
+- site: sim
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
+### A AVX aproveita os aparelhos que eu já tenho?
+- id: R-039
+- resposta: Sim. A câmera, a fechadura, o ar-condicionado e o assistente de voz que a casa já tem podem entrar no projeto.
+  A equipe confere os modelos antes da proposta. É compatibilidade, sem vínculo oficial com as marcas.
+- site: sim
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
+### Se eu me mudar, dá para levar a automação?
+- id: R-040
+- resposta: Sim, dá para levar. Antes da mudança, fale com a equipe da AVX.
+- site: sim
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
 ### A valorização do imóvel
 - id: R-008
 - resposta: A valorização estimada é de até 11,3%, que é a média que a AVX apurou em imóveis automatizados por ela e
@@ -169,10 +199,10 @@ resposta R-010.
 ### A AVX atende incorporadoras?
 - id: R-015
 - resposta: Na incorporadora, a AVX faz uma proposta por empreendimento, e cada unidade é uma casa, entregue ao
-  morador final. A equipe da AVX trata do empreendimento na reunião.
+  morador final, quantas forem as unidades. A equipe da AVX trata do empreendimento na reunião.
 - site: sim
 - revisar em: 2027-06-04
-- origem: DEC-103 e DEC-025, 04/12/2026
+- origem: DEC-103, DEC-025 e DEC-286, 01/01/2027
 
 ### Que normas e métodos a AVX segue?
 - id: R-016
@@ -223,8 +253,8 @@ resposta R-010.
 
 ### Como pedir uma proposta?
 - id: R-022
-- resposta: Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde e combina a conversa sobre o
-  projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF,
+- resposta: Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde, geralmente em até 24 horas, e combina a
+  conversa sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF,
   com validade de 15 dias.
 - site: só
 - revisar em: 2027-06-04
@@ -382,6 +412,68 @@ resposta R-010.
 - revisar em: 2027-06-22
 - origem: a DEC-283, 31/12/2026
 
+### Automação que outra empresa deixou pela metade
+- id: R-041
+- resposta: A AVX assume automação que outra empresa começou e não terminou. Antes da proposta, a equipe confere o que já
+  está instalado.
+- site: não
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
+### A internet e o Wi-Fi da casa
+- id: R-042
+- resposta: A internet da casa e a melhoria do sinal são contratadas à parte, pelo cliente. O que os aparelhos pedem da rede
+  está na R-027, e a casa não depende da internet para funcionar (R-005).
+- site: não
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
+### Em quanto tempo a AVX responde
+- id: R-043
+- resposta: Geralmente, em até 24 horas, tanto o contato de quem quer um projeto quanto o chamado de quem já é cliente. É o
+  costume, não um prazo de contrato.
+- site: não
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
+### A forma de pagamento
+- id: R-044
+- resposta: A forma de pagamento é combinada caso a caso, com a equipe da AVX, e vai escrita na proposta.
+- site: não
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
+### O responsável técnico e o manual da entrega
+- id: R-045
+- resposta: O responsável técnico geralmente é o eletricista responsável ou, quando o projeto é assinado, o engenheiro. No
+  fim, o cliente recebe um manual com todas as informações da casa. Sobre a ART ou o TRT, vale a R-035.
+- site: não
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
+### Matter e os outros protocolos
+- id: R-046
+- resposta: A AVX usa em geral o MQTT, um protocolo aberto, pelo Wi-Fi da casa. Quando o projeto tem um aparelho que pede
+  Matter, ela integra por Matter.
+- site: não
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
+### O CNPJ da AVX
+- id: R-047
+- resposta: O CNPJ está no rodapé do avxautomacao.com.br.
+- site: não
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
+### Prédio inteiro e número de unidades
+- id: R-048
+- resposta: A AVX atende quantas unidades o empreendimento precisar. Ela ainda não automatizou um prédio inteiro, e como
+  atender um empreendimento desse porte é conversa da reunião com a equipe.
+- site: não
+- revisar em: 2027-06-22
+- origem: DEC-286, 01/01/2027
+
 ## O que ela nunca diz
 
 - **Os claims fora da redação fechada.** Só estes, copiados como estão: "instalação sem obras, em média 7 dias úteis";
@@ -406,6 +498,8 @@ resposta R-010.
 - **Do AVX-Suporte Retrátil:** medida além das da DEC-236 (até 111 mm de diâmetro, 110 mm de altura e 530 g; 130 por
   125 mm por dentro; furo de 135 a 140 mm; até 1 kg; curso de 130 mm), que a câmera vem junto, parceria com fabricante
   de câmera, condição de venda diferente da dos outros produtos (DEC-247).
+- **Que os aparelhos são homologados ou certificados** por um órgão, nem código de homologação: quem pergunta vai à
+  equipe da AVX.
 - **A plataforma por trás do app:** nem o nome dela, nem de que o app é feito por dentro; o app aparece no site só
   como a demonstração do Início, nunca como produto à parte (DEC-239).
 - **O nome de quem atende pela AVX:** para fora, quem atende e faz a reunião é "a equipe da AVX" (DEC-226).

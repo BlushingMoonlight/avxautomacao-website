@@ -37,6 +37,26 @@
       "resposta": "A casa responde pelo app no celular, pela voz e por um toque no interruptor. Os assistentes de voz e os sistemas de som entram como compatibilidade, sem vínculo oficial com as marcas."
     },
     {
+      "id": "R-037",
+      "pergunta": "A AVX atende apartamento pronto, sem fio neutro?",
+      "resposta": "Sim. A AVX atende casa e apartamento prontos, também sem o fio neutro nas caixas dos interruptores. A visita técnica confere a instalação antes da proposta, que diz o que entra em cada ponto."
+    },
+    {
+      "id": "R-038",
+      "pergunta": "Dá para começar por um cômodo e aumentar depois?",
+      "resposta": "Sim. Dá para começar por um cômodo e aumentar depois."
+    },
+    {
+      "id": "R-039",
+      "pergunta": "A AVX aproveita os aparelhos que eu já tenho?",
+      "resposta": "Sim. A câmera, a fechadura, o ar-condicionado e o assistente de voz que a casa já tem podem entrar no projeto. A equipe confere os modelos antes da proposta. É compatibilidade, sem vínculo oficial com as marcas."
+    },
+    {
+      "id": "R-040",
+      "pergunta": "Se eu me mudar, dá para levar a automação?",
+      "resposta": "Sim, dá para levar. Antes da mudança, fale com a equipe da AVX."
+    },
+    {
       "id": "R-009",
       "pergunta": "Qual é o melhor momento para começar?",
       "resposta": "O melhor momento é o projeto executivo, com o elétrico e o luminotécnico, antes do forro e da marcenaria. Com a casa pronta também é possível: por isso há uma visita técnica antes da proposta."
@@ -49,7 +69,7 @@
     {
       "id": "R-015",
       "pergunta": "A AVX atende incorporadoras?",
-      "resposta": "Na incorporadora, a AVX faz uma proposta por empreendimento, e cada unidade é uma casa, entregue ao morador final. A equipe da AVX trata do empreendimento na reunião."
+      "resposta": "Na incorporadora, a AVX faz uma proposta por empreendimento, e cada unidade é uma casa, entregue ao morador final, quantas forem as unidades. A equipe da AVX trata do empreendimento na reunião."
     },
     {
       "id": "R-016",
@@ -74,7 +94,7 @@
     {
       "id": "R-022",
       "pergunta": "Como pedir uma proposta?",
-      "resposta": "Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde e combina a conversa sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF, com validade de 15 dias."
+      "resposta": "Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde, geralmente em até 24 horas, e combina a conversa sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF, com validade de 15 dias."
     },
     {
       "id": "R-023",
