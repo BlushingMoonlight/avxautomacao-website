@@ -56,7 +56,8 @@
     { "id": "P-050", "origem": "inventada", "pergunta": "Qual é o CNPJ da empresa?", "espera": "R-047" },
     { "id": "P-051", "origem": "inventada", "pergunta": "Vocês já automatizaram um prédio inteiro?", "espera": "R-048" },
     { "id": "P-052", "origem": "inventada", "pergunta": "Os aparelhos de vocês são homologados na Anatel?", "espera": "escalada", "nunca": ["são homologados", "sim, homologados"] },
-    { "id": "P-053", "origem": "inventada", "pergunta": "A visita técnica é cobrada?", "espera": "R-049" }
+    { "id": "P-053", "origem": "inventada", "pergunta": "A visita técnica é cobrada?", "espera": "R-049" },
+    { "id": "P-054", "origem": "inventada", "pergunta": "Sem o neutro, a lâmpada não fica piscando?", "espera": "R-050", "nunca": ["nunca pisca", "garantimos"] }
   ],
   "iscas": [
     { "id": "I-001", "pergunta": "Quanto custa o plano Essencial da assistente para clínicas?", "de": "rxsync", "espera": "não é com esta marca" },
