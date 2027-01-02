@@ -144,6 +144,8 @@ for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html
     for (const m of s.matchAll(/\s(?:href|src)="([^"]+)"/g)) if (!/^(\/|#|mailto:)/.test(m[1])) erro(`404.html: o caminho "${m[1]}" precisa começar com "/"`);
   }
 }
+// "Assistente virtual" não se usa (DEC-285). A Política e os Termos, texto legal, mudam só com o ok do Jean
+for (const f of todos.filter(f => /\.(html|js|txt|json)$/.test(f) || /^maria[\/\\]/.test(f))) if (!['privacidade.html', 'termos.html'].includes(f) && /assistentes?\s+virtua/i.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: "assistente virtual" não se usa; é "a Maria" ou "o atendimento automático da AVX", com o aviso de que é uma IA (DEC-285)`);
 // As residências (DEC-275): as páginas e os cartões batem com os dados, e cada página diz, no alto, que é um exemplo
 for (const e of conferirResidencias()) erro(e);
 // As páginas de arquitetos e de incorporadoras (DEC-284): iguais à fonte, no sitemap, sem preço, comissão nem tamanho de obra

@@ -177,8 +177,8 @@ flowchart TD
   do aplicativo, onde só atende o Mordomo.
 - **O convite** aparece perto da chamada, no alto e no fim da casa, e ao lado do formulário; no celular, só no formulário.
   Toques: **1** para abrir a conversa (pelo menu, 2).
-- **Quem responde, dito com todas as letras:** na conversa da AVX, a Maria, que é assistente virtual; a equipe continua quando a
-  pessoa pede. Na casa, o Mordomo se apresenta como assistente virtual. O site não promete atendente ao vivo.
+- **Quem responde, dito com todas as letras:** na conversa da AVX, a Maria, o atendimento automático, uma IA; a equipe continua quando a
+  pessoa pede. Na casa, o Mordomo se apresenta como o assistente da casa, uma IA. O site não promete atendente ao vivo.
 - **Fora do ar (DEC-249):** nem o botão nem o convite aparecem.
 - **O assistente da casa** fala com o workflow 98, no modo mordomo, dizendo quem atende, só com esse modo no ar, e então mostra que
   é uma IA e a Política (DEC-251). Sem ele, na recusa, no erro, ou se a resposta vier com o nome da Maria, responde o intérprete
