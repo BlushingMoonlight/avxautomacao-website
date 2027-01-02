@@ -10,6 +10,7 @@ import { testes } from './testes_tela.mjs';
 import { conferir as conferirCsp } from '../montar/csp.mjs';
 import { N8N_DA_MARIA, textosDoArquivo } from './maria_conhecimento.mjs';
 import { conferir as conferirCasa } from '../montar/casa_montar.mjs';
+import { conferir as conferirProfissionais, PDFS as PDFS_ABERTOS } from '../montar/profissionais_montar.mjs';
 import { conferir as conferirResidencias, RESIDENCIAS, AVISO } from '../montar/residencias_montar.mjs';
 // O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222): o
 // endereço é público por natureza; a proteção é o cabeçalho de origem, a armadilha contra robô e o limite por hora.
@@ -43,6 +44,7 @@ for (const f of htmls) {
     let u = m[1].trim();
     if (!u || /^(https?:|mailto:|tel:|#|javascript:|data:|\/\/|\{|\$)/i.test(u) || /['+]/.test(u) || u.includes('${')) continue;
     u = u.split('#')[0].split('?')[0]; if (!u) continue;
+    if (PDFS_ABERTOS.includes(u)) continue;   // os PDFs abertos (DEC-284) nascem na publicação, e não no repositório; o profissionais_montar.mjs confere que ela os gera
     let alvo = u.startsWith('/') ? path.join('.', u) : path.join(path.dirname(f), u);
     try { alvo = decodeURIComponent(alvo); } catch {}
     if (fs.existsSync(alvo) && fs.statSync(alvo).isDirectory()) alvo = path.join(alvo, 'index.html');
@@ -120,7 +122,7 @@ for (const f of ['index.html', 'catalogo.html']) {
 }
 // O topo e o rodapé do site novo, iguais em todas as páginas (DEC-234): o menu do celular é um details só (abre sem
 // JavaScript; o script, onde houver, só melhora), e os e-mails do rodapé são links mailto.
-for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html', '404.html', ...htmls.filter(h => /^(?:guias|residencias)[\/\\]/.test(h) && !h.includes('_fonte'))]) {
+for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html', '404.html', ...htmls.filter(h => /^(?:guias|residencias|arquitetos|incorporadoras)[\/\\]/.test(h) && !h.includes('_fonte'))]) {
   if (!fs.existsSync(f)) continue;
   const s = fs.readFileSync(f, 'utf8');
   if (!/<details class="site-menu-m">\s*<summary class="botao site-abrir">/.test(s) || /id="menu-abrir"/.test(s)) erro(`${f}: o menu do celular é o details "site-menu-m" do site novo, o mesmo em todas as páginas`);
@@ -131,7 +133,7 @@ for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html
   const rodape = f => { const m = fs.readFileSync(f, 'utf8').match(/<footer class="miolo site-rodape">([\s\S]*?)<\/footer>/); if (!m) return null;
     return [...m[1].replace(/<!--[\s\S]*?-->/g, '').matchAll(/href="([^"]*)"|>([^<>]+)</g)].map(x => x[1] !== undefined ? x[1].replace(/^\/?(index\.html)?/, '').replace(/^#top$/, '') : x[2].trim()).filter(Boolean).join(' | '); };
   const base = rodape('index.html');
-  for (const f of ['catalogo.html', 'privacidade.html', 'termos.html', '404.html', ...htmls.filter(h => /^(?:guias|residencias)[\/\\]/.test(h) && !h.includes('_fonte'))]) if (fs.existsSync(f) && rodape(f) !== base) erro(`${f}: o rodapé não é o mesmo do Início (DEC-259)`);
+  for (const f of ['catalogo.html', 'privacidade.html', 'termos.html', '404.html', ...htmls.filter(h => /^(?:guias|residencias|arquitetos|incorporadoras)[\/\\]/.test(h) && !h.includes('_fonte'))]) if (fs.existsSync(f) && rodape(f) !== base) erro(`${f}: o rodapé não é o mesmo do Início (DEC-259)`);
 }
 // O endereço errado (404.html): o GitHub Pages o serve em qualquer profundidade, então todo caminho é absoluto; fora da busca.
 {
@@ -144,6 +146,8 @@ for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html
 }
 // As residências (DEC-275): as páginas e os cartões batem com os dados, e cada página diz, no alto, que é um exemplo
 for (const e of conferirResidencias()) erro(e);
+// As páginas de arquitetos e de incorporadoras (DEC-284): iguais à fonte, no sitemap, sem preço, comissão nem tamanho de obra
+for (const e of conferirProfissionais()) erro(e);
 for (const r of RESIDENCIAS) { const f = `residencias/${r.endereco}/index.html`, s = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; if (!/<meta name="robots" content="noindex">/.test(s)) erro(`${f}: falta o noindex enquanto for exemplo`); if (!s.slice(0, s.indexOf('</section>')).includes(AVISO(r))) erro(`${f}: falta, no alto, o aviso de que é um exemplo`); if (/ld\+json/.test(s)) erro(`${f}: o exemplo fica fora dos dados estruturados`); }
 if ((fs.readFileSync('index.html', 'utf8').match(/class="residencia"[\s\S]*?<small>Imagem ilustrativa<\/small>/g) || []).length !== RESIDENCIAS.length) erro('index.html: cada cartão de residência leva "Imagem ilustrativa"');
 // Estilos próprios em assets/ (fora a fonte) seguem a paleta e a escala

@@ -332,19 +332,20 @@ resposta R-010.
   interiores: o que a automação pede do projeto e em que fase da obra. "AVX para a sua casa", para quem quer
   automatizar a própria casa: o que muda no uso, os prazos e o que acontece sem internet. "Ficha técnica", para
   arquitetos e designers de interiores, junto com o primeiro: o ponto, a tomada, a rede e o espaço que cada família pede.
+  Os dois para arquitetos ficam abertos no site, na página "Arquitetos", sem cadastro.
 - site: não
 - revisar em: 2027-06-22
-- origem: o material de vendas do site (DEC-177, DEC-180, DEC-246), 23/12/2026
+- origem: o material de vendas do site (DEC-177, DEC-180, DEC-246) e os PDFs abertos (DEC-284), 02/01/2027
 
 ### O que tem no site
 - id: R-032
 - resposta: No avxautomacao.com.br há o simulador, em que a pessoa monta o projeto ambiente por ambiente, sem preço, e
   baixa o resumo em PDF ou manda à equipe pelo formulário; os guias, que explicam automação residencial antes de
-  começar o projeto; e uma seleção de residências entregues, em Itapema, Balneário Camboriú e Curitiba, com
+  começar o projeto, e o que faz o preço mudar, sem valores; uma página para arquitetos e outra para incorporadoras; e uma seleção de residências entregues, em Itapema, Balneário Camboriú e Curitiba, com
   imagens ilustrativas, que não são fotos delas.
 - site: não
 - revisar em: 2027-06-22
-- origem: o Início, o simulador, os guias e as residências do site (DEC-275), 31/12/2026
+- origem: o Início, o simulador, os guias, as residências (DEC-275) e as páginas de arquitetos e de incorporadoras (DEC-284), 02/01/2027
 
 ### Economia de energia
 - id: R-033

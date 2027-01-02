@@ -28,6 +28,9 @@ Os fluxos das mudanças de 17/12/2026 (DEC-239), aprovados pelo Jean em 17/12/20
   mesma casa, em nove paradas, com o aplicativo ao lado, e a reunião como chamada única;
 - [`simulador.md`](simulador.md): o 3D ao lado de cada aparelho do simulador e a Maria conversando dentro do site.
 
+O das residências é o [`residencias.md`](residencias.md) (DEC-275); o das páginas de arquitetos e de incorporadoras, o
+[`profissionais.md`](profissionais.md) (DEC-284).
+
 O fluxo do que a AVX diz de si para fora, sem servidor (DEC-256), é o [`api.md`](api.md).
 
 Fora deles, o caminho de quem vai morar na casa e do arquiteto (o Início, o simulador e o formulário, que vai
@@ -58,8 +61,8 @@ A 2 fecha o acabamento, com os mesmos toques:
   abre, e o caminho é só "‹ Guias", que volta à lista;
 - no simulador, o "Excluir" do ambiente atual fica no fim do grupo dos ambientes, depois do "Criar ambiente", com a mesma
   confirmação; o pedido sem aparelhos não sai, e a pessoa lê o porquê;
-- vindo do link de um PDF, o formulário já chega com o tipo do pedido escolhido ("Parceria
-  Arquiteto / Designer" pelo dos arquitetos); a pessoa pode trocar, e o resumo do simulador passa por cima;
+- vindo do link de um PDF, o formulário já chega com o tipo do pedido escolhido ("Arquiteto
+  ou designer" pelo dos arquitetos); a pessoa pode trocar, e o resumo do simulador passa por cima;
 - a origem que vai à Maria é a do começo da visita (a página onde a pessoa entrou, o site que a trouxe e a campanha),
   guardada só na aba do navegador pelo Início e pelo simulador, sem cookie e sem envio ao Google, e some ao fechar a
   aba; vindo de um guia, a página é a do guia. Os campos que a Maria recebe não mudam; a Política diz isso desde a
