@@ -474,6 +474,13 @@ resposta R-010.
 - revisar em: 2027-06-22
 - origem: DEC-286, 01/01/2027
 
+### O custo da visita técnica
+- id: R-049
+- resposta: Na casa pronta, a visita técnica não tem custo. Na obra, em vez da visita, a equipe da AVX estuda a planta.
+- site: não
+- revisar em: 2027-06-22
+- origem: DEC-099, 01/01/2027
+
 ## O que ela nunca diz
 
 - **Os claims fora da redação fechada.** Só estes, copiados como estão: "instalação sem obras, em média 7 dias úteis";
