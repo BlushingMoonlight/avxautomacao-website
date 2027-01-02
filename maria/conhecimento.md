@@ -481,6 +481,13 @@ resposta R-010.
 - revisar em: 2027-06-22
 - origem: DEC-099, 01/01/2027
 
+### A lâmpada pode piscar sem o fio neutro?
+- id: R-050
+- resposta: Dificilmente. Não é para a lâmpada piscar, e a visita técnica confere a instalação antes da proposta.
+- site: não
+- revisar em: 2027-06-22
+- origem: DEC-286, 02/01/2027
+
 ## O que ela nunca diz
 
 - **Os claims fora da redação fechada.** Só estes, copiados como estão: "instalação sem obras, em média 7 dias úteis";
@@ -507,6 +514,7 @@ resposta R-010.
   de câmera, condição de venda diferente da dos outros produtos (DEC-247).
 - **Que os aparelhos são homologados ou certificados** por um órgão, nem código de homologação: quem pergunta vai à
   equipe da AVX.
+- **Que a lâmpada nunca pisca sem o fio neutro:** vale só a R-050.
 - **A plataforma por trás do app:** nem o nome dela, nem de que o app é feito por dentro; o app aparece no site só
   como a demonstração do Início, nunca como produto à parte (DEC-239).
 - **O nome de quem atende pela AVX:** para fora, quem atende e faz a reunião é "a equipe da AVX" (DEC-226).
