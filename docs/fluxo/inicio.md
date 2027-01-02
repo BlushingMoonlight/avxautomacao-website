@@ -24,7 +24,7 @@ flowchart TD
   G --> H["00h20, a Central<br/>(a internet cai, e nada para)"]
   H --> I["A casa inteira<br/>(a pessoa comanda; a chamada de novo)"]
   I --> J["08h00, a manhã: do projeto à casa pronta, em 5 passos"]
-  J --> K["Para quem projeta"]
+  J --> K["Para quem projeta<br/>(leva às páginas de arquitetos e de incorporadoras)"]
   K --> L["Perguntas frequentes"]
   L --> M["Marque a reunião (o formulário)"]
 ```
@@ -212,7 +212,8 @@ flowchart TD
 
 "Marcar a reunião" é a única ação principal, sempre com o mesmo nome: no topo de todas as páginas, na abertura, no fim da casa
 e no formulário. "Montar meu projeto" é um link ao lado. "Falar de um projeto do escritório" leva ao mesmo formulário, já
-marcado como arquiteto. Do Início ao pedido enviado: **4 toques** (a chamada, o nome, o e-mail e o envio).
+marcado como arquiteto; "Ver o que o escritório recebe" e "Para incorporadoras" abrem a página de cada um
+(DEC-284, [`profissionais.md`](profissionais.md)). Do Início ao pedido enviado: **4 toques** (a chamada, o nome, o e-mail e o envio).
 
 ## O formulário
 

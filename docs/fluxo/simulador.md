@@ -1,6 +1,6 @@
 # Fluxo: o simulador, com o 3D dos aparelhos e a Maria
 
-O que muda no simulador (`catalogo.html`) e em todas as páginas do site, sem visual (o passo 1 do método). **Aprovado
+O simulador (`catalogo.html`) e a conversa com a Maria, sem visual (o passo 1 do método). **Aprovado
 pelo Jean em 17/12/2026**, com todas as sugestões aceitas (o fim do documento); é a base da prancheta e o que as
 sessões do Claude e o revisor seguem. A decisão é a DEC-239; o simulador
 continua o da prancheta aprovada (DEC-231) e do acabamento (DEC-238).
@@ -22,14 +22,18 @@ flowchart TD
   B -- "troca o ambiente" --> L
   B -- "Criar outro ambiente" --> N
   B -- "Ver resumo" --> R["Revê o projeto"]
+  R -- "Voltar aos ambientes" --> L
+  R -- "Recomeçar o projeto, com confirmação" --> N
   R --> P["Baixa o PDF"]
-  R --> F["Pede a proposta: o projeto vai na mensagem do formulário"]
+  R -- "Marcar a reunião" --> F["O formulário do Início, com Quem vai morar já escolhido e o projeto na mensagem"]
 ```
 
 - **Trocar de ambiente não perde o lugar:** a pessoa troca pela barra que acompanha a lista e continua na mesma
   categoria. Pelos nomes dos ambientes, no começo da página, também se troca.
 - **O que se faz com o ambiente atual** (clonar e excluir) vem depois de criar, com o nome dele escrito; o excluir por
   último, com a confirmação.
+- **O projeto fica só no navegador da pessoa**, até ela apagar ou recomeçar. Sem nenhum aparelho, o resumo e o pedido não abrem, e a
+  página diz por quê.
 - **O projeto na mensagem do formulário** (que leva até 3.000 letras): inteiro quando cabe; o que não cabe vai compacto,
   com todos os ambientes, os aparelhos e as quantidades, sem a descrição de cada um; se nem assim couber, com o total de
   cada ambiente e o total de cada aparelho. Nos dois casos, a tela avisa e pede para mandar também o PDF. O texto deixa
@@ -61,7 +65,7 @@ a casa, em que fase está a obra, o que ela quer resolver) e pede o contato o qu
 
 ```mermaid
 flowchart TD
-  E["Entrada na conversa<br/>(no simulador ou pelo atalho em qualquer página)"] --> O["A Maria se apresenta<br/>(Maria, assistente da AVX) e pergunta como ajudar"]
+  E["Entrada na conversa<br/>(no simulador, no Início, na Política ou nos Termos)"] --> O["A Maria se apresenta<br/>(Maria, assistente da AVX) e pergunta como ajudar"]
   O --> A["Ajuda e conhece a pessoa<br/>(a casa, a fase, o que ela quer)"]
   A --> K{"Ela já deixou o contato?"}
   K -- não --> P["A Maria pede o nome e um telefone ou e-mail<br/>(o quanto antes, depois da primeira ajuda)"]
@@ -79,13 +83,15 @@ flowchart TD
 - **No simulador:** a conversa vem junto do projeto. A Maria vê o que a pessoa já somou (os ambientes e os aparelhos)
   e pode sugerir o que falta; a pessoa continua somando pela lista. A Maria não soma nem tira aparelho sozinha: ela
   sugere, e a pessoa decide (item 3 do fim).
-- **Em qualquer página:** no computador, um atalho discreto no canto abre a mesma conversa. Ele sai da frente do texto,
+- **No Início, na Política e nos Termos:** no computador, um atalho discreto no canto abre a mesma conversa; os guias, as
+  residências e as páginas de arquitetos e de incorporadoras não têm a conversa. Ele sai da frente do texto,
   da chamada e do formulário que passam por baixo dele, e não abre sozinho. Abaixo de 1024 px (o celular e o iPad em pé), fora
   da casa do Início não há atalho: a conversa abre pelo "Fale com a AVX" do menu (2 toques) e pelos convites.
 - **Na lista do simulador (DEC-258):** o atalho sai da frente dos aparelhos, para nunca ficar em cima do que soma e tira;
   ali, a conversa abre pela barra que acompanha a lista.
-- **No Início (DEC-265):** o atalho fica à vista em toda parada da casa, embaixo do aplicativo (no celular, um balão no canto da
-  folha dele), e o convite "Só uma dúvida? Converse agora", perto da chamada e do formulário, abre a mesma conversa.
+- **No Início (DEC-265):** o atalho fica à vista em toda parada da casa, embaixo do aplicativo; no celular, a
+  conversa fica só no menu e no formulário (DEC-270). O convite "Só uma dúvida? Converse agora", perto da chamada e do formulário (no
+  celular, só no formulário), abre a mesma conversa.
 - **Só quando está no ar (DEC-249):** ao abrir a primeira página, o site pergunta à Maria, uma vez por aba e sem mandar
   nada da pessoa, se a conversa está no ar. Desligada, no limite, sem resposta ou sem rede, o atalho e a entrada do
   simulador não aparecem, e o caminho é o formulário, como sempre. Ligada do lado da Maria, ela aparece na próxima aba
@@ -124,10 +130,10 @@ flowchart TD
 | Ver um aparelho em 3D no simulador | 1 (e 1 para voltar) |
 | Trocar de ambiente, de qualquer ponto da lista | 2 (abrir a escolha e escolher) |
 | Ir a uma categoria, do alto da lista | 1 |
-| Abrir a conversa de qualquer página | 1 |
+| Abrir a conversa no Início, no simulador, na Política ou nos Termos | 1 (pelo menu, abaixo de 1024 px, 2) |
 | Deixar o contato na conversa | 0 além das mensagens (ela pede; a pessoa escreve) |
-| Do Início ao pedido pelo formulário | 5, como hoje (DEC-238) |
-| Pelo simulador até o pedido | 8 a 9, como hoje; a conversa é opcional e não soma toque ao caminho |
+| Do Início ao pedido pelo formulário | 4 (DEC-265) |
+| Pelo simulador até o pedido | 8 a 9; a conversa é opcional e não soma toque ao caminho |
 
 ## Decidido em 17/12/2026
 
@@ -136,8 +142,8 @@ O Jean aprovou este fluxo e aceitou todas as sugestões (DEC-239):
 1. **Modelo só para as famílias com variação:** sim. Além do AVX-Touchpad 1 a 4, o AVX-Socket & Touch 1 e 2 e o
    AVX-Plus-1 e 2 também viram um modelo só, com a variação certa, para o site ficar leve.
 2. **O AVX-Suporte Retrátil:** tem imagem, 3D e quantidade, como os outros (DEC-240 e DEC-247).
-3. **A Maria mexe no projeto?** Ela só sugere ("quer que eu some 2 AVX-Touchpad 3 na sala?") e a pessoa confirma com
-   1 toque; ela nunca muda o projeto sem a confirmação.
+3. **A Maria mexe no projeto?** Ela só sugere ("quer que eu some 2 AVX-Touchpad 3 na sala?") e nunca muda o projeto sem a
+   confirmação da pessoa. Como ficou no ar: não há botão de confirmar na conversa; quem soma é a pessoa, pela lista.
 4. **Como ela diz que a equipe chama depois:** "a equipe da AVX entra em contato pelo telefone que você deixar".
 5. **O limite:** 20 mensagens por conversa (a da Maria e a do assistente da casa de demonstração contam cada uma a sua), e um número pequeno de conversas por dia vindas do mesmo aparelho; o número exato fica com a Maria, que confere do lado dela.
 6. **Quando ela pede o contato:** depois da primeira resposta útil (na segunda ou na terceira mensagem), e de novo uma
