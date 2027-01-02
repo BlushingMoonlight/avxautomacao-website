@@ -213,13 +213,13 @@ flowchart TD
 "Marcar a reunião" é a única ação principal, sempre com o mesmo nome: no topo de todas as páginas, na abertura, no fim da casa
 e no formulário. "Montar meu projeto" é um link ao lado. "Falar de um projeto do escritório" leva ao mesmo formulário, já
 marcado como arquiteto; "Ver o que o escritório recebe" e "Para incorporadoras" abrem a página de cada um
-(DEC-284, [`profissionais.md`](profissionais.md)). Do Início ao pedido enviado: **4 toques** (a chamada, o nome, o e-mail e o envio).
+(DEC-284, [`profissionais.md`](profissionais.md)). Do Início ao pedido enviado: **4 toques** (a chamada, o nome, o celular e o envio).
 
 ## O formulário
 
 ```mermaid
 flowchart LR
-  T["Dois toques: quem é e como está o imóvel"] --> C["Nome e e-mail<br/>(cidade e telefone, opcionais)"]
+  T["Dois toques: quem é e como está o imóvel"] --> C["Nome e celular com DDD<br/>(cidade e e-mail, opcionais)"]
   C --> O["Mensagem, opcional e recolhida<br/>(o resumo do simulador entra aqui)"]
   O --> V["A página escreve: Quero marcar a reunião. O imóvel está em obra."]
   V --> W["A Maria (workflow 95), com os campos que ela já aceita"]
@@ -227,6 +227,8 @@ flowchart LR
 
 "Quem é" vai no campo do assunto: quem vai morar, arquiteto ou designer, incorporadora ou outro. O estado não é mais
 pedido, e a cidade é escrita, sem consulta a outro serviço. O momento do imóvel vai na mensagem, em palavras, e não num campo novo.
+
+A resposta vai só por mensagem no celular (DEC-287): por isso o celular é obrigatório e o e-mail, opcional.
 
 ## Os cookies
 

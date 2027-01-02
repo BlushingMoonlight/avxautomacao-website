@@ -29,7 +29,7 @@ function avxOrigemAgora(){
 
 /* ---------- o formulário de contato (vai à Maria; GA4 só depois do aceite) ----------
    Os estados: o vazio, o erro de campo (no próprio campo, com "Erro:", e um aviso no alto), o enviando (o botão
-   diz "Enviando…" e não aceita outro toque), o enviado (com o e-mail para conferir) e o erro de envio (fora do ar ou
+   diz "Enviando…" e não aceita outro toque), o enviado (com o celular para conferir) e o erro de envio (fora do ar ou
    sem internet; o que foi escrito continua, e o botão vira "Tentar de novo"). */
 (function(){
   const form=document.getElementById('contact-form');
@@ -47,10 +47,12 @@ function avxOrigemAgora(){
   function mostrarAviso(tipo,selo,texto){ aviso.className='aviso form-aviso'+(tipo==='alerta'?' aviso--alerta':''); avisoSelo.className='selo selo--'+(tipo==='alerta'?'alerta':'ok'); avisoSelo.textContent=selo; avisoTexto.textContent=texto; aviso.hidden=false; }
   window.__avxAviso=mostrarAviso;
 
-  // O que falta: só o nome e o e-mail (e o formato dele). A mensagem é opcional (DEC-265).
+  // O que falta: só o nome e o celular, por onde a AVX responde (DEC-287). O e-mail é opcional; preenchido, o formato é conferido.
+  // A mensagem é opcional (DEC-265).
   const REGRAS=[
     ['cf-name','ajuda-name','o nome',v=>v.trim()?'':'Escreva o seu nome.'],
-    ['cf-email','ajuda-email','o e-mail',v=>!v.trim()?'Escreva o seu e-mail. É por ele que a AVX responde.':(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'O e-mail está incompleto. Ele precisa do fim, como "nome@exemplo.com".')]
+    ['cf-phone','ajuda-phone','o celular',v=>{ const n=v.replace(/\D/g,'').length; return !n?'Escreva o seu celular com DDD. É por ele que a AVX responde.':(n<10||n>13?'O celular está incompleto ou errado. Escreva com o DDD, só o seu número.':''); }],
+    ['cf-email','ajuda-email','o e-mail',v=>!v.trim()?'':(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'O e-mail está incompleto. Ele precisa do fim, como "nome@exemplo.com".')]
   ];
   function limparCampo(id,ajudaId){ const el=document.getElementById(id), aj=document.getElementById(ajudaId); el.closest('.campo').classList.remove('campo--erro'); el.removeAttribute('aria-invalid'); aj.textContent=''; aj.hidden=true; }
   function conferir(){
@@ -97,8 +99,7 @@ function avxOrigemAgora(){
       const res=await fetch(form.action,{method:'POST',body:JSON.stringify(dados),headers:{'Content-Type':'application/json','Accept':'application/json','x-avx-origem':'avx-site-2026'}});
       const resp=await res.json().catch(()=>({}));
       if(res.ok && resp.ok){
-        const email=String(dados.email||'').trim();
-        okTexto.textContent=email?`Entraremos em contato em breve, pelo ${String(dados.phone||'').trim()?'telefone ou pelo ':''}e-mail ${email}.`:'Entraremos em contato em breve.';
+        okTexto.textContent=`Entraremos em contato em breve, por mensagem no celular ${String(dados.phone||'').trim()}.`;
         form.reset(); document.querySelectorAll('input[name="momento"]').forEach(m=>{ m.checked=false; }); contar();
         form.hidden=true; aviso.hidden=true; ok.hidden=false; ok.focus();
         if(window.gtag) gtag('event','form_success_contact');

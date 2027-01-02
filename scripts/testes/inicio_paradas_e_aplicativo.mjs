@@ -352,10 +352,13 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     if (r.width !== a.width || r.height !== a.height || r.y !== a.y || f.height > 56) falha(`${motor}: as respostas dos cookies não são iguais, ou a tira é alta (${f.height})`);
     await t.p.click('#ck-accept'); await t.p.waitForTimeout(300); if (!t.pedidos.some(u => u.startsWith('https://www.googletagmanager.com/gtag/js'))) falha(`${motor}: o Google não foi pedido depois do aceite`);
     if (await t.p.inputValue('#cf-message') !== 'Sala: 2 aparelhos' || !(await t.p.locator('#cf-message').isVisible())) falha(`${motor}: o resumo do simulador não entrou na mensagem`);
-    await t.p.click('#form-submit'); if (await t.p.locator('.campo--erro').count() !== 2 || t.envios.length) falha(`${motor}: sem nome e e-mail, o formulário não avisou os dois`);
+    await t.p.click('#form-submit'); if (await t.p.locator('.campo--erro').count() !== 2 || t.envios.length) falha(`${motor}: sem nome e celular, o formulário não avisou os dois`);
     await t.p.locator('[data-perfil]').click(); if (!(await t.p.locator('input[value="parceria-arquiteto"]').isChecked())) falha(`${motor}: o link do escritório não marcou o arquiteto`);
     await t.p.locator('.toques label', { hasText: 'Outro' }).click(); await t.p.locator('.toques label', { hasText: 'Em obra' }).click();
-    await t.p.fill('#cf-name', 'Pessoa Teste'); await t.p.fill('#cf-email', 'pessoa.teste@exemplo.invalido'); await t.p.fill('#cf-city', 'Itapema'); await t.p.click('#form-submit'); await t.p.locator('#form-ok').waitFor({ state: 'visible' });
+    await t.p.fill('#cf-name', 'Pessoa Teste'); await t.p.fill('#cf-phone', '9999-0000'); await t.p.fill('#cf-email', 'pessoa.teste@'); await t.p.click('#form-submit');
+    if (await t.p.locator('.campo--erro').count() !== 2 || t.envios.length) falha(`${motor}: o celular sem DDD ou o e-mail incompleto passou`);
+    await t.p.fill('#cf-phone', '(00) 90000-0000'); await t.p.fill('#cf-email', ''); await t.p.fill('#cf-city', 'Itapema'); await t.p.click('#form-submit'); await t.p.locator('#form-ok').waitFor({ state: 'visible' });
+    if (!/por mensagem no celular \(00\) 90000-0000\./.test(await t.p.locator('#form-ok-texto').innerText())) falha(`${motor}: o enviado não mostra o celular`);
     const e = t.envios[0]; if (!e || e.cab['x-avx-origem'] !== 'avx-site-2026') falha(`${motor}: o envio saiu sem a origem`);
     else { const x = Object.keys(e.c).filter(k => !['name', 'email', 'phone', 'city', 'subject', 'message', 'website', 'origem'].includes(k)); if (x.length) falha(`${motor}: o envio leva ${x.join(', ')}, que a Maria recusa`);
       if (e.c.subject !== 'outro' || e.c.message !== 'Quero marcar a reunião.\nO imóvel está em obra.\nSala: 2 aparelhos') falha(`${motor}: o envio: ${JSON.stringify(e.c)}`); }
