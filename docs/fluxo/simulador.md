@@ -98,7 +98,7 @@ flowchart TD
   dela: o atalho do canto e a barra do simulador dizem "Fale com a AVX", e a entrada da montagem, "Montar com ajuda".
   Nenhum promete uma pessoa. O nome aparece com a conversa aberta.
 - **Quem é:** "Maria, assistente da AVX". Ela não se anuncia como robô a cada mensagem, mas, perguntada a sério se é
-  pessoa ou IA, diz que é uma assistente virtual, uma IA da AVX, e segue ajudando.
+  pessoa ou IA, diz que é uma IA, o atendimento automático da AVX, e segue ajudando.
 - **O contato:** ela pede o nome e um telefone ou e-mail logo depois da primeira ajuda útil; se a pessoa não quiser,
   ela continua ajudando e pede de novo uma vez, quando o projeto já tiver aparelhos ou antes do fim do limite. O
   contato vai à Maria pelo mesmo caminho protegido do formulário (o cabeçalho de origem, a armadilha contra robô e o

@@ -418,7 +418,7 @@ function resolver(s, casa) {
   if (s.celular && !s.nega && (s.interroga || PEDIDO_EDUCADO.test(t) || /[aei]r$/.test(s.palavra || ''))) return !s.sobra && s.verbo && (['luz', 'lampada', 'cortina', 'ar'].includes(s.aparelho) || (!s.aparelho && s.comodos.length && ['liga', 'desliga'].includes(s.verbo))) ? so('Sim, pelo aplicativo da casa, como este que você está usando aqui.') : null;
   /* A conversa: quem é, o preço, o que sabe fazer */
   if (/\bquem (?:e|eh) (?:voce|vc)\b|\bseu nome\b|\bvoce (?:e|eh) (?:um |uma )?(?:robo|bot|ia|humano|humana|pessoa|gente|real|de verdade)|inteligencia artificial|\bfalo com (?:um |uma )?(?:robo|pessoa|ia)|pessoa de verdade|gente de verdade/.test(t) || (/\b(?:robo|bot|ia|humano|humana)\b/.test(t) && !s.verbo))
-    return so('Sou o Mordomo, o assistente virtual desta casa: uma IA. Cuido só desta demonstração. Para falar com a equipe da AVX, use o formulário do site.');
+    return so('Sou o Mordomo, o assistente desta casa: uma IA. Cuido só desta demonstração. Para falar com a equipe da AVX, use o formulário do site.');
   if (/\bprecos?\b|\bvalor(?:es)?\b|quanto (?:custa|sai|fica|e|que custa)\b|orcamento|\bcomprar\b|\bcontratar\b|\binstala|\bter isso\b/.test(t) || (/\bn(?:a minha casa|o meu apartamento)\b/.test(t) && !s.verbo && !s.pergunta) || /\bfunciona na minha casa\b/.test(t)) return so(PROJETO);
   if (/\bo que (?:mais )?(?:voce|vc|da)?\b.*\b(?:faz|fazer|sabe|consegue|pode)\b|\bcomo (?:voce|vc|isso|isto) funciona\b|\bajuda\b|\bcomandos?\b/.test(t)) return so(`Cuido das luzes, da cortina e da tela do living, da porta da entrada, do ar da suíte, da internet e das cenas. ${EXEMPLOS}`);
   if (/\bque horas?\b/.test(t)) return so(`Nesta casa, agora são ${casa.hora.replace(':', 'h')}.`);

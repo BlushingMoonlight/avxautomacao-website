@@ -85,7 +85,7 @@
   painel.setAttribute('role', 'dialog'); painel.setAttribute('aria-labelledby', 'chat-titulo');
   const topo = el('div', 'chat-topo');
   const nomes = el('div');
-  nomes.append(el('p', 'rotulo', 'Assistente virtual (IA)'));
+  nomes.append(el('p', 'rotulo', 'Atendimento automático (IA)'));
   const titulo = el('h2', 'chat-titulo', 'Maria, assistente da AVX'); titulo.id = 'chat-titulo'; nomes.append(titulo);
   const fechar = el('button', 'botao', 'Fechar'); fechar.type = 'button';
   topo.append(nomes, fechar);
@@ -100,7 +100,7 @@
   campo.append(entrada, ajuda);
   const enviar = el('button', 'botao botao--principal', 'Enviar'); enviar.type = 'submit';
   form.append(campo, enviar);
-  const nota = el('p', 'texto-3 chat-nota', 'A Maria é uma assistente virtual, uma IA. Não escreva senhas nem dados de outras pessoas. O contato que você deixar aqui é usado só para a equipe da AVX falar com você, como diz a ');
+  const nota = el('p', 'texto-3 chat-nota', 'A Maria é o atendimento automático da AVX, uma IA. Não escreva senhas nem dados de outras pessoas. O contato que você deixar aqui é usado só para a equipe da AVX falar com você, como diz a ');
   const pol = el('a', '', 'Política de Privacidade'); pol.href = '/privacidade.html#chat'; nota.append(pol, '.');
   painel.append(topo, lista, status, fimBloco, form, nota);
 
